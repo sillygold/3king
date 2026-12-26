@@ -982,6 +982,173 @@ body.simple *,body.reduced51 *{animation:none!important;transition:none!importan
 }
 
 </style>
+<style>/* 사건과 능력치는 같은 밝은 종이 위에서, 스크롤은 긴 본문 안에서만 */
+#root.playing{background:#f7eacd;color:#4d3022;backdrop-filter:none;grid-template-rows:auto auto minmax(0,1fr) auto}
+#root.playing .compact{background:#fffaf0;border-bottom:1px solid #e0c6a2;color:#533322}
+#root.playing .board{grid-row:3;min-height:0}
+#root.playing .stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(7px,1.6vh,17px)}
+#root.playing #card{width:100%;height:auto;min-height:0;padding:clamp(12px,2.5vh,28px) 5%;gap:5px;touch-action:pan-y;justify-content:space-evenly}
+#card:before{inset:6px;border:1px solid #e7cda6;border-radius:12px}
+#card .large{width:min(36cqh,49cqw);flex:none}
+#card .story{min-height:0;overflow:auto;overscroll-behavior:contain;line-height:1.5;overflow-wrap:anywhere;max-width:min(31em,100%)}
+#card.trim52 .large{width:min(21cqh,110px)}
+#card.trim52 .guide,#card.tight52 .tag{display:none}
+#card.tight52 .large{width:44px}
+#card.tight52 .speaker{font-size:14px}
+#card.tight52 h2{font-size:17px}
+#root.playing .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
+#root.playing .actions button{border-radius:12px;min-height:62px;padding:9px 5px;line-height:1.3;background:#265d58;color:white;box-shadow:0 2px #3e211827;border:none;overflow-wrap:anywhere}
+#root.playing .actions button:first-child{background:#ab422d}
+#root.playing .actions small{font-size:clamp(12px,1vw,15px);color:#fff1c4}
+#root.playing .actions .effects52{color:#fff}
+#root .stat{position:relative}
+#root .stat .delta52{display:block;position:absolute;right:0;bottom:0;transform:translateY(0);pointer-events:none;background:#fffdf1;box-shadow:0 1px 4px #68431340;z-index:3;border-radius:6px;padding:0 4px;white-space:nowrap;font:bold 13px/1.4 var(--sans)}
+#root .stat .delta52.gain,.gain{color:#126941}
+#root .stat .delta52.loss,.loss{color:#ad301e}
+#root .compact .stat em,#root aside .stat em{font-size:.9em;color:#136754}
+@media(max-width:680px) and (orientation:portrait){
+ #root .compact{padding:5px 3vw;gap:4px;font-size:13px}
+ #root .compact .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13px}
+ #root .compact .stats .stat{display:flex;gap:2px;justify-content:center;align-items:center;flex-wrap:wrap;line-height:1.12}
+ #root .compact .stats .stat.merit,#root .compact .track{display:none}
+ #root.playing .board{padding:8px 3vw}
+ #root.playing .actions button{font-size:14px;padding:6px 4px}
+ #card .story{font-size:clamp(15px,4vw,18px)}
+}
+@media(max-height:620px) and (orientation:portrait){
+ #card .guide,#card .tag{display:none}
+ #card .large{width:min(60px,24cqh)}
+ #root.playing .actions button{min-height:50px;padding-block:4px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #root.playing .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:1fr;max-width:none}
+ #root.playing .board{display:grid;grid-template-columns:1fr;padding:6px 12px}
+ #root.playing .board aside,#card .guide{display:none}
+ #root.playing .actions button{padding:4px;font-size:14px}
+ #root.playing .compact{display:flex;padding:4px;gap:3px;font-size:13px}
+ #root.playing .compact .stats{display:flex;gap:6px;justify-content:space-evenly;flex-wrap:wrap}
+ #root.playing .stat{display:flex;gap:3px}
+ #root.playing .stat .track{display:none}
+}
+.learning52{background:#f9efcf;padding:12px;border-radius:14px;margin:10px 0;color:#563724}
+.learning52 p{font-size:14px;line-height:1.65;margin:8px 0}
+.learning52 strong{display:block;font-size:19px;color:#136754}
+.dialog-body .learning52 strong{animation:raise52 .28s ease-out}
+@keyframes raise52{from{transform:translateY(5px);opacity:.3}}
+.simple .learning52 strong{animation:none}
+.journal .learning52{font-size:12px;padding:6px}
+.journal .learning52 p{font-size:12px}
+/* 전장과 천하 지도는 뷰포트를 독립적으로 사용한다. */
+#modal:is(.mapDialog,.boardDialog){
+ margin:0;inset:0;box-sizing:border-box;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ border:0;border-radius:0;box-shadow:none;background:#fcf4e0;animation:none;overflow:hidden
+}
+#modal:is(.mapDialog,.boardDialog) .dialog-head{flex:none;padding:6px 14px;background:#f9e7c3;min-height:42px}
+#modal:is(.mapDialog,.boardDialog) .dialog-body{min-height:0;display:block;flex:1;padding:6px;overflow:hidden}
+#modal :is(.battlefield,.atlas41){height:100%;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(334px,39%,600px);gap:10px;align-items:stretch}
+#modal .atlas41{grid-template-columns:minmax(0,1fr) clamp(312px,31%,490px)}
+#modal .tactical52{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;gap:5px;min-width:0}
+#modal .fieldmap,#modal #roads{min-width:0;min-height:0;display:block;overflow-anchor:none;overflow:hidden;cursor:grab;touch-action:none;user-select:none;overscroll-behavior:contain;background:#efe5ca;border-radius:12px}
+#modal #roads{background:#b8dbd9}
+#modal.boardDialog .fieldmap .board5,#modal #roads svg{display:block;max-height:none;min-height:0;max-width:none;min-width:0}
+#roads:not(.magnified) .garrison52{display:none}
+#modal #roads [data-city] text{font-size:19px}
+#modal .battle-count{font-size:clamp(13px,1.45vw,20px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#modal .lens52,.groups52,#modal .orders5,.route52,.town52,.journey52>div{display:flex;align-items:stretch;gap:5px}
+#modal .lens52{justify-content:center;align-items:center}
+#percent52{font-weight:800;text-align:center;min-width:54px;font-size:14px;color:#613a2b}
+#modal .lens52 .btn,#modal .route52 .btn{font-size:14px;padding:4px 10px;min-height:36px;min-width:38px;margin:0}
+#modal .control5{display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.5vh,18px);min-width:0;min-height:0;padding-inline:1.5%}
+#modal .control5>p,#modal .aim5,#modal .hint5{font-size:clamp(14px,1.14vw,20px);margin:0;text-align:center;line-height:1.35;word-break:keep-all;color:#553320;font-weight:600}
+#modal .aim5{background:#f2e5c5;padding:6px;border:0;border-radius:8px}
+#modal .hint5{max-height:4.3em;overflow:auto;min-height:2.55em;background:#e2eddb;color:#195247;border-radius:9px}
+#modal .control5 .btn,#modal .order5{flex:auto;font-size:clamp(14px,1.1vw,18px);min-height:46px;padding:6px 3px;line-height:1.12;border-radius:10px;box-shadow:none}
+#modal .order5{background:#fffaf1;color:#42331f}
+#modal .order5:disabled{color:#6d5b49;background:#eae3d4;border-color:#ccbaa1;opacity:1}
+#modal .order5 small{display:block;font-weight:400;font-size:11px;word-break:keep-all;margin-top:3px}
+#modal .order5.marked,#modal .btn.selected52{background:#226b62;color:white;border-color:#205a4c}
+#modal .groups52 .order5{color:#a23721;border-color:#c88566}
+#modal .control5 .row{margin:0;gap:4px;grid-template-columns:repeat(auto-fit,minmax(22%,1fr))}
+#modal .atlas41 .city41{padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:hidden;border:0;color:#4b2f1a}
+#modal .atlas41 .route52{padding:0 0 6px}
+#modal .route52 input,#modal .route52 select{min-width:0;flex:1;width:0;padding:4px;font-size:14px}
+.town52{justify-content:space-between;align-items:center}
+#modal .city41 .btn{font-size:14px;min-height:40px;margin:0;padding:6px}
+#modal .city41 .town52 h3{font-size:18px;margin:0}
+#modal .extra52{min-height:0;overflow:auto;background:#fff7e5;border-radius:8px;padding:0 10px}
+#modal .extra52 .btn{margin:2px}
+#modal .journey52{flex:none;margin-top:auto;display:grid;gap:8px}
+.journey52>div{flex-wrap:wrap}
+#modal .journey52 .btn{flex:auto}
+#modal .journey52 b{font-size:14px;text-align:center}
+#modal .journey52 .note{padding:3px;margin:0}
+@media(orientation:portrait){
+ #modal :is(.battlefield,.atlas41){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}
+ #modal .atlas41 .city41{max-height:42vh;max-height:42dvh;gap:5px;padding:7px}
+ #modal .control5{gap:5px;padding:0}
+ #modal .route52 .btn{font-size:13px;padding:4px 6px;min-width:32px}
+ #modal .control5 .btn,#modal .order5{min-height:40px;font-size:14px}
+ #modal .hint5{max-height:3.3em;padding:5px;min-height:2em}
+ #modal .control5 p,#modal .aim5{font-size:13px}
+ #modal .battle-count{font-size:13px}
+}
+@media(max-height:735px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
+ #modal:is(.mapDialog,.boardDialog) .dialog-head{padding-block:3px;min-height:36px}
+ #modal :is(.battlefield,.atlas41),#modal .control5,#modal .tactical52,.groups52,#modal .orders5{gap:4px}
+ #modal .control5 p,#modal .hint5,#modal .aim5{font-size:12px;line-height:1.25;padding:2px;max-height:2.85em;overflow:auto}
+ #modal .control5 .btn,#modal .order5{min-height:35px;font-size:13px;padding:4px 2px}
+ #modal .lens52 .btn{min-height:31px;padding-block:2px}
+ #modal .atlas41 .city41{padding:6px;gap:3px}
+ #modal .order5 small{font-size:11px;margin-block:1px}
+ #modal .city41 .btn{min-height:35px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #modal .battlefield{grid-template-columns:minmax(0,1fr) minmax(350px,50%)}
+ #modal .control5{justify-content:space-evenly}
+}
+@media(orientation:landscape) and (min-height:531px){
+ #modal .extra52[hidden]{display:block}
+ #modal .town52 button{display:none}
+}
+
+#toast{top:44%;max-height:36vh;max-height:36dvh;background:#fff9e9fa;color:#532e1f;border-radius:14px;box-shadow:0 5px 20px #4422072b;border:1px solid #c4935a}
+#toast .gain,#root aside .gain{color:#15653c}
+#toast .loss,#root aside .loss{color:#a22d19}
+#root .stat .delta52{bottom:auto;top:0;right:0;line-height:1.12;max-height:100%;white-space:nowrap}
+#root .stat:has(.delta52) .track{background:#ffbe5e}
+#modal .control5 .groups52{flex-shrink:0}
+@media(orientation:landscape) and (max-height:560px){
+ #root.playing .actions{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:4px}
+ #root.playing .actions button,#root.playing .actions button:nth-child(n+1){display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto;justify-items:center;align-content:center;font-size:14px;min-height:0;padding:3px 5px;text-align:center;gap:1px}
+ #root.playing .actions button b{grid-row:1/3}
+ #root.playing .actions small{font-size:12px}
+}
+@media(orientation:landscape){
+ #modal .extra52[hidden]{display:block}
+ #modal .town52 button{display:none}
+}
+
+#root .stat label .delta52{position:static;display:inline-block;margin-inline-start:2px;font-size:11px;padding:1px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#root .stat label:has(.delta52){white-space:nowrap}
+@media(max-width:460px){
+ #root .numbers .stat label:has(.delta52){font-size:11px;letter-spacing:-1px}
+ #root .numbers .stat label .delta52{font-size:11px}
+}
+@media(max-height:610px){
+ #root .stat label .delta52{display:none}
+ #root .stat:has(.delta52) b{background:#ffe89e;border-radius:4px}
+ #root .stat:has(.delta52.gain) b{color:#126941}
+ #root .stat:has(.delta52.loss) b{color:#aa311e}
+}
+
+#card .tag .routeTag52{font:600 13px/1.2 var(--sans);padding:6px 9px;margin-left:8px;min-height:30px;letter-spacing:0;border:none;background:#e4f2e1;color:#174d40}
+#card .tag:has(.routeTag52){display:flex;align-items:center;justify-content:center;letter-spacing:0}
+#card .tag:has(.routeTag52):before,#card .tag:has(.routeTag52):after{content:none}
+#card.tight52 .tag:has(.routeTag52){font-size:13px}
+#root .actions button .effects52{font-weight:500}
+
+</style>
 </head>
 <body>
 <div class="landscape"></div>
@@ -2351,7 +2518,7 @@ function addTrait(s,name,notes){
 }
 function need(l){return l>=100?0:l<30?20:l<40?30:l<50?50:l<60?80:l<70?130:l<80?300:l<90?650:l<95?1300:2500}
 function ageRate(s,k){
- const a=G.age(s),base=a<20?2:a<25?1.7:a<30?1.4:a<40?1:a<50?.85:a<60?.65:.45;
+ const a=G.age(s),base=a<20?2.5:a<25?2:a<30?1.5:a<40?1:a<50?.85:a<60?.65:.45;
  return ['int','pol','cmd'].includes(k)&&a>=40?(1+base)/2:base;
 }
 function aptitude(s,k){
@@ -2380,21 +2547,26 @@ function init(s,r){
   s.xp[k]=0;
  }
 }
+// The XP meter and old balances stay denominated in the same units.
+function tier52(level){return level<40?3:level<50?2.5:level<60?2:level<70?1.5:level<80?1.2:1}
 function gain(s,k,value,ctx,source=''){
- if(!K.includes(k)||value<=0||s.stats[k]>=100)return;
- const t=talents.find(a=>a[0]===s.talent);
- const speed=s.talent==='대기만성'&&G.age(s)>=32?1.52:t[3]&&t[3]!==k?1:t[2];
- const level=s.stats[k],gap=s.cap[k]-level;
+ if(!K.includes(k)||!Number.isFinite(value)||value<=0||ctx.ticks===0)return;
+ const speed=aptitude(s,k),age=ageRate(s,k),level=s.stats[k],gap=s.cap[k]-level;
+ if(level>=100)return;
  if(gap<=1&&['mentor','history'].includes(source)&&s.cap[k]<100){s.cap[k]++;ctx.notes.push(G.labels[k]+' 잠재력 돌파')}
- const efficiency=gap<=0?.58:gap<=3?.73:gap<=7?.88:1;
+ const efficiency=level<70?(gap<=0?.97:1):gap<=0?.58:gap<=3?.73:gap<=7?.88:1;
  const b=(k==='int'?(G.gear?.(s,3)||0)*6:0)+bonus(s,k)+bonus(s,'all')+(s.origin==='고아'?7:0)+(source==='mentor'?bonus(s,'learn'):0);
- const scale=source==='mentor'?.145:source==='history'?.3:ctx.practice?(level>=70?.63:.29):value>45?.22:.42;
- const n=Math.max(1,Math.round(value*scale*speed*(1+b/100)*efficiency*ageRate(s,k)));
+ const rate=tier52(level),method=ctx.method52||1,repeat=ctx.repeat52||1;
+ const scale=ctx.practice||ctx.method52?(level>=70?.63:level>=60?.34:level>=50?.51:.29):source==='mentor'?.145:source==='history'?.3:value>45?.22:.42;
+ const base=value*scale;
+ const n=Math.max(1,Math.round(base*method*speed*(1+b/100)*efficiency*age*rate*repeat));
  s.xp[k]+=n;ctx.exp[k]=(ctx.exp[k]||0)+n;
  while(s.stats[k]<100&&s.xp[k]>=need(s.stats[k])){s.xp[k]-=need(s.stats[k]);s.stats[k]++}
  if(s.stats[k]===100)s.xp[k]=0;
+ if(ctx.method52)ctx.detail52={k,level,after:s.stats[k],base,method,age,speed,b,efficiency,rate,repeat,n};
  if(level<s.stats[k])ctx.notes.push(G.labels[k]+' 성장 · '+level+' → '+s.stats[k]);
 }
+G.tier52=tier52;
 function maxHP(s){
  const h=s.conditions;
  return G.clamp(100+bonus(s,'health')-Math.max(0,G.age(s)-46)-(h.중상?18:h.가벼운부상?6:0)-(h.만성질환?9:0)-(h.노환?7:0),40,110);
@@ -2842,6 +3014,93 @@ const goals={
 Object.assign(G,{goals,endingRules:rules,finish,retire,goal});
 })();
 </script>
+<script>// 사건마다 현장과 대체 역사의 수혜 진영을 따로 정한다. 전령은 현장 인물이 아니다.
+(()=>{
+const G=SG, spec={
+ h_league:'낙양 shao cao shuY jian zan liu hanfu dai guang bao qiao mo kong',
+ h_dian:'완 cao',h_gaoping:'낙양 caoshuang wei',h_wu:'건업 wu',h_zan:'역경 zan',
+ c3_h190_luoyang:'낙양 dong niu han',h_yellow:'광종 yellow',h_gate:'낙양 dong',
+ h_north:'천수 shu',d_wangyun:'장안 dong',h_border:'업 hanfu',h_city:'성도 zhang',
+ h_yiling:'강릉 shu',c3_h257_shouchun:'수춘 wu',h_tribes:'건녕 meng yong gao zhou',
+ c3_h234_wuzhang2:'진창 wei',h_eunuch:'낙양 he han shao',h_land:'하비 tao liu',
+ h_court:'허창 han yang white',h_pass:'관중서영 ma sui',h_temple:'한중 luZ',
+ h_stars:'진창 shu',h_fort:'양평 yuanG',c3_h219_fan:'양양 liu',
+ h_throne:'낙양 han',h_xu:'하비 tao liu kong',h_shao:'관도 shao liu',h_bridge:'강릉 liu',
+ h_dynasty:'허창 han',h_shu:'성도 shu',c3_h184_guangzong2:'광종 han he liu',
+ c3_h219_baiyi:'강릉 quan',h_lu:'하비 lu',h_cottage:'양양 liu',h_fleet:'시상 cao',
+ h_jing:'강릉 liu',c3_h191_sunjian:'양양 jian',c3_h195_emperor:'하동 han white yang'
+};
+const cases=Object.fromEntries(Object.entries(spec).map(([id,line])=>[id,line.split(' ')]));
+G.site52=id=>cases[id]?.[0];
+G.depart52=(s,arg)=>{
+ const e=G.byId[s.card],site=G.site52(s.card);
+ return !!(site&&s.mode==='history'&&site!==s.city&&!s.trip&&!s.war&&!s.captive&&arg?.split('|')[0]===site&&G.matches(s,e));
+};
+const local=(s,n)=>!G.people[n]||G.alive(s,n)&&G.place(s,n)===s.city&&!G.busy(s,n)&&!s.npcs[n]?.prisoner&&!s.realm?.npcPrison[n];
+const opt=(label,fx,test=null,action='')=>({label,fx,test,action,dc:test?43:0,loss:test?{hp:-4,stress:3,[test]:2}:{},months:1});
+const scout=label=>opt(label,{int:4,merit:9,hp:-2},'int');
+const guard=label=>opt(label,{hp:-2,loy:4,merit:5,cmd:2});
+const help=label=>opt(label,{cha:3,fame:2,hp:-2});
+const join=opt('탈영을 시도해 다른 세력으로 간다',{loy:-5,stress:9},'int','desert52');
+const roles=['상관의 방어 명령을 따른다','분대를 이끌고 성문을 지킨다','백인대를 나눠 길목을 지킨다','독립 부대로 적의 측면을 살핀다','전선의 방어선을 재편한다','방어 작전을 건의하고 전선을 지휘한다'];
+const civil=['군량 장부를 정리한다','수송대에 보급표를 전달한다','정찰 보고를 분석한다','보급로를 다시 설계한다','적의 허를 찌를 계책을 올린다','상관에게 장기 방어책을 건의한다'];
+function history(s,e){
+ const [site,...side]=cases[e.id],party=e.parties.includes(s.fid),home=side.includes(s.fid);
+ const onSite=s.city===site&&!s.trip&&!s.war&&!s.captive,rank=Math.min(5,s.rank);
+ const foe=G.fronts[e.id]?.slice(0,2).find(x=>x!==s.fid&&side.includes(x)!==home)||
+  e.parties.find(x=>side.includes(x)!==home&&G.exists(s,x));
+ const treaty=foe&&G.ally(s,foe);
+ const ready=onSite&&party&&!treaty,scholar=G.career(s)!=='army',proposal=scholar&&rank>=4||rank>=5;
+ const common=guard((scholar?civil:roles)[rank]),supply=opt('군량 수송대를 호위한다',{pol:3,cmd:1,merit:6,hp:-3});
+ let choices=[common,scout('주변 길목의 동향을 정찰한다'),supply,help('피란민을 안전한 곳으로 안내한다')];
+ const league=e.id==='h_league';
+ if(treaty){
+  choices=[guard('상관에게 동맹 관계를 보고한다'),help('전란을 피해 온 가족을 돕는다'),supply];
+ }else if(league&&s.fid==='dong'){
+  choices=[common,scout('연합군의 동향을 정찰한다'),supply,join];
+ }else if(league&&home){
+  choices=[scholar?common:guard(ready?'선봉 부대에 합류한다':'현지 출정 부대의 집결을 돕는다'),opt('군량 수송을 지원한다',supply.fx),scout(ready?'적군의 방어 상황을 정찰한다':'전령에게서 적의 방어 정보를 모은다'),guard('상관의 출정 명령을 따른다')];
+  if(proposal&&ready)choices[3]=opt('연합군의 보급 통합안을 건의한다',e.choices[0].fx,'pol','if');
+ }else if(ready){
+  const audience=local(s,e.speaker)&&e.requiredCharacters?.every(n=>local(s,n))!==false;
+  if(home&&e.flag){
+   const first=e.choices[0],personal=/전위|하진|동탁|조상|마초|관우|유비|여포/.test(first.label);
+   if(proposal&&(!personal||audience)&&!['h_court','h_dynasty','h_city','h_border','h_land','h_tribes','h_xu'].includes(e.id))choices[0]={...first,label:'상관에게 작전 건의 · '+first.label};
+   else if(proposal&&['h_court','h_dynasty','h_city','h_border','h_land','h_tribes','h_xu'].includes(e.id))choices[0]={...first,label:'주군에게 건의 · '+first.label};
+   else if(['yellow','lu','shao','fleet','zan','yiling','shu','north'].includes(e.flag)){
+    const mission={yellow:'포위망의 빈틈을 찾아 보고한다',lu:'주군의 탈출로를 지킨다',shao:'오소의 불씨를 찾아 경보를 울린다',fleet:'선박의 쇠사슬을 풀라는 명을 따른다',zan:'백마대의 돌파를 돕는다',yiling:'매복한 화공대를 찾아 알린다',shu:'검각으로 가는 구원 요청서를 나른다',north:'가정의 식수 길을 지킨다'};
+    choices[0]={...first,label:mission[e.flag]};
+   }else if(e.id==='d_wangyun')choices[0]={...first,label:'호위대에 자객의 접근을 알린다'};
+   else if(e.flag==='gaoping')choices[0]={...first,label:'조상 진영에 급보를 전한다'};
+   if(e.id==='h_fleet'||e.id==='h_yellow'||e.id==='h_lu')choices[3]=e.choices[2];
+  }
+  if(e.id==='d_wangyun'&&audience&&s.fid==='han')choices[1]=e.choices[1];
+  if(e.id.startsWith('c3_')&&home&&(audience||e.id==='c3_h190_luoyang')){
+   choices=e.choices.slice();
+   if(!proposal&&e.id==='c3_h191_sunjian')choices[2]=guard('본대의 후미를 지킨다');
+   if(!proposal&&['c3_h234_wuzhang2','c3_h195_emperor','c3_h219_baiyi'].includes(e.id))choices[1]=common;
+  }
+ }
+ const speaker=ready&&local(s,e.speaker)&&(!G.people[e.speaker]||G.ally(s,G.house(s,e.speaker)))?e.speaker:'군영 전령';
+ const how=!party?'천하 소식':treaty?'동맹 소식':ready?'현장':'후방 보고';
+ return {...e,site,how,speaker,choices:party?choices:[],text:`${site} · ${how}　${e.text}${ready||!party?'':' '+s.city+'에서 할 일을 고르자.'}`};
+}
+G.card52=(s,e)=>{
+ if(cases[e.id])return history(s,e);
+ const remote=!local(s,e.speaker)||s.actor&&!local(s,s.actor);
+ const authority=s.rank>=5||s.rank>=4&&G.career(s)==='strategist';
+ const choices=e.choices.map(c=>{
+  if(remote&&['fight','argue','sparring','kin','lubu','learn','asylum'].includes(c.action))return help('전령을 통해 안부를 전한다');
+  if(/동맹을 (청|맺|잇|체결)|외교를 편|외교 통로|선전포고/.test(c.label))return authority?{...c,label:'주군에게 건의 · '+c.label}:guard('상관에게 외교 문서를 전달한다');
+  if(!authority&&/전군[을으]|전체를 지휘|출병을 명|군령을 내린|서주군을 훈련/.test(c.label))return guard('상관에게 상황을 보고한다');
+  return c;
+ });
+ return {...e,choices,...(remote?{speaker:'파발꾼',text:'전해 온 소식 · '+e.text,remote:true}:{})};
+};
+G.token52=(s,e)=>JSON.stringify([s.card,e.how,e.site,s.fid,s.rank,s.city,s.path,s.actor,G.ticks(s),e.speaker,e.choices.map(c=>c.label)]);
+G.local52=local;
+})();
+</script>
 <script>(()=>{
 const G=SG,{events,option,people,factions:F,year,age,month,active,alive,pick,expired,clamp}=G;
 const byId=G.byId=Object.fromEntries(events.map(e=>[e.id,e]));
@@ -2907,6 +3166,7 @@ for(const e of events){
  
  if(low.includes(e.id))e.maxRank=1;
  if(e.id==='boat')e.maxWealth=65;
+ if(e.id==='d_treasure'){e.requiredLocation='낙양';e.requiredCharacters=['동탁'];e.months=[2,3,4]}
  if(officerOnly.includes(e.id))e.minRank=Math.max(1,e.minRank||0);
  if(e.id==='l_cao_invite')e.requiredCharacters=['조조'];
  if(e.id==='sp_lubu'){e.min.str=78;e.requiredRelationship={name:'여포',min:30}}
@@ -2939,7 +3199,16 @@ function base(s,e,career){
 }
 function valid(s,e,w){
  const y=year(s),seen=s.seen[e.id];
- if(e.date&&s.realm?.history[e.id]?.status==='시작 이전')return false;
+ if(e.parties&&s.mode==='history'){
+  if(s.trip||s.captive)return false;
+  const h=s.realm?.history[e.id];
+  if(h&&h.status!=='선택 대기'&&!(h.status==='완료'&&!e.parties.includes(s.fid)))return false;
+  if(!e.parties.some(x=>G.exists(s,x))||e.flag&&s.flags[e.flag])return false;
+ }
+ if(e.stage){
+  const a=s.stories[e.arc];
+  if(!a||a.next!==e.id||a.due>s.turn||a.fid&&a.fid!==s.fid||a.name&&(!alive(s,a.name)||G.house(s,a.name)!==a.house||s.npcs[a.name]?.prisoner||s.realm?.npcPrison[a.name]))return false;
+ }
  if(seen!=null&&(e.once||s.turn-seen<e.cool))return false;
  if(e.maxFame<s.stats.fame||e.minAge>age(s)||e.maxAge<age(s)||e.maxWealth<s.stats.gold||e.injured&&!s.injuries)return false;
  if(e.previous&&!s.choices.includes(e.previous)||e.ifFlag&&!s.flags[e.ifFlag]||e.flagNeeded&&!s.flags[e.flagNeeded]||e.notFlag&&s.flags[e.notFlag])return false;
@@ -2957,7 +3226,7 @@ function valid(s,e,w){
  }
  if(e.requiresAll&&!e.requiresAll.every(k=>w.ids.has(k)))return false;
  if(e.requires&&!e.requires.some(k=>w.ids.has(k)))return false;
- if(e.requiredCharacters?.some(k=>!alive(s,k)||s.npcs[k]?.prisoner))return false;
+ if(e.requiredCharacters?.some(k=>!alive(s,k)||s.npcs[k]?.prisoner||s.realm?.npcPrison[k]))return false;
  if(e.requiredRelationship&&(s.bonds[e.requiredRelationship.name]||0)<e.requiredRelationship.min)return false;
  if(people[e.speaker]){
   if(!alive(s,e.speaker)||s.npcs[e.speaker]?.prisoner||s.realm?.npcPrison[e.speaker])return false;
@@ -2984,6 +3253,7 @@ function news(s,r){
   s.heard[e.id]=true;s.news.unshift({id:e.id,date:G.date(s),how});
  }
 }
+G.newsReady=(s,e)=>!!e?.parties&&s.mode==='history'&&scope(s,e)!=='직접'&&valid(s,e,G.world(s));
 Object.assign(G,{hist,scope,news});
 function matches(s,e){return scope(s,e)==='직접'&&base(s,e,G.career(s))&&valid(s,e,G.world(s))}
 function pool(s){
@@ -3009,7 +3279,7 @@ function system(id,tag,speaker,text,...codes){
 }
 function current(s){
  const k=s.card;
- if(Object.hasOwn(byId,k))return bind(s,byId[k]);
+ if(Object.hasOwn(byId,k))return G.card52(s,bind(s,byId[k]));
  if(s.pending?.id===k)return G.pendingCard(s);
  const f=F[s.fid],ruler=SG.ruler(s)||'상관';
  switch(k){
@@ -3051,6 +3321,7 @@ function present(s,e,r){
   const ally=e.speaker==='$mate';
   s.actor=e.speaker==='$lord'?G.ruler(s):e.speaker.startsWith('$')||e.text.includes('{mate')||e.text.includes('{hero')?s.stories[e.arc]?.name||G.findActor(s,e,r,ally):null;
   if(!s.actor&&e.dynamic)return null;
+  if(s.city&&e.local&&s.actor&&!G.local52(s,s.actor)){s.actor=null;return null}
   s.foe=pick(active(s).filter(f=>f.id!==s.fid),r)?.id||null;
  }
  return e.id;
@@ -3191,10 +3462,18 @@ function ally(s,id){
  const t=s.treaty;
  return !!(s.realm&&G.stance(s,s.fid,id)>=3)||id&&id===s.fid||!id||(s.diplomacy[id]||0)>0||!!(t?.ally&&[t.a,t.b].includes(s.fid)&&[t.a,t.b].includes(id));
 }
+G.fields52=(s,p)=>mentors[p.name]||G.K.filter(k=>p[k]>=55&&p[k]>s.stats[k]);
+G.lesson52=(s,p,k)=>{
+ if(k==='health')return 1;
+ const diff=p[k]-s.stats[k],expert=p[k]>=80||mentors[p.name]&&p[k]>=70;
+ if(p.teacher&&p.bond>=75&&p.trust>=40&&diff>0)return Math.min(4,3.25+(p.bond-75)/50+diff/80);
+ const factor=(expert?3:2)+Math.min(.12,(p.bond-50)/250)+Math.min(.15,(diff-15)/130);
+ return Math.round(Math.max(1.6,Math.min(3.25,factor))*100)/100;
+};
 function teacherIssue(s,p){
  if(G.busy(s,p.name))return G.busy(s,p.name);
  if(s.city&&p.place!==s.city)return '같은 도시에 있어야 합니다';
- if(!mentors[p.name])return '전수 분야 없음';
+ if(!G.fields52(s,p).length)return '전수 분야 없음';
  if(!p.alive||p.hurt||p.prisoner)return '현재 수련 불가';
  if(p.teacher)return '';
  if(p.pupil)return '이미 제자로 삼은 인물';
@@ -3280,6 +3559,7 @@ function issue(s,a){
  if(n&&G.people[n]&&G.busy(s,n))return G.busy(s,n);
  if(n&&G.people[n]&&G.place(s,n)!==s.city)return '같은 도시에서 가능합니다';
  if(k==='retainer')return !G.alive(s,n)||G.house(s,n)!==s.fid||!s.staff.includes(n)||s.retainers.includes(n)||s.bonds[n]<30?'직속 부하 · 친밀도 30 필요':'';
+ if(train[k]&&s.stats[k]>=100)return '최고 단계입니다';
  if(train[k]||['rest','treat','work','finance','search'].includes(k))return '';
  if(k==='career')return canCareer(s,a.to);
  if(!G.alive(s,n))return '만날 수 없는 인물';
@@ -3287,7 +3567,7 @@ function issue(s,a){
  if(p.prisoner&&!['hire','freeCaptive','visit'].includes(k))return '포로 상태';
  if(k==='freeCaptive'&&s.rank<3)return '교위 이상 필요';
  if(k==='freeCaptive'&&!p.prisoner)return '포로가 아닙니다';
- if(k==='mentor')return G.teacherIssue(s,p)||(!G.mentors[n]?.includes(a.field)?'수련 분야를 선택하세요':'');
+ if(k==='mentor')return G.teacherIssue(s,p)||(!G.fields52(s,p).includes(a.field)?'수련 분야를 선택하세요':'');
  if(k==='oath'&&p.str>=90&&s.stats.fame<60&&!s.count.giant)return '명장과의 결의는 명성 60 또는 명장 상대 1승 필요';
  if(k==='oath'&&(p.bond<75||p.trust<45||p.oath))return '친밀도 75 · 신뢰 45 필요';
  if(k==='pupil'&&(p.teacher||p.pupil||p.bond<42||Math.max(...G.K.map(x=>s.stats[x]-p[x]))<15))return '친구이며 한 분야에서 15 이상 앞서야 합니다';
@@ -3300,6 +3580,9 @@ function issue(s,a){
  if(k==='rank'&&p.merit<30)return '부하 공적 30 필요';
  return '';
 }
+function ctxTraining(s,c,k,method,streak){
+ c.method52=method;c.repeat52=Math.max(.86,1-Math.max(0,streak-3)*.025);
+}
 function direct(s,a,r=Math.random){
  const err=issue(s,a);if(err)return {error:err};
  const {key:k,name:n,field}=a,p=n?G.person(s,n):null;
@@ -3310,12 +3593,12 @@ function direct(s,a,r=Math.random){
  const f=G.factions[s.fid];
  if(train[k]){
   const focus=!!a.focus,streak=s.practice.key===k?s.practice.n+1:1;
-  const base=(focus?23:13)+Math.floor(r()*(focus?16:12));
-  const amount=base*Math.max(.61,1-(streak-1)*.055);
-  c.practice=k;s.practice={key:k,n:streak};c.choice=(focus?'집중 ':'')+train[k];
-  G.gain(s,k,amount,c);c.fx.stress=(focus?6:3)+Math.min(4,Math.floor(streak/4));
+  const base=13+Math.floor(r()*12);
+  ctxTraining(s,c,k,focus?1.5:1,streak);
+  c.practice=k;s.practice={key:k,n:streak};c.choice=(focus?'수련장 · ':'혼자 · ')+train[k];
+  G.gain(s,k,base,c);c.fx.stress=(focus?6:3)+Math.min(4,Math.floor(streak/4));
   c.fx.hp=focus?-3:-1;c.fx.merit=f.free?0:2;
-  if(streak>=4)c.notes.push('반복 수련 · 효율 '+Math.round(100*amount/base)+'%');
+  if(streak>=4)c.notes.push('반복 수련 · 효율 '+Math.round(100*c.repeat52)+'%');
   s.count.training++;if(s.count.training===24)G.addTrait(s,'성실',c.notes);
  }else{
   s.practice={};
@@ -3354,7 +3637,10 @@ function direct(s,a,r=Math.random){
   case 'mentor':{
    const t=G.patch(s,n);t.teacher=true;t.lessons=(t.lessons||0)+1;
    if(field==='health'){c.fx.hp=23;s.medicine+=2;G.cure(s,3)}
-   else G.gain(s,field,80+Math.floor(r()*121),c,'mentor');
+   else {
+    ctxTraining(s,c,field,G.lesson52(s,p,field),1);
+    G.gain(s,field,13+Math.floor(r()*12),c,'mentor');
+   }
    c.fx.stress=7;c.fx.fame=2;G.bond(s,n,4,4);s.count.lessons++;
    c.notes.push(n+' 문하 · '+t.lessons+'회');
    if(t.lessons>=8)G.addTrait(s,G.mentorTrait[field],c.notes);break;
@@ -3607,7 +3893,7 @@ function settle(s,result,r){
   }
   if(loss){c.fx.fame=-2;s.count.losses++}
   G.gain(s,b.talk?'int':'str',won?50+Math.floor(r()*101):drew?33:22,c);
-  if(b.talk){G.gain(s,b.me.last===3?'cha':'pol',won?45:15,c);if(p.fid&&p.fid!==s.fid)s.diplomacy[p.fid]=(s.diplomacy[p.fid]||0)+(won?1:-1)}
+  if(b.talk){if(b.me.last===3)G.gain(s,'pol',8,c);G.gain(s,b.me.last===3?'cha':'pol',won?45:15,c);if(p.fid&&p.fid!==s.fid)s.diplomacy[p.fid]=(s.diplomacy[p.fid]||0)+(won?1:-1)}
   if(real&&won&&!p.lord&&r()<.42){a.prisoner=true;c.notes.push(n+' 생포 · 인맥에서 석방 또는 영입')}
   if(real&&loss){
    c.fx.hp=-12-Math.floor(r()*17);
@@ -3800,7 +4086,7 @@ function complete(s,c,r=Math.random){
  G.afterAction?.(s,c,r);
  const deltas=Object.keys(labels).filter(k=>p[k]!==b[k]).map(key=>({key,n:p[key]-b[key]}));
  const growth=Object.keys(c.exp).map(k=>({k,xp:s.xp[k],need:G.need(p[k])}));
- const log={growth,date:stamp,title:c.title,choice:c.choice,result:c.result,deltas,notes,exp:c.exp,months,ticks,rounds:c.rounds||null};
+ const log={growth,...(c.detail52?{detail52:c.detail52}:{}),date:stamp,title:c.title,choice:c.choice,result:c.result,deltas,notes,exp:c.exp,months,ticks,rounds:c.rounds||null};
  s.log.unshift(log);if(s.log.length>300)s.log.length=300;
  if(c.historical||notes.some(v=>/승진|특별|완결|등용 성공|배신|역사 변경|희귀 특성/.test(v)))s.milestones.push([stamp,c.title,c.choice,c.result,...notes].join(' · '));
  if(!s.end&&(ticks||s.card==='poor'&&s.stats.gold||G.byId[s.card]&&!G.matches(s,G.byId[s.card]))){
@@ -3824,12 +4110,13 @@ function choiceIssue(s,o){
  if(['fight','sparring'].includes(o.action)&&(s.conditions.중상||s.stats.hp<18))return '중상 또는 건강 18 미만';
  return '';
 }
-function apply(s,index,target,r=Math.random){
+function apply(s,index,target,r=Math.random,token){
  if(s.end||s.battle)return;
  if(s.war)return {error:'군영에서 작전을 계속하세요.'};
  const e=current(s),o=e.choices[index],issue=choiceIssue(s,o);
  if(issue)return {error:issue};
- const a=o.action,needs=['offer','work','exile'].includes(a),n=people[e.speaker]?e.speaker:s.actor;
+ if(token&&token!==G.token52(s,e)||G.byId[s.card]&&(!G.matches(s,G.byId[s.card])||e.local&&s.actor&&!G.local52(s,s.actor))||e.group==='역사'&&(s.trip||s.captive||!G.exists(s,s.fid)))return {error:'소속이나 현장 상황이 달라졌습니다. 사건을 다시 확인하세요.'};
+ const a=o.action,needs=['offer','work','exile','desert52'].includes(a),n=e.remote||e.group==='역사'&&!people[e.speaker]?null:people[e.speaker]?e.speaker:s.actor;
  if(needs&&!targets(s,o).some(f=>f.id===target))return {error:'유효한 소속을 선택하세요.'};
  if(['fight','argue','sparring'].includes(a))return G.openBattle(s,n,a==='fight'?'battle':a==='argue'?'debate':'duel',{id:e.id,index},r);
  const c=context(s,e.tag,o.label),notes=c.notes,p=s.stats,f=F[s.fid];
@@ -3855,7 +4142,7 @@ function apply(s,index,target,r=Math.random){
   const d=(s.bonds[n]||0)-prev;
   if(d)notes.push(n+' 친밀도 '+(d>0?'+':'')+d);
  }
- recordChoice(s,e,index,c,win,n);
+ recordChoice(s,e,index,c,win,e.arc&&s.actor?s.actor:n);
  if(e.id==='rescue')G.jailResult(s,c,e,a,win,r);
  if(outcome?.flag)flag(s,outcome.flag);
  if(outcome?.diplomacy&&s.foe)s.diplomacy[s.foe]=(s.diplomacy[s.foe]||0)+outcome.diplomacy;
@@ -3877,6 +4164,7 @@ function apply(s,index,target,r=Math.random){
   if(key==='f')c.cause='dead_loyalty';
   if(key==='p'){fx.loy=18;notes.push('감형 · 근신 처분')}
  }
+ if(!win&&o.test&&G.K.includes(o.test)&&!fx[o.test])G.gain(s,o.test,4,c);
  if(c.historical&&!Object.keys(c.fx).some(k=>G.K.includes(k)))G.gain(s,o.test||'cmd',c.major?108:20,c,'history');
  if(fx.hp<0)c.death=a==='defend'?'loyal':o.test==='str'?'dead_might':o.test==='int'?'dead_wit':null;
  if(a==='promote'&&s.card==='promote'&&G.eligible(s)){
@@ -3898,6 +4186,7 @@ function apply(s,index,target,r=Math.random){
   const next=post.index;
   if(transfer(s,s.pending.target,notes,'초빙')){s.rank=next;notes.push('임명 · '+G.rankName(s))}
  }else if(a==='approve')G.enlist(s,s.pending.n,c,s.pending.method);
+ else if(a==='desert52'){if(win){c.stay52=true;transfer(s,target,notes,'탈영 후 귀순')}else notes.push('탈영 실패 · 원대 복귀')}
  else if(needs)transfer(s,target,notes);
  else if(a==='turncoat')transfer(s,'han',notes);
  else if(a==='cao')transfer(s,'cao',notes);
@@ -4358,7 +4647,9 @@ function upcoming(s){
  return Object.keys(campaigns).filter(id=>{
   const e=G.byId[id],d=G.time(s)-e.date*12-e.at;
   return !s.realm?.history[id]?.end&&!['시작 이전','조건 불충족','전선 변경'].includes(s.realm?.history[id]?.status)&&s.seen[id]==null&&campaigns[id][1].split(' ').includes(s.fid)&&d>=(id==="h_lu"?-1:0)&&d<e.window&&(!e.forbiddenFlags||!e.forbiddenFlags.some(x=>s.flags[x]))&&
-   (e.requiresAll||e.requires||[]).every(fid=>G.exists(s,fid))&&(!e.requiredCharacters||e.requiredCharacters.every(n=>G.alive(s,n)));
+   (e.requiresAll||e.requires||[]).every(fid=>G.exists(s,fid))&&(!e.requiredCharacters||e.requiredCharacters.every(n=>G.alive(s,n)&&!s.npcs[n]?.prisoner&&!s.realm?.npcPrison[n]))&&
+   !s.flags[e.flag]&&(!e.requiredFlags||e.requiredFlags.every(x=>s.flags[x]))&&
+   !G.ally(s,G.fronts[id][s.fid===G.fronts[id][0]||!G.fronts[id].includes(s.fid)&&['h_yellow','h_gate','h_lu'].includes(id)?1:0]);
  });
 }
 function strength(s){
@@ -4380,6 +4671,7 @@ function military(s,op,arg,r){
    const problem=G.logistics(s,arg,c);if(problem)return err(problem);
    if(arg==='지원'){c.ticks=0;return G.free51(s,c)}
    if(arg==='훈련'){u.drill=clamp(u.drill+16);u.fatigue=clamp(u.fatigue+10);G.gain(s,'cmd',18,c);u.xp+=8}
+   if(arg==='보급'){G.gain(s,'pol',10,c);G.gain(s,'cmd',7,c)}
    if(arg==='정비')u.arms=clamp(u.arms+20);
    
    if(arg==='휴식'){u.fatigue=clamp(u.fatigue-45);u.morale=clamp(u.morale+20)}
@@ -4438,7 +4730,8 @@ function afterAction(s,c,r){
  if(c.fid!==s.fid){
   if(s.realm){s.realm.order=null;s.realm.victor=null;s.realm.failures=0}
   s.trip=null;s.roadEvent=null;
-  if(!F[s.fid].free)G.post(s,G.home(s,s.fid));
+  if(c.stay52)c.notes.push(s.city+' 체류 · 새 본거지는 지도에서 이동');
+  else if(!F[s.fid].free)G.post(s,G.home(s,s.fid));
   s.budget=0;
   if(s.war){s.war=null;c.notes.push('소속 변경 · 전역 종료')}
   if(!c.notes.some(x=>x.includes('계승')))s.unit.size=0;
@@ -4457,7 +4750,7 @@ function travel(s,place){return G.route(s,place)?.time??null}
 function command(s,op,arg,r=Math.random){
  const err=error=>({error});
  if(s.battle||s.end)return err('진행 중인 대결을 먼저 마치세요.');
- if(G.required(s)&&!(op==='startwar'&&s.card===arg)&&op!=='claim')return err('긴급 사건을 먼저 확인하세요.');
+ if(G.required(s)&&!(op==='walk'&&G.depart52(s,arg))&&!(op==='startwar'&&s.card===arg)&&op!=='claim')return err('긴급 사건을 먼저 확인하세요.');
  if(s.war&&!['tactic','war','field','unit'].includes(op))return err('전역을 먼저 마치세요.');
  if(op==='court')return G.court(s,arg,r);
  if(op==='tactic')return G.tactic(s,arg,r);
@@ -4481,7 +4774,7 @@ function command(s,op,arg,r=Math.random){
   s.claims.push(s.goal);c.choice=G.goals[s.goal][0];s.goal=null;c.fx.gold=18;c.notes.push('목표 보상');c.ticks=0;break;
  case 'support':{
   const item=s.news.find(x=>x.id===arg);
-  if(!item||item.how!=='간접'||item.sent||s.stats.gold<8||!G.hist.some(e=>e.id===arg&&G.time(s)-e.date*12-e.at<e.window))return err('지원 기한 경과 또는 자금 부족');
+  if(!item||!G.newsReady(s,G.byId[arg])||G.scope(s,G.byId[arg])!=='간접'||item.how!=='간접'||item.sent||s.stats.gold<8||!G.hist.some(e=>e.id===arg&&G.time(s)-e.date*12-e.at<e.window))return err('지원 기한 경과 또는 자금 부족');
   c.choice='구호 자금 전달';c.fx={gold:-8,fame:3,merit:4};item.sent=true;break}
  case 'travel':return G.walk(s,arg,r);
  case 'explore':{
@@ -4779,7 +5072,7 @@ function route(s,end,army=false,alt=false){
  return routes(s,army,s.city+'-'+q.path[1],true)[end];
 }
 function walk(s,arg,r=Math.random){
- if(s.war||s.captive||s.battle||s.end||G.required(s))return {error:'먼저 전역이나 긴급 사건을 마치세요.'};
+ if(s.war||s.captive||s.battle||s.end||G.required(s)&&!G.depart52(s,arg))return {error:'먼저 전역이나 긴급 사건을 마치세요.'};
  const [dest,how,option]=arg.split('|'),c=G.context(s,'길 위에서',dest);
  if(dest==='cancel'&&!s.roadEvent){s.trip=null;s.roadEvent=null;c.ticks=0;c.choice='이동 중단';return G.complete(s,c,r)}
  if(s.roadEvent){
@@ -5489,7 +5782,7 @@ function worldResult(s,col,won,c=null){
 function launchStory(s,id){
  const [atk,def,n]=fronts[id],q=s.realm,e=G.byId[id];
  const dst=s.land[n],base=empire(s,atk).filter(k=>k!==n).sort((a,b)=>s.land[b].garrison-s.land[a].garrison)[0]||G.home(s,atk);
- if(!G.exists(s,atk)||!G.exists(s,def)||dst.owner!==def||!G.alive(s,G.ruler(s,F[atk]))&&id==='h_lu'||q.columns.some(x=>x.to===n))return false;
+ if(G.stance(s,atk,def)>=3||!G.exists(s,atk)||!G.exists(s,def)||dst.owner!==def||!G.alive(s,G.ruler(s,F[atk]))&&id==='h_lu'||q.columns.some(x=>x.to===n))return false;
  const a=s.land[base],t=s.nations[atk];
  // Concentrate existing reserves in the staging town, never mint reinforcements.
  if(a.owner===atk)a.garrison+=Math.min(G.reserve(s,atk),Math.max(0,Math.ceil(dst.garrison*1.48)-a.garrison));
@@ -5524,13 +5817,13 @@ function checkHistory(s){
   }
   if(d<0)continue;
   if(s.seen[id]!=null){q.history[id]={at:t,status:'완료'};continue}
-  const ok=(!e.requiredFlags||e.requiredFlags.every(k=>s.flags[k]))&&(!e.requiresAll||e.requiresAll.every(x=>G.exists(s,x)))&&(!e.requires||e.requires.some(x=>G.exists(s,x)))&&(!e.requiredCharacters||e.requiredCharacters.every(n=>G.alive(s,n)&&!q.npcPrison[n]))&&!e.forbiddenFlags?.some(x=>s.flags[x])&&e.parties.some(x=>G.exists(s,x));
+  const ok=(!e.requiredFlags||e.requiredFlags.every(k=>s.flags[k]))&&(!e.requiresAll||e.requiresAll.every(x=>G.exists(s,x)))&&(!e.requires||e.requires.some(x=>G.exists(s,x)))&&(!e.requiredCharacters||e.requiredCharacters.every(n=>G.alive(s,n)&&!s.npcs[n]?.prisoner&&!q.npcPrison[n]))&&!e.forbiddenFlags?.some(x=>s.flags[x])&&e.parties.some(x=>G.exists(s,x));
   if(!ok||t>=e.date*12+e.at+e.window){q.history[id]={at:t,status:'조건 불충족'};continue}
   if(fronts[id]){
    if(!launchStory(s,id)&&t>=e.date*12+e.at+e.window-1)q.history[id]={at:t,status:'전선 변경'};
    continue;
   }
-  const actors=e.parties.filter(x=>G.exists(s,x)),a=actors[0],b=actors[1],site=G.home(s,a);
+  const actors=e.parties.filter(x=>G.exists(s,x)),a=actors[0],b=actors[1],site=G.site52(id)||G.home(s,a);
   q.history[id]={at:t,status:e.parties.includes(s.fid)?'선택 대기':'완료',site};
   if(b)q.pacts[[a,b].sort().join('/')]=['h_league','h_court','h_cottage'].includes(id)?3:-3;
   if(id==='h_league')for(const ally of actors.slice(1))q.pacts[['dong',ally].sort().join('/')]=-4;
@@ -5867,7 +6160,7 @@ function damage(s,u,v,i){
  const adj=([2,3,1,2,0,4,6][t]===b?13:0)+(t===6&&[3,4].includes(terrainAt(w,u.pos))?21:0)+(t===2&&w.weather==='폭우'?-20:0);
  const bonus=(u.leader==='여포'&&i===2?12:0)+(u.leader==='장료'&&(i===5||u.size<v.size)?9:0)+(u.leader==='주유'&&(g.effect==='화공'||t===6)?11:0)+(u.leader==='조운'&&i===2?8:0)-(v.leader==='사마의'&&w.round>3?9:0)-(v.leader==='고순'?6:0);
  const flank=w.defending&&g.wall&&!u.side?Math.max(0,Math.min(14,(G.effective(s,'cmd')-42)*.26)):0;
- const factor=70+flank+bonus+(u.player?s.unit.arms*.12+G.gear(s,0)+Math.min(6,s.guards*.3):0)-(v.player?G.gear(s,1):0)+rank*.22+force*.14+adj+u.morale*.3+u.drill*.14-u.fatigue*.24+u.stance*14-(u.confused?33:0)-(u.food?0:36)-(v.guard||v.cover?44:0)-terrainBonus[terrainAt(w,v.pos)]+v.stance*9+(u.side?0:w.scout*.46);
+ const factor=70+flank+bonus+(u.player?s.unit.arms*.12+G.gear(s,0)+Math.min(6,s.guards*.3):0)-(v.player?G.gear(s,1):0)+rank*.22+force*.14+adj+u.morale*.3+u.drill*.14-u.fatigue*.24+u.stance*14-(u.confused?33:0)-(u.food?0:36)-(v.cover?40:v.guard?32:0)-terrainBonus[terrainAt(w,v.pos)]+v.stance*9+(u.side?0:w.scout*.46);
  const base=(Math.min(u.size,v.max*(v.player?.95:1.45))*.68+Math.min(v.max,u.size*3)*.13)*(.21+(i===2?.13:i===4?.2:i===5?.17:0));
  return Math.min(v.size,Math.max(1,Math.round(base*clamp(factor,20,185)/100)));
 }
@@ -5940,11 +6233,29 @@ function plan(s,u,style='균형'){
   if(options(s,2,u).length&&(style==='공격'||u.fatigue<38))return choose(2);
   return choose(1,attacks);
  }
- if(skills.length&&((u.player&&style!=='공격'&&w.round%2===0)||w.round%3===1))return choose(7,skills);
+ // Watch the flanks before committing. Waiting indefinitely cannot secure an attacking objective.
+ const pressure=p=>foes.reduce((n,f)=>n+(dist(g,p,f.pos)<=(type(f)===2?2:1)?1:0),0);
+ const support=p=>own.filter(a=>a!==u&&dist(g,p,a.pos)<=2).length;
+ const rush=style==='공격',hold=style==='방어'&&w.defending;
  const targets=reach(w,u);
- const score=p=>Math.min(...foes.map(f=>dist(g,p,f.pos)))*1.25+dist(g,p,base)*.43-terrainBonus[terrainAt(w,p)]*.008;
- if(targets.length&&foes.length&&style!=='방어'&&!(w.defending&&u.player&&u.pos===Math.floor(g.tiles.length/2)+g.n&&style!=='공격'))return choose(0,targets.sort((a,b)=>score(a)-score(b)));
- if(options(s,9,u).length&&u.morale<60)return choose(9,[u.pos]);
+ const score=p=>{
+  const near=Math.min(...foes.map(f=>dist(g,p,f.pos))),risk=pressure(p);
+  const exposed=Math.max(0,risk-Math.min(2,support(p)));
+  return near*1.25+dist(g,p,base)*(rush?.58:.43)-terrainBonus[terrainAt(w,p)]*.018+
+   (u.player?exposed*2.1+Math.max(0,risk-1)*1.7:exposed*.36);
+ };
+ if(foes.length)targets.sort((a,b)=>score(a)-score(b));
+ const first=targets[0],danger=targets.length&&pressure(first)>1;
+ if(skills.length&&(u.player&&(danger||rush||w.round%2===0)||w.round%3===1))return choose(7,skills);
+ if(targets.length&&foes.length&&!hold){
+  const outgunned=first!=null&&foes.some(v=>dist(g,v.pos,first)===1&&v.size>u.size*1.75);
+  const advance=!u.player||rush||style!=='방어'||w.round>=3&&!outgunned;
+  if(advance&&!(w.defending&&u.player&&u.pos===Math.floor(g.tiles.length/2)+g.n&&!rush)){
+   if(u.player&&danger&&w.round<3)return choose(3);
+   return choose(0,targets);
+  }
+ }
+ if(options(s,9,u).includes(u.pos)&&u.morale<60)return choose(9,[u.pos]);
  return choose(3);
 }
 function storyTurn(s,w,c,r){
@@ -5979,7 +6290,7 @@ function endCheck(w){
  if(a.some(u=>u.pos===(g.n>>1))&&(!siege(w)||w.defending||!g.wall)||w.id==='h_shao'&&a.some(u=>u.pos===g.n-1))return [true,'적진 점령'];
  if(b.some(u=>u.pos===g.tiles.length-1-(g.n>>1))&&(!w.defending||!g.wall))return [false,'본진 함락'];
  if(w.round>=g.limit){
-  const win=w.defending&&g.wall>0&&w.friendly>=w.first*.25||w.friendly/w.first>w.hostile/w.second*1.08&&(!siege(w)||w.defending||!g.wall);
+  const win=w.defending&&g.wall>0&&w.friendly>=w.first*.35&&w.friendly/w.first>=w.hostile/w.second*.65||w.friendly/w.first>w.hostile/w.second*1.08&&(!siege(w)||w.defending||!g.wall);
   return [win,win?'방어선 유지':'작전 시한 초과'];
  }
 }
@@ -6064,7 +6375,7 @@ function settle(s,w,c,r){
  if(won){
   s.wonWars++;G.loot(s,c,r,G.campaigns[w.id]?3:2);G.teach(s,2,c,r);s.commendation=s.rank+1;
  }
- G.gain(s,'cmd',18+bonus,c);G.gain(s,w.scout>10||s.path!=='army'?'int':'str',won?20:10,c);
+ G.gain(s,'cmd',18+bonus,c);G.gain(s,w.scout>10||s.path!=='army'?'str':'int',7,c);G.gain(s,w.scout>10||s.path!=='army'?'int':'str',won?20:10,c);
  if(w.grid?.detail?.wins){s.favor=clamp(s.favor+Math.min(4,w.grid.detail.wins));c.fx.fame+=Math.ceil(w.grid.detail.wins/3)}
  for(const u of w.grid?.units||[])if(u.leader)G.npcTrain(s,u.leader,'cmd',15+w.round);
  q.glory+=merit;c.result=won?'전쟁 승리':'철군 보고';
@@ -6103,10 +6414,10 @@ function front(s,op,arg,r){
  switch(w.stage){
   case 0:w.vanguard=!i;w.scout+=i?5:0;G.post(s,w.site);c.notes.push(w.site+' 도착');break;
   case 1:
-   if(i===0){const problem=G.logistics(s,'보급',c);if(problem)return err(problem)}
+   if(i===0){const problem=G.logistics(s,'보급',c);if(problem)return err(problem);G.gain(s,'cmd',6,c);G.gain(s,'pol',8,c)}
    if(i===1){if(u.morale>=100)return err('사기가 이미 최대입니다.');u.morale=clamp(u.morale+25)}
    if(i===3)w.stage=3;break;
-  case 2:w.scout+=i?7:16;if(!i)c.fx.hp=-4;break;
+  case 2:G.gain(s,'int',12,c);w.scout+=i?7:16;if(!i)c.fx.hp=-4;break;
   case 3:if(i&&s.rank<5)return err('장군 이상 필요');w.scout+=i?17:0;break;
   case 5:
    if(i===2){w.rescue=true;c.choice='여포 구출';c.fx.hp=-7}
@@ -6408,7 +6719,7 @@ Object.assign(G,{badge,vista,mapHouse,itemIcon});
 })();
 </script>
 <script>(()=>{
-const VERSION=51,key='samgukji.life.v51',v5='samgukji.life.v5',v41='samgukji.life.v41',v4='samgukji.life.v4',prevKey='samgukji.life.v3',old='samgukji.life.v2',legacy='samgukji_survival_endings_v1';
+const VERSION=52,key='samgukji.life.v52',v51='samgukji.life.v51',v5='samgukji.life.v5',v41='samgukji.life.v41',v4='samgukji.life.v4',prevKey='samgukji.life.v3',old='samgukji.life.v2',legacy='samgukji_survival_endings_v1';
 const validId=(obj,id)=>typeof id==='string'&&Object.hasOwn(obj,id);
 const integer=(v,max=1e9,min=0)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const str=v=>typeof v==='string'&&v.length<=512;
@@ -6426,6 +6737,7 @@ function checkAdventure(s){
  if(s.porters!=null&&!integer(s.porters,5))return false;
  if(!unique(s.retainers,person)||!unique(s.claims,k=>validId(G.goals,k))||!object(s.done,(id,x)=>integer(+id,G.quests.length-1)&&x===true))return false;
  if(!['streak','wars','wonWars','explored','discoveries','foundGear'].every(k=>integer(s[k]))||!str(s.home)||!str(s.tale)||!record(s.heard)||!record(s.tutorial))return false;
+ if(s.log.some(x=>x.detail52!=null&&(!record(x.detail52)||!G.K.includes(x.detail52.k)||!'level after base method age speed b efficiency rate repeat n'.split(' ').every(k=>Number.isFinite(x.detail52[k])))))return false;
  if(s.news.some(x=>!['간접','소식'].includes(x.how))||s.log.some(x=>x.rounds!=null&&!array(x.rounds,str)||x.growth!=null&&!array(x.growth,a=>G.K.includes(a.k)&&integer(a.xp,3000)&&integer(a.need,3000))))return false;
  const p=s.quest,u=s.unit,w=s.war,b=s.battle;
  if(p&&(!integer(p.id,G.quests.length-1)||s.done[p.id]||!integer(p.step,4)||p.step===4&&!G.quests[p.id].epilogue||p.final!=null&&!integer(p.final,1)||!integer(p.hits,4)||!integer(p.due)||!faction(p.fid)||!G.regions.includes(p.place)||
@@ -6539,25 +6851,38 @@ function vault(storage,warning=()=>{}){
    }
    if(data.version===4){SG.upgrade41(data.state);data.migrated=data.migrated||4;data.version=41}
    if(data.version===41){SG.initRealm(data.state,()=>.51,true);data.migrated=data.migrated||41;data.version=5}
-   if(data.version===5){SG.upgrade51(data.state);data.migrated=data.migrated||5;data.version=VERSION}
+   if(data.version===5){SG.upgrade51(data.state);data.migrated=data.migrated||5;data.version=51}
+   if(data.version===51){
+    const s=data.state;
+    if(!s.battle&&!s.end&&SG.byId[s.card]&&!SG.matches(s,SG.byId[s.card]))s.card=SG.draw(s,()=>.52);
+    data.migrated=data.migrated||51;data.version=VERSION;
+   }
    if(data.version===VERSION&&integer(data.time,1e14)&&validate(data.state))return data;
   }catch{}
   throw Error('저장 파일이 손상되었거나 지원하지 않는 버전입니다.');
  };
  const load=i=>{
-  const raw=read(key+'.'+i)??read(v5+'.'+i)??read(v41+'.'+i)??read(v4+'.'+i)??read(prevKey+'.'+i)??read(old+'.'+i);
-  if(raw===null)return null;
-  try{return decode(raw)}catch{
-   try{return {...decode(read(key+'.'+i+'.bak')??read(v5+'.'+i+'.bak')??read(v41+'.'+i+'.bak')??read(v4+'.'+i+'.bak')??read(prevKey+'.'+i+'.bak')),recovered:true}}catch{return {error:true}}
+  let damaged=false;
+  for(const prefix of [key,v51,v5,v41,v4,prevKey,old]){
+   for(const suffix of ['','.bak']){
+    const blob=read(prefix+'.'+i+suffix);
+    if(blob==null)continue;
+    try{
+     const d=decode(blob);
+     if(damaged||suffix)d.recovered=true;
+     return d;
+    }catch{damaged=true}
+   }
   }
+  return damaged?{error:true}:null;
  };
  const ids=new Set();
- for(const id of [legacy,old+'.book',prevKey+'.book',v4+'.book',v41+'.book',v5+'.book',key+'.book']){
+ for(const id of [legacy,old+'.book',prevKey+'.book',v4+'.book',v41+'.book',v5+'.book',v51+'.book',key+'.book']){
   try{const a=JSON.parse(read(id));if(Array.isArray(a))a.filter(k=>validId(SG.endings,k)).forEach(k=>ids.add(k))}catch{}
  }
  const settings={sound:true,volume:45,simple:false,music:false};
  const setSettings=o=>{if(typeof o?.sound==='boolean'&&integer(o.volume,100))Object.assign(settings,{sound:o.sound,volume:o.volume,low:o.low===true,simple:o.simple===true,music:o.music===true})};
- try{setSettings(JSON.parse(read(key+'.settings')??read(v5+'.settings')??read(v41+'.settings')??read(v4+'.settings')??read(prevKey+'.settings')??read(old+'.settings')))}catch{}
+ try{setSettings(JSON.parse(read(key+'.settings')??read(v51+'.settings')??read(v5+'.settings')??read(v41+'.settings')??read(v4+'.settings')??read(prevKey+'.settings')??read(old+'.settings')))}catch{}
  function sync(){write(key+'.settings',settings);write(key+'.book',[...ids]);if(!memory.size)warning('')}
  function save(i,s){
   let prev;try{prev=storage.getItem(key+'.'+i)}catch{}
@@ -6586,7 +6911,7 @@ function vault(storage,warning=()=>{}){
   save(i,d.state);
   return d.state;
  }
- const raw=i=>read(key+'.'+i)??read(v5+'.'+i)??read(v41+'.'+i)??read(v4+'.'+i)??read(prevKey+'.'+i)??read(old+'.'+i);
+ const raw=i=>read(key+'.'+i)??read(v51+'.'+i)??read(v5+'.'+i)??read(v41+'.'+i)??read(v4+'.'+i)??read(prevKey+'.'+i)??read(old+'.'+i);
  function retry(){
   for(const [k,v] of memory)try{if(/\.\d$/.test(k))decode(v);storage.setItem(k,v);memory.delete(k)}catch{}
   if(!memory.size)warning('');
@@ -6668,15 +6993,27 @@ function titleScreen(sound){
    ${[['new','new','새 인생 시작'],['slots','save','이어하기'],['book','book','엔딩 도감']].map(([a,i,l])=>`<button class="brush" data-act="${a}">${icon(i)}<span>${l}</span><b></b></button>`).join('')}
   </nav></section>
   <button class="how" data-act="help">${icon('help')}게임 방법</button>
-  <small class="version">V0.5.1 · 새로운 삼국지</small>`;
+  <small class="version">V0.5.2 · 성장과 출정</small>`;
 }
 function portrait(name,group=''){return SG.sd(name,group)}
-const dtext=d=>`<span class="${(d.n>0)!==(d.key==='stress')?'gain':'loss'}">${SG.labels[d.key]} ${d.n>0?'+':''}${d.n}</span>`;
+function effect52(c){
+ const items=Object.entries(c.fx).filter(([k,n])=>n).map(([k,n])=>SG.labels[k]+(SG.K.includes(k)?n>0?' EXP':' 부담':n>0?'↑':'↓'));
+ return (items.slice(0,3).join(' · ')||'상황에 따라 결정')+(items.length&&c.test?' 가능':'');
+}
+const dtext=d=>`<span class="${(d.n>0)!==(d.key==='stress')?'gain':'loss'}">${SG.labels[d.key]} ${d.n>0?'▲ +':'▼ '}${d.n}${d.key==='stress'&&d.n>0?' 주의':''}</span>`;
+function detail52(log){
+ const v=log.detail52;if(!v)return '';
+ const g=log.growth.find(x=>x.k===v.k);if(!g)return '';
+ const plus=v.after-v.level,fmt=n=>+n.toFixed(2);
+ return `<div class="learning52"><strong>${SG.labels[v.k]} ${v.level}${plus?' → '+v.after+'　▲ +'+plus:' · 수련 중'}</strong>
+ <p>기본 ${fmt(v.base)} EXP · 구간 ×${v.rate} · 나이 ×${v.age}<br>재능 ×${v.speed} · ${v.method>1.5?'스승':'방식'} ×${fmt(v.method)} · 기타 ${v.b>=0?'+':''}${v.b}%<br>반복 ×${fmt(v.repeat)} · 잠재력 ×${v.efficiency}</p>
+ <b>+${v.n} EXP</b> · ${g.need?g.xp+' / '+g.need+'　남은 경험 '+(g.need-g.xp):'최고 단계'}</div>`;
+}
 function feedback(log){
- return `<b>${log.result==='확정'?'':escape(log.result)+' · '}${escape(log.choice)}</b> ${log.notes.map(escape).join(' · ')}<div class="deltas">${log.deltas.map(dtext).join('')+Object.entries(log.exp||{}).map(([k,n])=>'<span class="gain">'+SG.labels[k]+' 경험 +'+n+'</span>').join('')||'능력치 변동 없음'}</div>`;
+ return `<b>${log.result==='확정'?'':escape(log.result)+' · '}${escape(log.choice)}</b> ${detail52(log)}${log.notes.filter(t=>!log.detail52||!t.includes(' 성장 · ')).map(escape).join(' · ')}<div class="deltas">${log.deltas.map(dtext).join('')+Object.entries(log.exp||{}).map(([k,n])=>'<span class="gain">'+SG.labels[k]+' EXP +'+n+'</span>').join('')||'능력치 변동 없음'}</div>`;
 }
 function stats(s){
- return `<div class="stats">${Object.entries(SG.labels).map(([k,l],i)=>`<div class="stat ${k}" data-stat="${k}"><label>${l}</label><b>${s.stats[k]}</b>${i===8||i===9?'':`<div class="track"><i style="width:${k==='hp'?s.stats.hp*100/SG.maxHP(s):s.stats[k]}%"></i></div>`}</div>`).join('')}</div>`;
+ return `<div class="stats">${Object.entries(SG.labels).map(([k,l],i)=>`<div class="stat ${k}" data-stat="${k}"><label>${l}</label><b>${s.stats[k]}${SG.K.includes(k)&&SG.gearBonus(s,k)?'<em>+'+SG.gearBonus(s,k)+'</em>':''}</b>${i===8||i===9?'':`<div class="track"><i style="width:${k==='hp'?s.stats.hp*100/SG.maxHP(s):s.stats[k]}%"></i></div>`}</div>`).join('')}</div>`;
 }
 const identity=s=>`<div class="identity">${portrait('검객','avatar')}<div><b>${escape(s.name)}</b> · ${SG.age(s)}세<small>${s.origin} · ${SG.rankName(s)}</small></div></div>`;
 function faction(s){
@@ -6698,13 +7035,13 @@ function playScreen(s){
  <div class="board">
  <aside class="left"><h3>${icon('person')} 인물</h3>${identity(s)}${warn?'<span class="warn">'+warn+'</span>':''}${stats(s)}${btn('person','성장 상세')}</aside>
  <section class="stage" data-count="${count}">
- <div class="card ${['역사','돌발','연속'].includes(e.group)?'arrival':''}" id="card"><div class="tag">${SG.category(e)}${SG.campaigns[e.id]&&!s.war&&SG.upcoming(s).includes(e.id)?btn('run:startwar:'+e.id,'전역 참전'):''}</div>
+ <div class="card ${['역사','돌발','연속'].includes(e.group)?'arrival':''}" id="card"><div class="tag">${SG.category(e)}${e.site&&SG.depart52(s,e.site)?btn('map:'+e.site,e.site+' 경로 ›','routeTag52'):''}${SG.campaigns[e.id]&&!s.war&&SG.upcoming(s).includes(e.id)?btn('run:startwar:'+e.id,'전역 참전'):''}</div>
  ${portrait(e.speaker,'large')}<div class="speaker">${SG.people[e.speaker]?btn('npc:'+e.speaker,e.speaker+' <small>›</small>','speakerbtn'):e.speaker}</div>
  ${['역사','세력','특수','돌발','연속'].includes(e.group)?`<h2>${e.tag}</h2>`:''}
  <div class="story">${e.text}</div>
  <small class="guide">${SG.required(s)?'먼저 해결해야 할 사건입니다':count===2?'‹　카드를 밀거나 아래에서 선택하세요　›':'아래에서 행동을 선택하세요'}</small>
  <div id="stamp"></div></div>
- <div class="actions">${e.choices.map((c,i)=>`<button data-act="choose:${i}" ${SG.choiceIssue(s,c)?'disabled':''}><b>${c.label}</b><small class="risk r${Math.floor(SG.chance(s,c)/25)}">${c.period?c.period+' · ':c.months>1?c.months+'개월 · ':SG.duration(e,c)+'순 · '}${SG.choiceIssue(s,c)||({fight:'실전 · 높은 위험',argue:'설전',sparring:'친선 대련'})[c.action]||SG.risk(s,c)}${c.cost?' · '+c.cost+'냥':''}${c.test?' · '+SG.labels[c.test]+' '+SG.chance(s,c)+'%':''}</small></button>`).join('')}</div></section>
+ <div class="actions">${e.choices.map((c,i)=>`<button data-act="choose:${i}" ${SG.choiceIssue(s,c)?'disabled':''}><b>${c.label}</b><small class="effects52">${effect52(c)}</small><small class="risk r${Math.floor(SG.chance(s,c)/25)}">${c.period?c.period+' · ':c.months>1?c.months+'개월 · ':SG.duration(e,c)+'순 · '}${SG.choiceIssue(s,c)||({fight:'실전 · 높은 위험',argue:'설전',sparring:'친선 대련'})[c.action]||SG.risk(s,c)}${c.cost?' · '+c.cost+'냥':''}${c.test?' · '+SG.labels[c.test]+' '+SG.chance(s,c)+'%':''}</small></button>`).join('')}</div></section>
  <aside class="right"><h3>${icon('faction')} 소속 세력</h3>${faction(s)}${s.favorites.length||s.staff.length?'<div class="quickpeople">'+[...new Set([...s.staff,...s.favorites])].slice(0,3).map(n=>btn('npc:'+n,n)).join('')+'</div>':''}<h3>${icon('save')} 인생 기록</h3>${journal(s,true)}</aside>
  </div><nav class="bottom">${nav.map(([a,i,l])=>`<button data-act="${a}">${icon(i)}${l}</button>`).join('')}</nav>`;
 }
@@ -6775,7 +7112,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
   dialog('직접 행동',`<p class="note">일반 행동은 1순 · 치료는 1~3순입니다.<br>건강 ${s.stats.hp} / ${G.maxHP(s)} · 스트레스 ${s.stats.stress} · 재산 ${s.stats.gold}냥</p>
    <div class="grid2">${command({key:'rest'},'휴식','건강 회복 · 긴장 완화')+command({key:'treat'},'치료','질병과 부상 회복')+command({key:'work'},job[2],job[0]+' · 수입 및 경험')+command({key:'finance'},'재산 관리','투자')}</div>
    <h3>수련</h3><div class="tabs">${btn('actions','일반',focus?'':'active')+btn('focus','집중',focus?'active':'')}</div>
-   <p>${focus?'기본 경험 23~38 · 건강 −3 · 스트레스 +6':'기본 경험 13~24 · 건강 −1 · 스트레스 +3'}<br>같은 수련을 반복하면 효율이 떨어집니다.</p>
+   <p>${focus?'수련장 ×1.5 · 건강 −3 · 스트레스 +6':'혼자 ×1 · 건강 −1 · 스트레스 +3'}<br>같은 수련을 반복하면 효율이 떨어집니다.</p>
    <div class="grid2">${G.K.map(key=>command({key,focus},G.train[key],G.labels[key]+' '+s.stats[key])).join('')}${btn('careerPanel','직업 변경','dark')}</div>
    <h3>인맥</h3><div class="grid2">${command({key:'search'},'인재 탐색','가까운 인물 우선')+btn('social','방문 · 대결 · 회유','dark')}</div>
    ${s.lastFound?btn('npc:'+s.lastFound,'최근 발견 · '+s.lastFound):''}`);
@@ -6809,7 +7146,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
 
   const s=get(),p=G.person(s,n),isStaff=s.staff.includes(n),fav=s.favorites.includes(n);
   const buttons=keys=>keys.map(key=>command({name:n,key})).join('');
-  const mentor=G.mentors[n],same=p.fid===s.fid;
+  const mentor=G.fields52(s,p),same=p.fid===s.fid;
   dialog(n+' · '+p.relation,`<div class="identity">${portrait(n)}<div><b>${p.name}</b> ${p.courtesy==='-'?'':p.courtesy} · ${esc(p.post)}<small>${F[p.fid]?.name||'재야'} · ${p.place} · ${status(p)}${isStaff?' · 직속':''}${s.retainers.includes(n)?' · 가신':''}</small></div></div>
    <div class="note">${G.alive(s,n)?G.npcAge(s,n)+"세 · ":""}현재 활동 · ${G.busy(s,n)||G.escape(s.realm.posts[n]?.job||'휴식')}<br>${p.personality} · ${p.trait} · ${p.signature||p.reason}<br>잠재력 · ${G.K.map(k=>G.labels[k]+' '+G.ceiling(n,k)).join(' · ')}${Object.keys(s.owners).filter(k=>s.owners[k]===n).map(k=>' · '+k).join('')}<br>${G.K.map(k=>G.labels[k]+' '+p[k]).join(' · ')}</div>
    <div class="grid2 pairs">${[['친밀도',p.bond],['신뢰',p.trust],['경쟁심',p.rival],['야심',p.ambition],['충성',p.loyalty],['만족',p.sat],['공적',p.merit],['문하 수련',(p.lessons||0)+'회']].map(([k,v])=>pair(k,v)).join('')}</div>
@@ -6818,7 +7155,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
     ${p.prisoner?`<h3>포로 처리</h3><div class="grid2">${[['hand','상관 인계'],...(s.rank>=3?[['ransom','몸값 요구'],['swap','아군과 교환']]:[]),...(s.rank>=5?[['execute','처형 명령']]:[])].map(([k,l])=>btn((k==='execute'?'death41:':'run:custody:'+k+'|')+n,l)).join('')}</div>`:''}
     ${!same&&!p.lord?btn('hirePanel:'+n,G.authority(s)+' · 회유','primary'):''}
     <div class="grid2">${buttons(p.prisoner?['freeCaptive']:['duel','debate',...(!G.ally(s,p.fid)&&!F[s.fid].free?['battle']:[]),'oath','pupil'])}</div>
-    ${!p.prisoner&&mentor?`<h3>스승에게 배우기</h3><div class="grid2">${mentor.map(field=>command({key:'mentor',field,name:n},field==='health'?'의술':G.labels[field]+' 수련','사사')).join('')}</div>`:''}
+    ${!p.prisoner&&mentor.length?`<h3>스승에게 배우기</h3><div class="grid2">${mentor.map(field=>command({key:'mentor',field,name:n},field==='health'?'의술':G.labels[field]+' 수련','지도 ×'+G.lesson52(s,p,field).toFixed(2))).join('')}</div>`:''}
     ${same&&!p.lord?`<h3>직속 부하</h3><div class="grid2">${buttons(isStaff?[...G.tasks,'retainer']:['assign'])}</div>`:''}`:''}`,btn('list','목록')+btn('fav:'+n,fav?'★ 관심 해제':'☆ 관심 등록','dark grow'));
  }
  function hiring(n){
@@ -6954,7 +7291,7 @@ function hub(s){
  <section class="basecamp">
  <div class="attributes"><button class="profile" data-act="person">${portrait('검객')}<span><strong>${esc(s.name)}</strong> · ${G.rankName(s)} <em>${badge(s)}</em><small>${f.name}<span class="btalent51">　${s.talent}</span><i class="miniDuty"> · 공적 ${s.stats.merit} 신임 ${s.favor}</i></small></span></button>
  <button class="where41" data-act="map"><b>${glyph('map')} ${s.city} · ${s.roadEvent?'길 위의 사건':s.trip?'여정 계속':'천하 지도'} ›</b><span>군비 ${s.budget} · 직속 ${s.unit.size} · 총병력 ${s.nations[s.fid]?.total.toLocaleString()||0}</span></button>
- <div class="numbers">${['hp','loy','stress','gold','fame','str','int','cmd','pol','cha'].map(k=>`<div class="stat ${k}"><label>${G.labels[k]}</label><b>${G.K.includes(k)?s.stats[k]+(G.gearBonus(s,k)?'<em>+'+G.gearBonus(s,k)+'</em>':''):s.stats[k]}</b><div class="track"><i style="width:${Math.min(100,s.stats[k])}%"></i></div></div>`).join('')}</div>
+ <div class="numbers">${['hp','loy','stress','gold','fame','str','int','cmd','pol','cha'].map(k=>`<div class="stat ${k}" data-stat="${k}"><label>${G.labels[k]}</label><b>${G.K.includes(k)?s.stats[k]+(G.gearBonus(s,k)?'<em>+'+G.gearBonus(s,k)+'</em>':''):s.stats[k]}</b><div class="track"><i style="width:${Math.min(100,s.stats[k])}%"></i></div></div>`).join('')}</div>
  <button data-act="person" class="advance">${status?'다음 · '+status+'　'+(missing?missing[0]+' '+missing[1]+'/'+missing[2]:'발탁 대기'):'직업 숙련 '+G.level(s)+'단계'} ›</button>
  <button data-act="skills" class="scrolllink">${icon('book')} 기술 수첩　${Object.keys(s.skills).length}</button></div>
  <div class="central">
@@ -7078,9 +7415,9 @@ G.hubPages=({dialog,get,save,render,outcome,select,back,ready,toast,sound})=>{
     if(!G.trade(s,a,b))dialog('거래 불가','재산과 재고, 착용 여부를 확인하세요.',ret(a==='buy'?'shop':'gear'));
     else {save();sound('up');kit(s,a==='buy');document.querySelector('.dialog-body').scrollTop=scroll}
     break}
-   case 'study':dialog('수련 · 1순',`<p>재산 ${s.stats.gold}냥 · 일반 1냥 / 집중 4냥<br>일반은 기본 수련량 13~24, 건강 −1, 스트레스 +3<br>집중은 기본 수련량 23~38, 건강 −3, 스트레스 +6<br>기본량 × 0.29 (70 이상 × 0.63)에 나이·재능·피로·잠재력을 반영합니다.<br>각 분야에서 4회, 11회, 21회 등 수련을 쌓으면 기술을 배웁니다. 쉬지 않고 반복하면 효율이 떨어집니다.</p>`+G.K.map(k=>{
+   case 'study':dialog('수련 · 1순',`<p>재산 ${s.stats.gold}냥 · 나이 ×${G.ageRate(s,'str')}<br>혼자 1냥 · 건강 −1 / 수련장 4냥 · 건강 −3<br>수련장은 혼자의 1.5배입니다. 같은 수련 4회부터 반복 보정이 붙습니다. 같은 도시의 인물에게 특별 지도를 받을 수 있습니다.</p>`+G.K.map(k=>{
     const v=s.stats[k],need=G.need(v);
-    return `<div class="lesson"><div><b>${G.train[k]} · ${v}</b><small> (${s.training[k]||0}회)</small> <small>${need?'남은 경험 '+Math.max(0,need-s.xp[k]):'완성'}</small>${goalBar(s.xp[k],need||1)}</div>${go(k,'일반')+btn('do:'+k+'::focus','집중','dark')}</div>`
+    return `<div class="lesson"><div><b>${G.train[k]} · ${v}</b><small> (${s.training[k]||0}회)</small> <small>${need?s.xp[k]+'/'+need+' EXP · ×'+G.tier52(v):'완성'}</small>${goalBar(s.xp[k],need||1)}</div>${go(k,'혼자')+btn('do:'+k+'::focus','수련장','dark')}</div>`
    }).join(''),back+btn('skills','기술 수첩'));break;
    case 'work':{
     const job=G.career(s),[name,key,label,pay]=G.careers[job];
@@ -7089,7 +7426,7 @@ G.hubPages=({dialog,get,save,render,outcome,select,back,ready,toast,sound})=>{
    case 'health':dialog('휴식과 치료',`<p>건강 ${s.stats.hp}/${G.maxHP(s)} · 긴장 ${s.stats.stress}<br>${Object.keys(s.conditions).join(' · ')||'건강 양호'} · 연속 휴식 ${s.streak}회 · 4회부터 2순<br>휴식을 반복하면 효율이 낮아집니다. 중상과 심각한 질환은 치료해야 낫습니다.${s.conditions.중상||s.conditions.전염병||s.conditions.만성질환?'<br><strong>치료 권장 · 건강이 매월 줄어듭니다.</strong>':''}</p>`+go('rest','휴식 · '+(s.streak>=3?2:1)+'순')+go('treat','치료 · 9냥 / '+(s.conditions.중상||s.conditions.만성질환?3:s.conditions.전염병?2:1)+'순')+btn('gear','약재 확인'));break;
    case 'search':dialog('인재 탐색 · '+s.city,`<p>이곳에서 활동하는 장수, 재야 학자와 무사를 찾습니다. 인물이 없으면 비용을 돌려받습니다.</p>`+go('search','주변을 탐문한다 · 3냥 / 1순')+(s.lastFound?btn('npc:'+s.lastFound,'최근 발견 · '+s.lastFound):'')+btn('social','인물 방문 및 회유'));break;
    case 'explore':dialog(s.city+' 일대',command('explore','옛길 탐험 · 1순 / 건강 −3','primary')+btn('map','천하 지도 · 이동')+btn('bulletin','천하 소식'));break;
-   case 'bulletin':dialog('천하 소식',s.news.map(x=>`<div class="box"><b>${G.byId[x.id].tag}</b><p>${esc(x.date)} · ${x.how==='간접'?'간접 개입':'전령의 보고'}</p>${x.how==='간접'&&!x.sent&&G.time(s)-G.byId[x.id].date*12-G.byId[x.id].at<G.byId[x.id].window?command('support:'+x.id,'지원 · 8냥 / 1순'):x.sent?'지원 완료':''}</div>`).join('')||'아직 도착한 소식이 없습니다.');break;
+   case 'bulletin':dialog('천하 소식',s.news.map(x=>`<div class="box"><b>${G.byId[x.id].tag}</b><p>${esc(x.date)} · ${x.how==='간접'?'간접 개입':'전령의 보고'} · ${G.site52(x.id)}<br>${esc(G.byId[x.id].text)}</p>${btn('map:'+G.site52(x.id),'현장과 주변 경로')+btn('map','안전한 길 찾기')}${F[s.fid].free&&G.newsReady(s,G.byId[x.id])?btn('enlist','새 주군 찾기'):''}${x.how==='간접'&&G.newsReady(s,G.byId[x.id])&&G.scope(s,G.byId[x.id])==='간접'&&!x.sent&&G.time(s)-G.byId[x.id].date*12-G.byId[x.id].at<G.byId[x.id].window?command('support:'+x.id,'지원 · 8냥 / 1순'):x.sent?'지원 완료':''}</div>`).join('')||'아직 도착한 소식이 없습니다.');break;
    case 'travel':case 'run':
     if(!ready())break;
     {
@@ -7105,15 +7442,68 @@ G.hubPages=({dialog,get,save,render,outcome,select,back,ready,toast,sound})=>{
 };
 })();
 </script>
+<script>// 카메라 중심을 SVG의 상대 좌표로 보관한다. 창 크기 변경은 턴이나 선택을 건드리지 않는다.
+(()=>{
+let release=()=>{};
+SG.unmountMap=()=>release();
+SG.camera=(el,cam,aspect,max=2)=>{
+ release();
+ const svg=el.querySelector('svg'),label=document.getElementById('percent52'),points=new Map();
+ let ignore=false,start,base,ox,oy,w,h;
+ const clamp=(x,max)=>Math.min(max,Math.max(0,x));
+ const frame=()=>{
+  w=el.clientWidth;h=el.clientHeight;if(!w||!h)return;
+  base=Math.min(w,h*aspect);
+  apply(cam.z,cam.x,cam.y);
+ };
+ function apply(z,x,y){
+  cam.z=Math.min(max,Math.max(1,z));
+  const a=Math.floor(base*cam.z),b=Math.floor(a/aspect);
+  Object.assign(svg.style,{width:a+'px',height:b+'px',marginLeft:Math.max(0,(w-a)/2)+'px',marginTop:Math.max(0,(h-b)/2)+'px'});
+  el.scrollLeft=clamp(x*a-w/2,Math.max(0,a-w));el.scrollTop=clamp(y*b-h/2,Math.max(0,b-h));
+  ox=(a<=w?(w-a)/2:-el.scrollLeft);oy=(b<=h?(h-b)/2:-el.scrollTop);
+  cam.x=(w/2-ox)/a;cam.y=(h/2-oy)/b;
+  if(label)label.textContent=Math.round(cam.z*100)+'%';
+  el.classList.toggle('magnified',cam.z>=2.3);
+ }
+ function read(){
+  const [p,q=p]=points.values(),r=el.getBoundingClientRect();
+  const x=(p.clientX+q.clientX)/2-r.left,y=(p.clientY+q.clientY)/2-r.top;
+  return {x,y,d:Math.max(1,Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY)),z:cam.z,ax:(x-ox)/(base*cam.z),ay:(y-oy)*aspect/(base*cam.z)};
+ }
+ el.onpointerdown=e=>{
+  if(e.button!==0)return;
+  if(!points.size)ignore=false;else ignore=true;
+  points.set(e.pointerId,e);start=read();
+ };
+ el.onpointermove=e=>{
+  if(!points.has(e.pointerId))return;
+  points.set(e.pointerId,e);const p=read();
+  if(!ignore&&Math.hypot(p.x-start.x,p.y-start.y)<6)return;
+  ignore=true;if(el.hasPointerCapture&&!el.hasPointerCapture(e.pointerId))el.setPointerCapture(e.pointerId);
+  const z=Math.max(1,Math.min(max,start.z*p.d/start.d));
+  apply(z,start.ax+(w/2-p.x)/(base*z),start.ay+(h/2-p.y)*aspect/(base*z));
+ };
+ const stop=e=>{if(points.delete(e.pointerId)&&points.size)start=read()};
+ el.addEventListener('click',e=>{if(ignore&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation()}},true);
+ window.addEventListener('pointerup',stop);window.addEventListener('pointercancel',stop);
+ const resize=window.ResizeObserver&&new ResizeObserver(frame);
+ if(resize)resize.observe(el);else window.addEventListener('resize',frame);
+ release=()=>{resize?.disconnect();window.removeEventListener('resize',frame);window.removeEventListener('pointerup',stop);window.removeEventListener('pointercancel',stop);release=()=>{}};
+ frame();
+ return (z,x=cam.x,y=cam.y)=>apply(z,x,y);
+};
+})();
+</script>
 <script>(()=>{
 const G=SG,{btn,cities:C,towns,edges}=G;
 G.atlasPanel=({get,dialog,select,back})=>{
- let zoom=1,army=false,alt=false,dest,drag,skip=false;
+ let zoom=1,army=false,alt=false,dest,cam,pan;
  const $=k=>document.getElementById(k);
  function draw(s,n,center=true){
   dest=n;const q=s.trip?{path:[s.city,...s.trip.path]}:G.route(s,n,army,alt),land=s.land[n],f=G.factions[land.owner];
   const members=G.names.filter(a=>G.alive(s,a)&&G.place(s,a)===n);
-  const old=$('roads'),pos=[old?.scrollLeft||0,old?.scrollTop||0];
+  if(!cam)cam={x:.5,y:.5,z:Math.max(1,Math.min(2.25,880/innerWidth))};
   const path=names=>names.map(x=>C[x].x+','+C[x].y).join(' ');
   const relief=towns.map((k,i)=>{const c=C[k];return /산지|관문/.test(c.terrain)?`<path transform="translate(${c.x-37},${c.y-29})" d="M-20 22L-9 7L-5 13L4 -4L16 15L25 6L35 21M-3 11L3 5L7 10" stroke="#534b32" fill="#6d7646" opacity=".36"/>`:''}).join('');
   const svg=`<svg viewBox="0 0 1040 930" width="${1040*zoom}" height="${930*zoom}" xmlns="http://www.w3.org/2000/svg">
@@ -7124,7 +7514,7 @@ G.atlasPanel=({get,dialog,select,back})=>{
   <polyline points="${path(q?.path||[s.city])}" fill="none" stroke="#a32518" stroke-width="6" stroke-linejoin="round"/>
   ${towns.map(k=>{const c=C[k],h=s.land[k],you=k===s.city,war=G.atWar(s,k);return `<g data-city="${k}" transform="translate(${c.x} ${c.y})">
   ${you||n===k?`<circle r="20" stroke="${you?'#bc2615':'#3c3525'}" stroke-width="4" fill="#fff6ad"/>`:''}
-  ${zoom>1?`<text y="5" x="32" style="font-size:11px">${h.garrison}</text>`:''}
+  <text class="garrison52" y="5" x="32" style="font-size:11px">${h.garrison}</text>
   ${G.mapHouse(G.factions[h.owner]?.color||'#8c7f62',h.pop)}
   <text y="${['장안성동','합비','태산','허도북영','역경'].includes(k)?32:-15}" fill="${war?'#991f0d':'#301c10'}">${war?'戰 ':you?'◆ ':''}${k}</text></g>`}).join('')}
   ${s.realm.columns.map(a=>{
@@ -7134,31 +7524,55 @@ G.atlasPanel=({get,dialog,select,back})=>{
   <text x="910" y="775" fill="#3e6771" style="font-size:32px">東 海</text><text x="114" y="70" fill="#9b4436" style="font-size:28px">天 下 圖</text></svg>`;
   const button=(x,y)=>btn('run:walk:'+x,y,'primary');
   const task=(s.contract||s.quest)?.city===n?s.contract||s.quest:s.realm.order?.city===n?s.realm.order:null;
-  const deadline=task?'<p class="note">임무 기한 · '+(task.due-G.ticks(s))+'순 남음'+(q?.time>=task.due-G.ticks(s)?' · 기한 부족':'')+'</p>':'';
-  const road=s.trip?`<h3>${G.escape(s.roadEvent||'여행 중')}</h3><p>${[s.city,...s.trip.path].join(' → ')}</p>${s.roadEvent?button('risk','살핀다 · 부상 가능')+button('wait','우회 · 2순'):button('next',s.trip.path[0]+' 방면으로')}${s.roadEvent?'':btn('run:walk:cancel','여정 중단')}`:n===s.city?btn('run:explore','거점 탐험 · 1순','primary')+btn('shop','시장'):`<p>${q?q.path.join(' → '):'경로 없음'}</p>${q?`<b>${q.time}순 · 여비 ${q.gold}냥 · 군량 ${q.food}</b><p>구간 최대 위험 ${q.danger}% · 사건 발생 시 추가 소요</p>`:''}
-  ${s.unit.size?btn('army41',army?'부대 동행 중':'개인 이동'):''}${btn('alt41',alt?'최단 경로':'우회 경로')+(!q?'':s.war?'전역 중 이동 제한':button(n+'|'+(army?'army':'solo')+'|'+(alt?'alt':'fast'),'이동 시작 · '+q.path[1]))}`;
-  dialog('천하 지도 · '+s.city,`<div class="atlas41"><section><div class="row">${select('destination',towns.slice().sort((a,b)=>a.localeCompare(b,'ko')).map(x=>[x,x]),n)}${btn('map:'+s.city,'현 위치')+btn('zoom:out','−')+btn('zoom:in','＋')}</div><div id="roads">${svg}</div></section>
-   <div class="city41"><h3><i class="owner" style="background:${f?.color||'#8c7f62'}"></i>${n} · ${G.side(s,n)} ${G.atWar(s,n)?'交戰':''}</h3><p>${f?.name||'자치 마을'} · ${C[n].region} · ${C[n].terrain} · 주둔 ${land.garrison.toLocaleString()}명<br>위험 ${G.roadRisk(s,n)}% · 비단 ${G.price({...s,city:n,location:C[n].region},'비단')}냥</p>
+  const event=G.byId[s.card];
+  const limit=G.site52(s.card)===n?3*(event.date*12+event.at+event.window-G.time(s))-s.phase:null;
+  const deadline=G.depart52(s,n)?'<p class="note">현장까지 '+(q?.time||0)+'순 · 사건 마감까지 '+limit+'순'+(q?.time>=limit?' · 도착 전 마감':'')+'</p>':task?'<p class="note">임무 기한 · '+(task.due-G.ticks(s))+'순 남음'+(q?.time>=task.due-G.ticks(s)?' · 기한 부족':'')+'</p>':'';
+  const destination=towns.slice().sort((a,b)=>a.localeCompare(b,'ko'));
+  const info=`<div class="info52"><p>${f?.name||'자치 마을'} · ${C[n].region} · ${C[n].terrain} · 주둔 ${land.garrison.toLocaleString()}명<br>위험 ${G.roadRisk(s,n)}% · 비단 ${G.price({...s,city:n,location:C[n].region},'비단')}냥</p>
    <p>태수 ${land.governor||'공석'} · 인구 ${land.pop.toLocaleString()} · 예비 ${land.levy}<br>자금 ${land.money} · 군량 ${land.rice} · 성벽 ${land.wall}<br>농업 ${land.farm} · 상업 ${land.shop} · 치안 ${land.order} · 민심 ${land.heart}</p>
    ${s.realm.columns.filter(a=>a.from===n||a.to===n).map(a=>btn('column:'+a.uid,G.factions[a.fid].name+' → '+a.to+' · '+a.mode)).join('')}
-   ${deadline}${road}<p>연결 거점 · ${C[n].links.join(' · ')}</p><h3>이곳의 인물 ${members.length}명</h3>${members.map(a=>btn('npc:'+a,a)).join('')||'현재 활동 인물 없음'}</div></div>`,null);
+   <p>상세 경로 · ${q?.path?.join(' → ')||'없음'}</p><p>연결 거점 · ${C[n].links.map(x=>btn('map:'+x,x)).join('')}</p><h3>이곳의 인물 ${members.length}명</h3>${members.map(a=>btn('npc:'+a,a)).join('')||'현재 활동 인물 없음'}</div>`;
+  const road=s.trip?`<b>${G.escape(s.roadEvent||'여행 중')} · ${s.trip.path[0]} 방면</b><div>${s.roadEvent?button('risk','살핀다 · 부상 가능')+button('wait','우회 · 2순'):button('next','이동 계속')+btn('run:walk:cancel','여정 중단')}</div>`:n===s.city?'<div>'+btn('run:explore','거점 탐험 · 1순','primary')+btn('shop','시장')+'</div>':`${q?`<b>${q.time}순 · 여비 ${q.gold}냥 · 군량 ${q.food} · 위험 ${q.danger}%</b>`:'경로 없음'}<div>
+  ${s.unit.size?btn('army41',army?'부대 동행 중':'개인 이동'):''}${btn('alt41',alt?'최단 경로':'우회 경로')+(!q?'':s.war?'전역 중 이동 제한':G.required(s)&&!G.depart52(s,n)?'긴급 사건 해결 필요':button(n+'|'+(army?'army':'solo')+'|'+(alt?'alt':'fast'),'이동 시작 · '+q.path[1]))}</div>`;
+  dialog('천하 지도 · '+s.city,`<div class="atlas41"><section>
+  <div class="route52"><input id="search52" aria-label="목적지 검색" placeholder="검색" list="cities52"><datalist id="cities52">${destination.map(t=>'<option>'+t+'</option>').join('')}</datalist>
+   ${select('destination',destination.map(x=>[x,x]),n)}${btn('zoom:here','내 위치')+btn('zoom:fit','전체')+btn('zoom:out','−')+btn('zoom:in','＋')}</div>
+  <div id="roads">${svg}</div></section>
+  <div class="city41"><div class="town52"><h3><i class="owner" style="background:${f?.color||'#8c7f62'}"></i>${n} · ${G.side(s,n)} ${G.atWar(s,n)?'交戰':''}</h3>${btn('info52','도시 상세')}</div>
+  <div class="extra52" hidden>${info}</div>
+  <div class="journey52">${deadline}${road}</div></div></div>`,null);
   const roads=$('roads');$('destination').onchange=e=>{alt=false;draw(s,e.target.value)};
-  roads.scrollLeft=center?C[n].x*zoom-roads.clientWidth/2:pos[0];roads.scrollTop=center?C[n].y*zoom-roads.clientHeight/2:pos[1];
-  roads.onpointerdown=e=>{drag=[e.clientX,e.clientY,roads.scrollLeft,roads.scrollTop,e.target.closest('[data-city]')?.dataset.city,e.target.closest('[data-column]')?.dataset.column];skip=false;roads.setPointerCapture(e.pointerId)};
-  roads.onpointermove=e=>{if(!drag)return;const x=drag[0]-e.clientX,y=drag[1]-e.clientY;if(Math.abs(x)+Math.abs(y)>6)skip=true;if(skip){roads.scrollLeft=drag[2]+x;roads.scrollTop=drag[3]+y}};
-  roads.onpointercancel=()=>drag=null;
-  roads.onpointerup=()=>{const k=drag?.[4],id=drag?.[5];drag=null;if(id&&!skip)return armyInfo(s,id);if(k&&!skip){alt=false;draw(s,k,false)}};
+  $('search52').oninput=e=>{
+   const k=e.target.value.trim(),sel=$('destination');
+   sel.innerHTML=destination.filter(t=>t.includes(k)).map(t=>'<option>'+t+'</option>').join('');
+  };
+  $('search52').onchange=e=>{if(destination.includes(e.target.value.trim())){alt=false;draw(s,e.target.value.trim())}};
+  $('search52').onkeydown=e=>{if(e.key==='Enter'&&$('destination').value){alt=false;draw(s,$('destination').value)}};
+  pan=G.camera(roads,cam,1040/930,5);
+  if(center)pan(cam.z,C[n].x/1040,C[n].y/930);
+  roads.onclick=e=>{
+   const k=e.target.closest('[data-city]')?.dataset.city,id=e.target.closest('[data-column]')?.dataset.column;
+   if(id)return armyInfo(s,id);if(k){alt=false;draw(s,k,false)}
+  };
  }
  function armyInfo(s,id){
   const a=s.realm.columns.find(x=>x.uid===+id);if(!a)return;
   dialog(G.factions[a.fid].name+' · '+G.escape(a.mode),`<h3>${a.from} → ${a.to}</h3><p>지휘관 ${a.leader||'별동대장'} · 병력 ${a.size}명 · 군량 ${a.food}석<br>${Math.max(0,a.eta-G.ticks(s))}순 뒤 ${a.mode==='포위'?'결전':'도착'}</p>`,btn('map:'+a.to,'전선 보기')+btn('hall','정청'));
  }
  return raw=>{
-  const [a,k]=raw.split(':'),s=get();if(a==='column'&&s){armyInfo(s,k);return true}if(!s||!['map','zoom','army41','alt41'].includes(a))return false;
-  if(a==='map'){alt=false;army=false;dest=k||s.city}
+  const [a,k]=raw.split(':'),s=get();if(a==='info52'){
+   const box=document.querySelector('.extra52');box.hidden=!box.hidden;
+   document.querySelector('[data-act=info52]').textContent=box.hidden?'도시 상세':'접기';return true;
+  }
+  if(a==='column'&&s){armyInfo(s,k);return true}if(!s||!['map','zoom','army41','alt41'].includes(a))return false;
+  if(a==='map'){if(!$('roads'))cam=null;alt=false;army=false;dest=k||s.trip?.path.slice(-1)[0]||s.city}
   if(a==='army41')army=!army;
   if(a==='alt41')alt=!alt;
-  if(a==='zoom')zoom=G.clamp(zoom+(k==='in'?.25:-.25),.65,2.5);
+  if(a==='zoom'){
+   if(k==='here')pan(Math.max(2,cam.z),C[s.city].x/1040,C[s.city].y/930);
+   else if(k==='fit')pan(1,.5,.5);else pan(cam.z+(k==='in'?.4:-.4));
+   return true;
+  }
   draw(s,dest);return true;
  };
 };
@@ -7270,39 +7684,52 @@ G.afterFight=s=>{
  ${w.id==='h_lu'&&!w.win&&s.fid==='lu'&&!s.captive?btn('run:war:2','여포와 탈출 · 건강 −7','primary'):''}`
 };
 G.boardUI=({dialog,get,save,outcome,back,select,ready})=>{
- let i=null,pos=null,note='',timer=0,stamp=0,zoom=false;
+ let i=null,pos=null,note='',timer=0,stamp=0,cam,pan,group=0,epoch=0;
+ const halt=()=>{epoch++;clearTimeout(timer)};
+ window.addEventListener('pagehide',halt);
+ function resumeBoard(){
+  const s=get();if(!document.hidden&&s?.war?.auto&&s.war.stage===4&&document.querySelector('dialog[open] .board5'))board();
+ }
+ window.addEventListener('pageshow',resumeBoard);
+ document.addEventListener('visibilitychange',()=>document.hidden?halt():resumeBoard());
  const pause={low:'직속대 급감',lord:'아군 지휘관 위기',wound:'플레이어 부상',capture:'적장 생포',story:'역사 분기',duel:'일기토 요청',withdraw:'철수 권고'};
  const $=k=>document.getElementById(k);
  function board(){
-  clearTimeout(timer);
+  halt();
   const s=get(),w=s.war,g=w.grid,pref=s.realm.auto;
-  const prev=document.querySelector('.fieldmap.large51'),scroll=prev&&stamp===w.round?[prev.scrollLeft,prev.scrollTop]:null;
   stamp=w.round;
-  const log=esc(note||w.pause||w.log[0]||(g.detail?'소속 부대는 상관이 지휘합니다. 내 임무를 골라 도우세요.':'')||'행동을 고른 뒤 빛나는 칸을 누르세요.');
-  const moves=G.fieldActions(w).map((a,j)=>{
+  const log=esc(note||w.pause||w.log[0]||(g.detail?'본대는 상관이 지휘합니다. 분대 임무를 골라 도우세요.':'행동을 고른 뒤 금빛 칸을 누르세요.'));
+  const groups=g.detail?[['전투 임무',1,2,3],['지원 임무',5,9,8,7],['특수 행동',0,6,4,10]]:[['이동',0],['공격',1,2,4],['전술',3,5,6,7],['지원',8,9],['특수',10]];
+  const actions=G.fieldActions(w);
+  const tabs=groups.map(([t],j)=>btn('group52:'+j,t,j===group?'selected52':'')).join('');
+  const move=j=>{
    const valid=G.choice51(s,j).length;
-   return `<button class="order5 ${i===j?'marked':''}" data-act="move5:${j}" ${!valid||w.auto?'disabled':''} title="${valid?a:G.disabled[j]}">${a}</button>`
-  }).join('');
+   const why=w.auto?'자동 지휘 중':valid?'':g.detail&&j<3?'두 칸 안에 적 없음':G.disabled[j];
+   return `<button class="order5 ${i===j?'marked':''}" data-act="move5:${j}" ${why?'disabled':''} title="${why||actions[j]}">${actions[j]}${why&&!w.auto?'<small>'+why+'</small>':''}</button>`
+  };
+  const moves=groups[group].slice(1).map(move).join('');
   const hint=i==null?log:pos==null?G.fieldActions(w)[i]+' · 금빛 칸을 선택하세요.':G.preview(s,i,pos);
   const buttons=i==null?btn('pref5',pref.style+' ×'+pref.speed)+btn('auto5',w.auto?'일시정지':'자동 지휘','primary')+btn('skip5','즉시 결과'):btn('cancel5','취소')+(pos!=null?btn('ok5',G.fieldActions(w)[i]+' 실행','primary grow'):'');
-  dialog(w.name+' · '+(w.wave?'결전':'교전')+' '+(w.round+1)+'/'+g.limit+' <button type="button" class="zoomField51" data-act="zoom51">'+(zoom?'축소':'확대')+'</button>',`<div class="battlefield">
-  <div class="fieldmap">${drawBoard(s,i,pos)}</div><section class="control5">
-  ${totals(s)}<div class="aim5">${w.weather} · ${w.round<3&&g.effect?esc(g.effect)+' · 3턴까지 중앙 다리나 남쪽 길 사수':esc(w.objective)}</div>
-  <div class="orders5">${moves}</div><div class="hint5">${hint}</div>
-  <div class="row">${btn('brief5','상세')+buttons}</div></section></div>`,null);
-  if(zoom){
-   const el=document.querySelector('.fieldmap');
-   el.style.height=el.clientHeight+'px';el.style.setProperty('--fieldsize',Math.max(el.clientWidth*1.45,g.n*74)+'px');el.classList.add('large51');
-   el.scrollLeft=scroll?scroll[0]:(el.scrollWidth-el.clientWidth)/2;
-   el.scrollTop=scroll?scroll[1]:(el.scrollHeight-el.clientHeight)/2;
+  const overall=totals(s),br=overall.indexOf('<p>');
+  dialog(w.name+' · '+(w.wave?'결전':'교전')+' '+(w.round+1)+'/'+g.limit+'턴',`<div class="battlefield">
+   <section class="tactical52">${overall.slice(0,br)}<div class="fieldmap">${drawBoard(s,i,pos)}</div>
+   <div class="lens52">${btn('scale52:fit','전체')+btn('scale52:out','−')}<span id="percent52"></span>${btn('scale52:in','＋')+btn('scale52:me','내 부대')}</div></section>
+   <section class="control5">
+   ${overall.slice(br)}<div class="aim5">${w.weather} · ${w.round<3&&g.effect?esc(g.effect)+' · 3턴까지 중앙 다리나 남쪽 길 사수':esc(w.objective)}</div>
+   <div class="groups52">${tabs+move(11)}</div><div class="orders5">${moves}</div>
+   <div class="hint5">${hint}</div><div class="row">${btn('brief5','상세')+buttons}</div></section></div>`,null);
+  pan=G.camera(document.querySelector('.fieldmap'),cam,1);
+  if(w.auto&&!document.hidden){
+   const id=epoch,round=w.round;
+   timer=setTimeout(()=>{
+    if(epoch!==id||s!==get()||s.war!==w||!w.auto||document.hidden||!document.querySelector('dialog[open] .board5')||w.round!==round)return;
+    if(!ready()){board();return}
+    execute('auto');
+   },Math.max(410,1450/pref.speed));
   }
-  if(w.auto)timer=setTimeout(()=>{
-   if(s!==get()||s.war!==w||!w.auto||!document.querySelector('dialog[open] .board5')||w.round!==stamp)return;
-   execute('auto');
-  },Math.max(410,1450/pref.speed));
  }
  function reset(){i=null;pos=null;note=''}
- G.openBoard=()=>{zoom=false;reset();board()};
+ G.openBoard=()=>{cam={x:.5,y:.5,z:1};group=0;reset();board()};
  function execute(arg){
   const s=get(),w=s.war;
   if(!ready()||!w||w.stage!==4||stamp!==w.round)return;
@@ -7316,12 +7743,20 @@ G.boardUI=({dialog,get,save,outcome,back,select,ready})=>{
  return raw=>{
   const [op,n]=raw.split(':'),s=get(),w=s?.war,g=w?.grid;if(!w||w.stage!==4||!g)return false;
   const pref=s.realm.auto;
-  if(op==='zoom51'){zoom=!zoom;board();return true}
-  if(op==='close'&&w.auto){w.auto=false;clearTimeout(timer);save();return false}
+  if(op==='scale52'){
+   const steps=[1,1.25,1.5,2],p=g.units[0].pos;
+   if(n==='me')pan(Math.max(cam.z,1.5),(p%g.n+.5)/g.n,(Math.floor(p/g.n)+.5)/g.n);
+   else if(n==='fit')pan(1,.5,.5);
+   else pan(n==='in'?steps.find(k=>k>cam.z+.001)||2:steps.reverse().find(k=>k<cam.z-.001)||1);
+   return true;
+  }
+  if(op==='group52'){reset();group=+n;board();return true}
+  if(op==='close'&&w.auto){w.auto=false;halt();save();return false}
   if(!['move5','tile','cancel5','ok5','brief5','auto5','pref5','set5','skip5','instant5','command5'].includes(op))return false;
   if(op==='ok5'){if(i!=null&&pos!=null)execute([i,pos,stamp].join('|'));return true}
   if(op==='instant5'){execute('instant');return true}
-  clearTimeout(timer);w.auto=op==='auto5'&&!w.auto;
+  halt();const wasAuto=w.auto;w.auto=op==='auto5'&&!w.auto;
+  if(wasAuto&&!w.auto)save();
   if(op!=='tile')reset();
   if(op==='auto5'){w.pause='';save()}
   if(op==='move5'){
@@ -7374,7 +7809,7 @@ function timeWords(html){
 }
 function dialog(title,html,foot=back,action='close'){
  cancelDrag();toast('',0);
- modal.innerHTML=timeWords(`<div class="dialog-head"><h2 id="dialog-title">${title}</h2>${circleClose(action)}</div>
+ G.unmountMap();modal.innerHTML=timeWords(`<div class="dialog-head"><h2 id="dialog-title">${title}</h2>${circleClose(action)}</div>
  <div class="dialog-body">${html}</div>${foot?`<div class="dialog-foot">${foot}</div>`:''}`);
  modal.classList.toggle('boardDialog',!!modal.querySelector('.battlefield'));
  modal.classList.toggle('mapDialog',!!modal.querySelector('.atlas41'));
@@ -7399,13 +7834,15 @@ function schedule(){
   fight(G.autoChoice(s),true);
  },Math.max(locked-performance.now()+20,1260/G.controlsFor(s).speed));
 }
+let shown52;
 function render(){
  G.view=s;G.low=settings.low;document.body.classList.toggle("reduced51",!!settings.low);
  clearTimeout(battleTimer);
- modal.close();modal.replaceChildren();toast('',0);drag=null;
+ G.unmountMap();modal.close();modal.replaceChildren();toast('',0);drag=null;
  document.body.classList.toggle('simple',settings.simple);
  if(s?.battle){root.className='battling';root.innerHTML=G.arena(s);schedule();return}
  const story=s?.showCard&&!s.end;
+ shown52=story?G.token52(s,G.current(s)):null;
  root.className=s?story?'playing':'journey':'home';
  root.innerHTML=timeWords(s?story?G.playScreen(s):G.hub(s):G.titleScreen(settings.sound));
  if(s?.end)showEnd();
@@ -7413,13 +7850,10 @@ function render(){
 }
 function fit(){
  const card=$('card');if(!card)return;
- const art=card.querySelector('.large'),story=card.querySelector('.story');
- art.style.width='';story.style.fontSize='';story.style.lineHeight='';
- const overflow=()=>[...card.children].some(el=>el.offsetHeight&&(el.getBoundingClientRect().bottom>card.getBoundingClientRect().bottom-10||el.getBoundingClientRect().top<card.getBoundingClientRect().top+9));
- if(overflow()){
-  story.style.lineHeight='1.4';
-  if(overflow())art.style.width=Math.max(56,art.offsetWidth*.72)+'px';
-  for(let v=parseInt(getComputedStyle(story).fontSize)-1;v>=12&&overflow();v--)story.style.fontSize=v+'px';
+ const story=card.querySelector('.story');
+ card.classList.remove('trim52','tight52');
+ for(const cl of ['trim52','tight52']){
+  if(story.scrollHeight>story.clientHeight+1||card.scrollHeight>card.clientHeight+1)card.classList.add(cl);
  }
 }
 G.fit=fit;window.addEventListener('resize',()=>requestAnimationFrame(fit));
@@ -7505,7 +7939,7 @@ function slots(){
   const d=vault.load(i),a=d?.state;
   return `<section class="box">
   <div class="row"><h3>슬롯 ${i} ${s&&i===slot?'· 현재':''}</h3><small>${d?.time?esc(new Date(d.time).toLocaleString('ko-KR')):''}</small></div>
-  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.5.1 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
+  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.5.2 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
   <div class="row">${a?btn('load:'+i,a.end?'결말 보기':'이어하기','dark grow')+btn('export:'+i,'내보내기')+(d.recovered?btn('raw:'+i,'원본 보관'):''):d?.error?btn('raw:'+i,'손상 원본 보관'):''}${btn('import:'+i,'가져오기')}</div></section>`;
  }).join('')+'<p>선택할 때마다 현재 슬롯에 자동 저장합니다. 파일에는 이 슬롯과 엔딩 도감, 소리 설정이 포함됩니다.</p>',back+btn('new','새 인생 시작','primary grow'));
 }
@@ -7593,9 +8027,9 @@ function accept(i,target){
  if(!s||s.end||s.battle||performance.now()<locked)return;
  const e=G.current(s),c=e.choices[i];
  if(!c||G.choiceIssue(s,c))return;
- if(['exile','work','offer'].includes(c.action)&&!target)return targetPanel(i);
+ if(['exile','work','offer','desert52'].includes(c.action)&&!target)return targetPanel(i);
  cancelDrag();
- outcome(G.apply(s,i,target),e.tag);
+ outcome(G.apply(s,i,target,Math.random,s.showCard?shown52:null),e.tag);
 }
 function perform(action){
  if(performance.now()<locked)return;
@@ -7630,12 +8064,22 @@ function outcome(log,tag,round=false){
  render();
  if(!s.end){
   if(!settings.simple&&!matchMedia('(prefers-reduced-motion: reduce)').matches)$('card')?.animate?.([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:180});
-  toast(G.reward(s,log),log.notes.length?3200:2000);
+  for(const d of log.deltas)for(const stat of root.querySelectorAll('[data-stat="'+d.key+'"]')){
+   const label=document.createElement('small');
+   label.className='delta52 '+((d.n>0)!==(d.key==='stress')?'gain':'loss');
+   label.textContent=(d.n>0?'▲ +':'▼ ')+d.n;
+   stat.querySelector('label').append(label);setTimeout(()=>label.remove(),2680);
+  }
+  toast(G.reward(s,log),2750);
   if(log.choice==='전공 보고 및 정산'&&s.realm.reports.length){
    const z=s.realm.reports[0],item=z.reward[0]?.split(' · ')[1];
    dialog('전후 보고서',G.reportBlock(z)+(item?btn('compare:'+item,item+' 비교'):''),btn('close','계속','primary'));return;
   }
-  if(s.showCard)return;
+  if(log.detail52){
+   const training=log.choice.startsWith('혼자')||log.choice.startsWith('수련장');
+   dialog('수련 결과',G.reward(s,log),btn('close','계속','primary')+(training&&!G.required(s)?btn('study','다시 수련'):''));return;
+  }
+  if(s.showCard&&!msg.includes(' 장비 · '))return;
   if(log.title==='인재 탐색'&&s.lastFound){
    const n=s.lastFound,p=G.person(s,n);
    dialog('새로운 만남',`<div class="identity">${portrait(n)}<div><b>${n}</b> · ${F[p.fid]?.name||'재야'}<small>${p.place} · ${p.trait}</small></div></div>${G.reward(s,log)}`,back+btn('npc:'+n,'인물 방문 · 회유','primary'));
@@ -7728,7 +8172,7 @@ document.addEventListener('click',ev=>{
  const b=ev.target.closest('button[data-act],g[data-act]');
  if(b&&b.isConnected&&(!modal.open||modal.contains(b)))act(b.dataset.act);
 });
-modal.addEventListener('cancel',ev=>{ev.preventDefault();act(modal.querySelector('.dialog-head button').dataset.act)});
+modal.addEventListener('cancel',ev=>{ev.preventDefault();act(modal.querySelector('.dialog-head [data-act]').dataset.act)});
 modal.addEventListener('change',e=>{
  switch(e.target.id){
  case 'origin':originInfo();break;
