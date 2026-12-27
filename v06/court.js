@@ -79,7 +79,10 @@ H.deployLife=s=>{
  if(p?.id===7)w.scout+=8;
  if(p?.id===8)(w.hero60??={used:{},log:[],success:[0,0,0],merit:0,alert:0}).alert=-6;
  if(p?.id===9)for(const x of a){x.morale=clamp(x.morale+5);x.food=clamp(x.food+8)}
- H.aura?.(s,a,b);
+ if(h.vanguard===s.fid){w.vanguard=true;u.morale=clamp(u.morale+6)}
+ if(h.cover===s.fid)u.ward60=2;
+ if(h.recon)w.scout+=8;
+ delete h.vanguard;delete h.recon;delete h.cover;H.aura?.(s,a,b);
  if(!h.plan||h.plan.fid!==s.fid)return;
  const i=h.plan.i;delete h.plan;let msg=H.plans[i];
  switch(i){

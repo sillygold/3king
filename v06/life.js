@@ -1,0 +1,128 @@
+(()=>{
+const G=SG,H=G.H,{clamp,ticks:T}=G,own=(o,k)=>Object.hasOwn(o,k);
+const pools=Object.values(H.events);
+const active=(s,n)=>n&&G.people[n]&&G.people[n].first<=G.year(s)&&G.alive(s,n)&&G.place(s,n)===s.city&&!G.busy(s,n)&&!s.npcs[n]?.prisoner&&!(s.npcs[n]?.hurtUntil>s.turn)&&(!G.house(s,n)||G.exists(s,G.house(s,n)));
+H.eligible=(s,e,cache={})=>{
+ const h=H.init(s),o=e.condition,arc=h.arcs[e.arc];
+ if(h.seen[e.id]||s.stats[G.K[e.k]]<e.min||e.arc>=0&&((arc?.step||0)!==e.stage||arc?.due>T(s)||arc?.closed))return;
+ const lord=G.ruler(s),local=()=>cache.local??=H.candidates(s,true);
+ let n='',other='';
+ if(o==='court'&&!lord||o==='unit'&&(!s.unit.size||!lord)||o==='crisis'&&(!lord||G.empire(s,s.fid).length>2&&!s.realm.columns.some(x=>s.land[x.to]?.owner===s.fid))||o==='veteran'&&!s.war&&!s.realm.reports.length||o==='loss'&&!h.lost&&!s.conditions.중상||o==='rank'&&!h.rankNews||o==='badge'&&!h.badges.length||o.startsWith('@')&&(!lord||s.fid!==o.slice(1)))return;
+ if(o==='neighbor'){
+  other=H.neighbor(s);if(!lord||!other||arc?.other&&other!==arc.other)return;
+ }
+ if(o==='rival'||o==='local'||o==='champ'||o==='brain'||o==='veteran'||own(G.people,o)){
+  const list=local().filter(x=>o==='rival'?h.rivals[x]:o==='champ'||o==='brain'?G.npcStats(s,x)?.[G.K[e.k]]>=80:o==='veteran'?!!s.bonds[x]||!!h.rivals[x]:o==='local'||x===o);
+  n=arc?.n||list[0];if(!list.includes(n)||!active(s,n))return;
+ }
+ if(e.arc>=0&&arc?.fid&&s.fid!==arc.fid)return;
+ if(e.group===7&&s.land[s.city].owner!==s.fid)return;
+ return {id:e.id,n,other,fid:s.fid,city:s.city,lord:lord||'',house:n?G.house(s,n)||'':''}
+};
+H.pending=s=>{
+ const h=H.init(s),q=h.pending,e=q&&H.events[q.id];if(!e||!H.safe(s))return;
+ const p=H.eligible(s,e);
+ if(p&&p.fid===q.fid&&p.city===q.city&&p.lord===q.lord&&p.other===q.other&&p.n===q.n&&p.house===q.house)return e
+};
+H.queue=s=>{
+ const h=H.init(s),now=T(s),gap=now-h.last;
+ if(!H.safe(s)||s.realm.order?.urgent||s.realm.order?.column||s.realm.order?.story)return;
+ if(h.pending){if(H.pending(s))return;delete h.pending}
+ if(h.next>now&&gap<9)return;
+ h.next=now+2;
+ for(const [i,a] of Object.entries(h.arcs)){
+  if(a.step>=3||a.closed)continue;
+  if(a.n&&(!G.alive(s,a.n)||a.house!==(G.house(s,a.n)||''))||a.fid&&a.fid!==s.fid||a.other&&!G.exists(s,a.other))a.closed=true;
+ }
+ if(!h.review&&!(h.delay>now)&&H.offers(s).length){h.review=true;return}
+ if(h.review&&!H.offers(s).length)delete h.review;
+ if(!h.meetNow&&s.stats.int>=75&&G.ruler(s)&&!(h.meeting>now)&&!h.plan&&!h.invite&&gap>=5){h.invite=s.fid;h.meetNow=true;return}
+ if(gap<5||gap<9&&!h.rankNews&&now%4)return;
+ const cache={},valid=[];
+ for(const e of pools){
+  const p=H.eligible(s,e,cache);if(!p)continue;
+  const priority=e.stage>0?95:e.group===7?90:e.condition==='rank'?86:e.group===4||e.condition==='rival'?80:e.arc>=0?gap>=18?100:65:0;
+  const w=priority+e.min/4+((now*19+valid.length*13+s.stats[G.K[e.k]])%23)+(e.k===4&&h.badge>=16?10:0)-(p.n&&p.n===h.recent?25:0);
+  valid.push([p,w])
+ }
+ valid.sort((a,b)=>b[1]-a[1]);
+ if(valid.length)h.pending=valid[0][0]
+};
+H.stop=s=>{
+ if(!H.safe(s))return '';
+ const h=H.init(s);
+ return h.legend!=null?'전설 위명 · '+H.names[h.legend]:h.unlock?'영웅 기술 · '+h.unlock:h.review&&H.offers(s).length?'특별 보직 발탁':h.meetNow&&H.council(s)?'군사 회의':H.pending(s)?.title||''
+};
+H.after=(s,c,n)=>{
+ if(s.end)return;
+ const h=H.init(s);
+ if(c.notes.some(t=>t.includes('특별 지도'))){const k=G.K.findIndex(t=>c.exp[t]);if(k>=0)H.deed(s,k,1,c.notes)}
+ if(n){
+  if(['하북','북방','요동'].includes(G.cities[s.city]?.region))h.north=true;
+  for(const a of H.skills)if(a.level>s.hero60.lastBase?.[a.k]&&a.level<=s.stats[a.key]&&H.learned(s,a.id)&&a.level>=90)h.unlock=a.name;
+  h.lastBase=G.K.map(k=>s.stats[k]);
+  if(s.fid!==h.delegate||s.captive)delete h.delegate;
+  H.honours(s,c);H.queue(s)
+ }
+};
+H.effectNames={성:'성벽',인:'친분·민심',훈:'훈련',민:'민심',척:'정찰',기:'사기',무:'무장 정비',금:'도시 자금',치:'치안',명:'명성',량:'군량',승:'승부·명성',천:'추천',책:'전략',선:'선봉',호:'엄호',상:'상업',연:'연구',회:'회의 초청',화:'외교',정:'신임',휴:'회복',권:'임시 협동 지휘',농:'농업',객:'초빙 교섭'};
+H.choose=(s,id,index,r=Math.random)=>{
+ const h=H.init(s),e=H.pending(s);
+ if(!e||e.id!==id||![0,1].includes(index))return {error:'장면이 바뀌었습니다. 소속과 위치를 확인하세요.'};
+ const q=h.pending,{n,other}=q,[choice,key]=e.choices[index],c=G.context(s,e.title,choice),city=s.land[s.city],u=s.unit,f=G.factions[s.fid];
+ const grant=(k,v)=>c.fx[k]=(c.fx[k]||0)+v;
+ const local=(k,v,limit=100)=>{const b=city[k];city[k]=clamp(b+v,0,Math.max(b,limit));c.notes.push(s.city+' '+({heart:'민심',wall:'성벽',order:'치안',rice:'군량',money:'자금',shop:'상업',farm:'농업'})[k]+' '+b+' → '+city[k])};
+ const train=(k,v)=>{if(u.size){u[k]=clamp(u[k]+v);c.notes.push('부대 '+H.effectNames[key]+' +'+v)}else grant('fame',3)};
+ const skill=G.K[e.k],duel=key==='승',rival=n&&[0,1,2,4].includes(e.k),threshold=n?G.person(s,n)[skill]:e.min;
+ const won=!duel||r()*100<clamp(63+(s.stats[skill]-threshold)*1.2,25,95);
+ h.seen[id]={index,won,t:T(s)};delete h.pending;h.last=T(s);h.recent=n;
+ if(e.condition==='rank')delete h.rankNews;
+ if(e.arc>=0){
+  const a=h.arcs[e.arc]??={step:0,choices:[],fid:s.fid,n,house:q.house,other};
+  a.choices.push(index);a.step++;a.due=T(s)+5;
+  if(a.step===3){
+   a.ending=choice;c.notes.push('이야기 완결 · '+choice);
+   const route=a.choices[0]*2+a.choices[1];grant(['merit','fame','loy','fame'][route],8+route);
+   if(e.arc===7&&index===0){h.recommend=true;h.delay=0}
+   if(e.arc===10&&index===0)H.peace(s,other,2,c);
+   if(e.arc===14)h.recommend=true;
+  }
+ }
+ if(n){
+  G.bond(s,n,duel?won?2:4:8,duel?1:5,duel?9:0);
+  if(rival)H.rival(s,n,e.k,duel?won?1:-1:0);
+  c.notes.push(n+' · '+(h.rivals[n]?.type||'교류'))
+ }
+ switch(key){
+  case '성':local('wall',7,160);break;
+  case '인':local('heart',4);if(n)G.bond(s,n,8,6);break;
+  case '훈':train('drill',9);if(u.size)h.corps.skill=clamp(h.corps.skill+5);break;
+  case '민':local('heart',10);break;
+  case '척':h.recon=true;local('order',3);break;
+  case '기':train('morale',16);break;
+  case '무':train('arms',12);break;
+  case '금':local('money',85,999999);break;
+  case '치':local('order',10);break;
+  case '명':grant('fame',9);break;
+  case '량':local('rice',140,999999);break;
+  case '승':grant('fame',won?10:1);c.result=won?'승부에서 앞서다':'패배를 교훈으로';break;
+  case '천':h.recommend=true;grant('fame',5);break;
+  case '책':h.recon=true;G.gain(s,'int',18,c);break;
+  case '선':h.vanguard=s.fid;train('morale',6);break;
+  case '호':h.cover=s.fid;grant('fame',3);break;
+  case '상':local('shop',8);break;
+  case '연':G.gain(s,'int',32,c);break;
+  case '회':h.invite=s.fid;if(s.stats.int>=75&&!h.plan)h.meetNow=true;grant('merit',6);break;
+  case '화':H.peace(s,other,2,c);break;
+  case '정':s.favor=clamp(s.favor+10);h.delay=0;break;
+  case '휴':grant('hp',9);grant('stress',-7);break;
+  case '권':h.delegate=s.fid;c.notes.push('다음 한 전투 · 직속 병력 협동 지휘 허가');break;
+  case '농':local('farm',8);break;
+  case '객':h.invited=other;H.peace(s,other,1,c);break
+ }
+ if(e.group===7){h.north=['하북','북방','요동'].includes(G.cities[s.city]?.region)||h.north;grant('merit',7)}
+ if(!f.free)grant('merit',won?8:2);grant('fame',won?3:1);
+ H.deed(s,e.k,won?1:0,c.notes);G.gain(s,skill,won?28:12,c);
+ c.ticks=1;c.kind='영웅';c.notes.push('결과 · '+H.effectNames[key]);return G.complete(s,c,r)
+};
+})();

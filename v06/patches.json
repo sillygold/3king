@@ -123,5 +123,20 @@
   25,
   "c.result=result;c.rounds=b.history;",
   "c.result=result;c.rounds=b.history;if(result!=='퇴각'&&G.people[n]){G.H.rival(s,n,b.talk?1:0,won?1:loss?-1:0);if(won)G.H.deed(s,b.talk?1:0,1,c.notes)}"
+ ],
+ [
+  26,
+  "return log;\n}\nfunction duration",
+  "G.H.after(s,c,ticks);return log;\n}\nfunction duration"
+ ],
+ [
+  48,
+  "if(danger(s))return",
+  "if(G.H.stop(s))return G.H.stop(s);\n if(danger(s))return"
+ ],
+ [
+  48,
+  "v.startsWith('월 봉록')",
+  "/^(월 봉록|숙련 ·|천하 순위)/.test(v)"
  ]
 ]
