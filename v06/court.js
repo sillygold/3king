@@ -55,12 +55,12 @@ H.assign=(s,i,r=Math.random)=>{
  const friend=i===-2&&H.candidates(s,true).find(n=>n!==G.ruler(s)&&(!G.house(s,n)||G.house(s,n)===s.fid));
  if(i===-2&&!friend)return {error:'추천할 동료가 지역에 없습니다.'};
  const c=G.context(s,'군주의 특별 발탁',a?.name||(friend?friend+' 추천':'현직 유지'));
- if(a){h.office={id:a.id,fid:s.fid,lord:G.ruler(s)};c.notes.push('보직 수락 · '+a.desc+' · 월 봉록 +'+a.pay);h.recommend=false}
+ if(a){h.office={id:a.id,fid:s.fid,lord:G.ruler(s)};c.notes.push('보직 수락 · '+a.desc+' · 월 봉록 +'+a.pay);h.recommend=false;if(!(h.postsSeen??={})[i]){h.postsSeen[i]=true;H.deed(s,a.k,1,c.notes)}}
  if(friend){G.bond(s,friend,10,8);c.fx.fame=4;H.deed(s,4,1,c.notes)}
  h.delay=T(s)+12;delete h.review;h.last=T(s);c.ticks=0;
  return G.complete(s,c,r)
 };
-H.plans=['정면 공격 · 선두 훈련도 +10','기습 · 정찰 +12, 적 전위 혼란','보급 차단 · 적 군량 −22','수비 강화 · 첫 2턴 아군 피해 경감','유인 · 적 선두 피로 +28','외교 협상 · 적대 완화와 적 사기 −7','전략적 퇴각 · 후퇴 준비와 피로 경감','지원군 요청 · 실제 파견 병력으로 지원'];
+H.plans=['정면 공격 · 선두 훈련도 +10','기습 · 정찰 +12, 적 전위 혼란','보급 차단 · 적 군량 −22','수비 강화 · 첫 2턴 아군 피해 경감','유인 · 적 선두 피로 +28','외교 협상 · 적대 완화와 적 사기 −7','전략적 퇴각 · 후퇴 준비와 피로 경감','지원군 요청 · 기존 후위 부대 보급 및 엄호'];
 H.council=s=>{
  const h=H.init(s),post=H.post(s),w=s.war;
  return !!(s.stats.int>=75&&!s.captive&&!s.end&&!s.battle&&G.ruler(s)&&(s.rank>=2||s.favor>=24||post?.k===1||h.invite===s.fid)&&!h.plan&&(w?w.stage<4&&!w.debate60:H.safe(s)&&!(h.meeting>T(s))))

@@ -5,6 +5,12 @@ H.names=['북방의 맹장','백전의 용장','전장의 귀신','천하무쌍'
 H.badge=i=>i<5?0:i<9?1:i<13?2:i<16?3:4;
 H.aura=(s,a,b)=>{
  const h=H.init(s),i=h.badge;
+ for(const x of b){
+  const rel=h.rivals[x.leader];
+  if(rel?.reaction==='경계')x.guard=true;
+  if(rel?.reaction==='질투')x.morale=G.clamp(x.morale+4)
+ }
+ for(const x of a)if(h.rivals[x.leader]?.reaction==='존경')x.morale=G.clamp(x.morale+5);
  if(i==null)return;
  const k=H.badge(i);
  if(k===0)for(const v of b)v.morale=G.clamp(v.morale-5);

@@ -112,7 +112,7 @@
  [
   15,
   "const next=F[id],old=F[s.fid],p=s.stats;",
-  "const next=F[id],old=F[s.fid],p=s.stats;\n if(s.hero60){for(const k of ['office','invite','plan','delegate','review','pending','meetNow','invited','recommend'])delete s.hero60[k]}"
+  "const next=F[id],old=F[s.fid],p=s.stats;\n if(s.hero60){for(const k of ['office','invite','plan','delegate','review','pending','meetNow','invited','recommend','visit','vanguard','cover'])delete s.hero60[k]}"
  ],
  [
   22,
@@ -193,5 +193,10 @@
   64,
   "let span=/^(do:|",
   "let span=/^(h60:(use|plan|answer):|do:|"
+ ],
+ [
+  50,
+  "if(e.guide){if(n==='화타'",
+  "if(e.guide){if(G.K.includes(k))G.H.deed(s,G.K.indexOf(k),1,c.notes);if(n==='화타'"
  ]
 ]

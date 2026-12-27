@@ -36,6 +36,13 @@ H.queue=s=>{
  }
  if(!h.review&&!(h.delay>now)&&H.offers(s).length){h.review=true;return}
  if(h.review&&!H.offers(s).length)delete h.review;
+ if(h.review)return;
+ if(gap>=6&&s.stats.cha>=70&&!(h.nextVisit>now)){
+  const pool=H.candidates(s,true).filter(x=>x!==G.ruler(s)&&!h.visits?.[x]&&(!G.house(s,x)||G.house(s,x)===s.fid)&&G.person(s,x).trust>=0);
+  const score=x=>Math.max(...G.K.map(k=>G.npcStats(s,x)[k]))+(s.stats.cha>=90&&!G.house(s,x)?55:0);
+  const n=pool.sort((x,y)=>score(y)-score(x))[0];
+  if(n&&(!G.house(s,n)||score(n)>=80)){h.visit=n;h.nextVisit=now+18;return}
+ }
  if(h.meetNow&&h.plan)delete h.meetNow;
  if(!h.meetNow&&s.stats.int>=75&&G.ruler(s)&&!(h.meeting>now)&&!h.plan&&!h.invite&&gap>=5){h.invite=s.fid;h.meetNow=true;return}
  if(gap<5||gap<9&&!h.rankNews&&now%4)return;
@@ -52,12 +59,36 @@ H.queue=s=>{
 H.stop=s=>{
  if(!H.safe(s))return '';
  const h=H.init(s);
- return h.legend!=null?'전설 위명 · '+H.names[h.legend]:h.unlock?'영웅 기술 · '+h.unlock:h.review&&H.offers(s).length?'특별 보직 발탁':h.meetNow&&H.council(s)?'군사 회의':H.pending(s)?.title||''
+ return H.visitor(s)?'특별 방문 · '+h.visit:h.legend!=null?'전설 위명 · '+H.names[h.legend]:h.unlock?'영웅 기술 · '+h.unlock:h.review&&H.offers(s).length?'특별 보직 발탁':h.meetNow&&H.council(s)?'군사 회의':H.pending(s)?.title||''
+};
+H.visitor=s=>{
+ const h=H.init(s),n=h.visit;
+ return H.safe(s)&&active(s,n)&&(!G.house(s,n)||G.house(s,n)===s.fid)&&!h.visits?.[n]
+};
+H.receive=(s,n,yes,r=Math.random)=>{
+ const h=H.init(s);
+ if(h.visit!==n||!H.visitor(s))return {error:'방문자가 이동했습니다.'};
+ const c=G.context(s,n+'의 방문',yes?'차를 함께 마신다':'정중히 전송한다');
+ (h.visits??={})[n]=true;delete h.visit;h.last=T(s);c.ticks=yes?1:0;
+ if(yes){
+  G.bond(s,n,12,6);H.deed(s,4,1,c.notes);c.fx.fame=5;
+  if(!G.house(s,n)&&s.stats.cha>=90){h.contact=n;c.notes.push('합류 제안 · 영웅 정보에서 상담하세요. 등용 권한과 신뢰가 필요합니다.')}
+  else{h.recommend=true;c.notes.push(n+'의 추천')}
+ }
+ return G.complete(s,c,r)
 };
 H.after=(s,c,n)=>{
  if(s.end)return;
  const h=H.init(s);
- if(c.notes.some(t=>t.includes('특별 지도'))){const k=G.K.findIndex(t=>c.exp[t]);if(k>=0)H.deed(s,k,1,c.notes)}
+ if(n&&s.foundGear!==h.gearCount){
+  h.gearCount=s.foundGear;
+  for(const note of c.notes){
+   const item=G.items[note.split(' 장비 · ')[1]],k=G.K.indexOf(item?.key);
+   if(k>=0&&(item.t===3||item.grade>=2)){
+    h.books??={};if(!h.books[item.name]){h.books[item.name]=true;H.deed(s,k,1,c.notes)}
+   }
+  }
+ }
  if(n){
   if(['하북','북방','요동'].includes(G.cities[s.city]?.region))h.north=true;
   for(const a of H.skills)if(a.level>s.hero60.lastBase?.[a.k]&&a.level<=s.stats[a.key]&&H.learned(s,a.id)&&a.level>=90)h.unlock=a.name;

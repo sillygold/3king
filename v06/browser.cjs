@@ -66,6 +66,13 @@ for(let [width,height] of sizes){
  return {title:modal.querySelector('h2')?.textContent,clip:b.width>innerWidth+1||b.height>innerHeight+1||modal.scrollWidth>modal.clientWidth+2,missing:/undefined|NaN|null/.test(modal.innerText),tiny:controls.filter(x=>x.offsetHeight<44||x.offsetWidth<44).map(x=>x.innerText.slice(0,10))}
  });
  logs.push({width,height,id,...result});
+ if(id==='skills'&&width===360&&height===800){
+   const before=await page.evaluate(()=>SG.view.war.round);
+   await page.locator('[data-act^="heroCast:"]').first().click();
+   const after=await page.evaluate(()=>SG.view.war.round);
+   if(after!==before+1)throw Error('hero button did not consume one turn');
+   await page.evaluate(()=>window.scenario60('skills'));
+ }
  if(width===360&&height===800||id==='horizontal'&&width===915||id==='skills'&&width===600)await page.screenshot({path:'screenshots/'+id+'-'+width+'x'+height+'.png'});
  }
 }

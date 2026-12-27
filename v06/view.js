@@ -16,7 +16,12 @@ H.ui=(s,raw,dialog,save,outcome)=>{
  const msg=t=>'<p class="brief60">'+t+'</p>';
  const council=()=>H.council(s)?tab('council','군사 회의 · '+H.chance(s)+'%',true):'';
  const go=act=>H.ui(s,'h60:'+act,dialog,save,outcome);
+ if(op==='visit')return outcome(H.receive(s,v,+x===1),'방문');
  if(op==='go'){
+  if(H.visitor(s)){
+   const n=h.visit,free=!G.house(s,n)&&s.stats.cha>=90;
+   return dialog('특별 방문 · '+e(n),'<section class="hero60"><div class="identity">'+G.portrait(n)+'<p>'+e(n)+(free?'이 뜻을 함께할 수 있는지 묻습니다. 교류 후 정식 등용 절차를 확인하세요.':'이 당신의 활약을 듣고 찾아왔습니다.')+'</p></div></section>',b('h60:visit:'+e(n)+':0','전송')+b('h60:visit:'+e(n)+':1','접견 · 10일','primary'))
+  }
   if(h.legend!=null){delete h.legend;save();return go('titles')}
   if(h.unlock){const a=H.skills.find(t=>h.unlock.includes(t.name));delete h.unlock;save();return go('book:'+(a?.k||0))}
   if(h.review&&H.offers(s).length)return go('court');
@@ -82,7 +87,7 @@ H.ui=(s,raw,dialog,save,outcome)=>{
  (H.stop(s)?tab('go',esc(H.stop(s)),true):'')+council()+
  '<div class="stats60">'+G.K.map((k,j)=>'<span>'+G.labels[k]+' <b>'+s.stats[k]+'</b> → '+G.effective(s,k)+'<small>'+H.grade(s.stats[k])+' · '+H.skills.filter(t=>t.k===j&&H.learned(s,t.id)).length+'기술</small></span>').join('')+'</div><small>기본 → 장비 포함 · 등급은 기본 수치 기준</small>'+
  row(unit.name||'직속 부대',unit.wars+'전 '+unit.wins+'승 · 숙련 '+unit.skill+' · 사기 '+s.unit.morale+' · 신뢰 '+unit.trust+'<br>'+esc(unit.honours.join(' · ')),b('reports','전공'))+
- (h.contact?b('npc:'+esc(h.contact),'합류 상담 · '+esc(h.contact)):'')+(h.invited?msg(esc(G.factions[h.invited]?.name)+' 초빙 · 세력 메뉴에서 귀순 조건 확인'):'')+
+ (h.contact&&G.alive(s,h.contact)&&!G.house(s,h.contact)?b('npc:'+esc(h.contact),'합류 상담 · '+esc(h.contact)):'')+(h.invited?msg(esc(G.factions[h.invited]?.name)+' 초빙 · 세력 메뉴에서 귀순 조건 확인'):'')+
  tab('book:3','정책 결정')+tab('book:4','교류')+b('legacy60','기존 기술 관리'),'home')
 };
 })();
