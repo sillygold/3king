@@ -5,15 +5,22 @@ L.jobs=[
  ['정예 선봉 선발',3,'cmd','병사들과 실전 대형을 연습하라'],
  ['전선 기만 작전',5,'int','고지를 살피고 적의 이동을 예측하라'],
  ['병참 공방 확보',9,'pol','장인을 지원해 군수품을 확보하라'],
- ['명장 합동 강습',11,'cmd','장수들과 합동 작전을 논의하라']
+ ['명장 합동 강습',11,'cmd','장수들과 합동 작전을 논의하라'],
+ ['출정 군의 준비',11,'int','지휘부를 모아 작전안을 논의하고 선발대의 정보망을 구축하라']
 ];
-L.mission=(s,p)=>p?.id===0?0:p?.k===1?2:p?.k===3||s.path==='civil'?3:s.unit.size&&s.realm.ordersWon%2===0?1:s.path==='strategist'?2:4;
+L.mission=(s,p)=>p?.id===0?0:p?.k===1?(G.H.council(s)?5:2):p?.k===3||s.path==='civil'?3:s.unit.size&&s.realm.ordersWon%2===0?1:s.path==='strategist'?2:4;
 L.jobEffect=(s,i,c)=>{
  const u=L.sync(s).units.find(x=>x.size);
  if(i===0)s.favor=C(s.favor+5);
  if(i===1&&u)L.earn(s,u,30,'선봉 발탁',c);
  if(i===2)s.realm.intel=T(s)+30;
  if(i===3){const f=L.work(s);f.craft=Math.min(5,f.craft+1)}
+ if(i===5){
+  const h=G.H.init(s);
+  h.recon=true;
+  if(!h.plan){h.invite=s.fid;h.meetNow=true;h.inviteUntil=T(s)+15}
+  c.notes.push('선발대 배치 · 다음 전투 정찰 +8'+(h.plan?'':' · 군사 회의에서 작전 제안 가능'))
+ }
  if(i===4){
   const mate=L.contacts(s).filter(n=>G.person(s,n).cmd>=75&&n!==s.arc7?.lastInstructor).sort((a,b)=>G.person(s,b).cmd-G.person(s,a).cmd)[0];
   if(mate){G.bond(s,mate,8,6);L.chronicle(s).lastInstructor=mate;c.notes.push(mate+'의 현지 지도 · 전술 교류')}
