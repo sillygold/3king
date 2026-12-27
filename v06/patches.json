@@ -82,7 +82,7 @@
  [
   42,
   "const report={grade55:",
-  "const report={hero60:w.hero60,grade55:"
+  "const report={hero60:w.hero60||null,grade55:"
  ],
  [
   25,
@@ -112,7 +112,7 @@
  [
   15,
   "const next=F[id],old=F[s.fid],p=s.stats;",
-  "const next=F[id],old=F[s.fid],p=s.stats;\n if(s.hero60){for(const k of ['office','invite','plan','delegate','review','pending','meetNow','invited','recommend'])delete s.hero60[k]}"
+  "const next=F[id],old=F[s.fid],p=s.stats;\n if(s.hero60){for(const k of ['office','invite','plan','delegate','review','pending','meetNow','invited','recommend','visit','vanguard','cover'])delete s.hero60[k]}"
  ],
  [
   22,
@@ -138,5 +138,65 @@
   48,
   "v.startsWith('월 봉록')",
   "/^(월 봉록|숙련 ·|천하 순위)/.test(v)"
+ ],
+ [
+  55,
+  "dialog('인물 · 성장',G.identity(s)+",
+  "dialog('인물 · 성장',G.identity(s)+btn('h60:home','영웅 정보 · 보직과 위명','primary')+"
+ ],
+ [
+  57,
+  "case 'skills':skills(s);break;",
+  "case 'legacy60':skills(s);break;"
+ ],
+ [
+  57,
+  "<div class=\"quickline\">${notice}",
+  "${G.H.ribbon(s)}<div class=\"quickline\">${notice}"
+ ],
+ [
+  57,
+  "<em>${badge(s)}</em>",
+  "<em>${G.H.names[s.hero60?.badge]||badge(s)}</em>"
+ ],
+ [
+  57,
+  "dialog(w.op55?.label||w.name,`",
+  "dialog(w.op55?.label||w.name,`${G.H.council(s)?btn('h60:council','군사 회의','primary'):''}"
+ ],
+ [
+  62,
+  "const moves=groups[group].slice(1).map(move).join('');",
+  "const moves=groups[group].slice(1).map(move).join('')+(group===groups.length-1&&!w.auto&&G.H.options(s).length?btn('h60:field','영웅 기술','primary'):'');"
+ ],
+ [
+  62,
+  "if(op==='grid53')",
+  "if(op==='heroCast'){\n   const [,a,t,stamp60]=raw.split(':');\n   if(!w.auto&&+stamp60===w.round)execute([60,a,stamp60,t].join('|'));return true\n  }\n  if(op==='grid53')"
+ ],
+ [
+  62,
+  "${z.service?`<p>개인",
+  "${z.hero60?.log?.length?`<details><summary>영웅 활약 · 공적 +${z.hero60.merit} / 명성 +${Math.floor(z.hero60.merit/4)}</summary>${z.hero60.log.map(x=>'<p>'+esc(x)+'</p>').join('')}</details>`:''}\n ${z.service?`<p>개인"
+ ],
+ [
+  63,
+  "(more?btn('incident'",
+  "(G.H.stop(s)?btn('h60:go','영웅 소식','primary'):more?btn('incident'"
+ ],
+ [
+  64,
+  "if(boardPage(raw)||",
+  "if(s&&(action==='h60'||action==='skills'))return G.H.ui(s,action==='skills'?'h60:book:0':raw,dialog,()=>vault.save(slot,s),outcome);\n if(boardPage(raw)||"
+ ],
+ [
+  64,
+  "let span=/^(do:|",
+  "let span=/^(h60:(use|plan|answer):|do:|"
+ ],
+ [
+  50,
+  "if(e.guide){if(n==='화타'",
+  "if(e.guide){if(G.K.includes(k))G.H.deed(s,G.K.indexOf(k),1,c.notes);if(n==='화타'"
  ]
 ]

@@ -53,6 +53,7 @@ H.pick=(s,op)=>{
  const choices=H.options(s),list=prefs[style]||prefs.균형;
  const score=x=>{
   const i=x.i,a=list.indexOf(i);
+  if(i===6&&style==='공격'&&!w.hero60?.used[6]&&x.rate>=70)return 112;
   return x.rate*.35+(a===-1?0:40-2*a)+H.skills[i].level*.3-(i===35&&u.size>u.max*.75?45:0)
  };
  return choices.filter(x=>x.rate>=48&&(op!==0||x.i!==15||w.scout<12)&&(op!==0||x.i!==30||u.morale<93)&&!(style==='생존'&&!list.includes(x.i)&&u.size<u.max*.65)).sort((a,b)=>score(b)-score(a))[0]
@@ -85,12 +86,12 @@ H.perform=(s,m,c,r,hit)=>{
    case 3:charge();break;
    case 4:guard(v,2);tire(v,-28);if(v.size<v.max*.65)w.rescued.push(m.name);break;
    case 5:near.forEach(x=>morale(x,-16));break;
-   case 6:morale(v,-28);shock(v);dmg(v,.8);morale(u,12);z.duels=(z.duels||0)+1;break;
+   case 6:guard(u);morale(v,-28);shock(v);dmg(v,.8);morale(u,12);z.duels=(z.duels||0)+1;break;
    case 7:dmg(v,1.45+1-u.size/u.max);guard(u);break;
    case 8:v.form=5;shock(v);dmg(v,1.18);break;
    case 9:dmg(v,v.size<=u.size?2:1.22);morale(v,-14);break;
-   case 10:charge();morale(u,12);w.heroics+=2;break;
-   case 11:shock(v,3);dmg(v,2);morale(v,-23);break;
+   case 10:charge();guard(u,1);morale(u,12);w.heroics+=2;break;
+   case 11:shock(v,3);dmg(v,2);morale(v,-23);guard(u);break;
    case 12:near.forEach(x=>{morale(x,-25);shock(x)});break;
    case 13:charge();dmg(v,.75);guard(u);break;
    case 14:dmg(v,2.4);near.forEach(x=>morale(x,-29));morale(u,20);break;

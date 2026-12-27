@@ -88,6 +88,14 @@ H.stages=['초급','숙련','달인','극의'];
 H.valid=s=>{
  const h=s?.hero60;
  if(!h)return true;
+ const clean=x=>x==null||typeof x==='number'&&Number.isFinite(x)||typeof x==='boolean'||typeof x==='string'&&!/[<>]/.test(x)&&x.length<512||typeof x==='object'&&Object.entries(x).every(([k,v])=>!['constructor','prototype','__proto__'].includes(k)&&!/[<>]/.test(k)&&clean(v));
+ if(!clean(h)||!Array.isArray(h.badges)||!h.badges.every(i=>Number.isInteger(i)&&H.names[i])||h.badge!=null&&!h.badges.includes(h.badge))return false;
+ if(h.plan&&(!Number.isInteger(h.plan.i)||!H.plans[h.plan.i]||!G.factions[h.plan.fid]))return false;
+ if(!h.arcs||!Object.entries(h.arcs).every(([k,a])=>Object.hasOwn(H.arcs,k)&&Number.isInteger(a?.step)&&a.step>=1&&a.step<=3&&Array.isArray(a.choices)&&a.choices.length===a.step&&a.choices.every(n=>[0,1].includes(n))))return false;
+ if(!h.rivals||Object.keys(h.rivals).some(n=>!Object.hasOwn(G.people,n)))return false;
+ if(h.pending&&!Object.hasOwn(H.events,h.pending.id))return false;
+ const war=s.war?.hero60;
+ if(war&&(!war.used||!Object.entries(war.used).every(([i,u])=>Number.isInteger(+i)&&+i>=0&&+i<38&&Number.isInteger(u?.count)&&u.count>0&&u.count<=H.skills[i].limit&&Number.isInteger(u.next))||!Array.isArray(war.success)||war.success.length!==3||!war.success.every(n=>Number.isInteger(n)&&n>=0)||!Number.isInteger(war.merit)||war.merit<0||war.merit>22))return false;
  return h.v===1&&h.deeds?.length===5&&Array.isArray(h.deeds)&&h.deeds.every(x=>Number.isSafeInteger(x)&&x>=0)&&
  ['master','seen','arcs','rivals','corps'].every(k=>h[k]&&typeof h[k]==='object'&&!Array.isArray(h[k]))&&Array.isArray(h.badges)&&Array.isArray(h.corps.honours)&&
  Object.entries(h.master).every(([i,x])=>H.skills[i]&&Number.isInteger(x)&&x>=0&&x<=6)&&(!h.pending||!!H.events?.[h.pending.id])&&(!h.office||!!H.posts?.[h.office.id])&&
