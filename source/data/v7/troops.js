@@ -26,8 +26,8 @@ L.types=`함진영 4 165 145 100 1 35 30 190 84 18 5 lu 장벽을_넘는_근접_
 전령기병 3 117 109 195 1 18 33 118 63 7 4 - 아군_피로_감소
 친위대 4 143 158 105 1 24 42 168 83 17 8 - 인접_부대_엄호`.split('\n').map((row,id)=>{
  const [name,...v]=row.split(' '),[base,atk,def,mob,range,charge,cohesion,food,req,cost,terrain]=v.map(Number);
- const source=({0:'삼국지 위서 여포전 주석 · 영웅기',1:'삼국지 위서 무제기',2:'삼국지 촉서 양희전 주석 · 진도',6:'삼국지 위서 조순전',7:'삼국지 위서 공손찬전 주석'})[id];
- return {id,name,base,atk,def,mob,range,charge,cohesion,food,req,cost,terrain,early:v[11].split(','),text:v[12].replaceAll('_',' '),source:source?'기록 명칭 · '+source:'게임 창작 편제'}
+ const source=({0:'삼국지 위서 여포전 주석 · 영웅기',1:'삼국지 위서 무제기',2:'태평어람 권341 인용 · 제갈량 여근서',6:'삼국지 위서 권9 조순',7:'후한서 권73 공손찬전'})[id];
+ return {id,name,base,atk,def,mob,range,charge,cohesion,food,req,cost,terrain,early:v[11].split(','),text:v[12].replaceAll('_',' '),source:id===2?'기록 응용 · '+source:source?'기록 명칭 · '+source:'게임 창작 편제'}
 });
 L.terrain=['평지','숲','산지','강','교량','성문','성벽','군량','진영'];
 L.traits='백전노장 불굴 맹공 철벽 신속 명궁 충성 구원자 공성전문 생존전문 보급전문 전설의군단'.split(' ');

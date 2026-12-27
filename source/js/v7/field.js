@@ -68,7 +68,12 @@ L.mod=(s,w,u,v,i)=>{
  }
  if(w.legion7&&v.side===0&&g.units.some(z=>z!==v&&z.size&&!z.side&&[2,5,23].includes(z.det7?.spec)&&D(g,z.pos,v.pos)<=1))d+=18;
  if(w.new7){
-  if(u.player)a+=i===2&&L.art(s,'돌파')?22:k===2&&L.art(s,'원사')?17:k!==2&&i===1&&L.art(s,'격파')?12:0;
+  if(u.player){
+   const ranged=i===1&&(k===2||D(g,u.pos,v.pos)>1);
+   if(i===2&&L.art(s,'돌파'))a+=22;
+   if(ranged&&L.art(s,'원사'))a+=17;
+   if(i===1&&!ranged&&L.art(s,'격파'))a+=12
+  }
   if(!u.side&&[3,5].includes(k)&&i===2&&L.art(s,'진군'))a+=15;
   if(v.player&&L.art(s,'철옹'))d+=14
  }

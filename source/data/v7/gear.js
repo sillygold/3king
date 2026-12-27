@@ -10,13 +10,15 @@ const rows=[
  '반격요결 봉화수첩 학익진론 사신의글 인재세칙 산록기병전 협곡도해 장수의길 연횡기록 수운목록 오행진보 군량산경 유세비결 천리독심록 무극진법',
  '동백인장 은실매듭 군령옥패 청풍관 홍익인수 유성노리개 노을비녀 백조깃 고산황옥 천명금인'
 ];
-const art=['격파 연무 돌파 선무 위세 원사','철옹 호신 선무 절량','진군 절량 돌파','지략 위세 교련','선무 위세 절량 교련'];
+// Group weapons by their actual use. The command sword supports archers.
+const weaponArts='격파 연무 돌파 선무 위세 원사 격파 연무 돌파 격파 위세 돌파 격파 연무 원사 선무 위세 원사 격파 연무 돌파 선무 위세 돌파 원사';
+const art=[weaponArts,'철옹 호신 선무 절량','진군 절량 돌파','지략 위세 교련','선무 위세 절량 교련'];
 L.gearList=[];
 rows.forEach((row,t)=>row.split(' ').forEach((name,i,list)=>{
  if(Object.hasOwn(G.items,name))throw Error('장비 중복 '+name);
  const grade=i===list.length-1?5:Math.min(4,2+Math.floor(i/list.length*3));
  const key=['str',i%5===4?'pol':'cmd','cmd',['int','cmd','int','pol','cha'][i%5],'cha'][t],sub=G.K.filter(x=>x!==key)[i%4];
- const effects=art[t].split(' '),power=t===0&&name.endsWith('활')?'원사':effects[i%effects.length];
+ const effects=art[t].split(' '),power=effects[i%effects.length];
  G.items[name]={name,t,i,grade,key,sub,power,value:grade*2+(i%2),extra:grade-1,price:[0,0,48,96,188,288][grade]+i,source:'게임 창작',new7:true};
  L.gearList.push(name)
 }));
