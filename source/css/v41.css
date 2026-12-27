@@ -1,0 +1,156 @@
+.genius{color:#93310d;animation:gleam .8s}progress{accent-color:#986326;width:42%}
+@keyframes gleam{from{background:#ffce68;transform:scale(1.08)}}
+.loadout{display:grid;grid-template-columns:1fr 27% 1fr;gap:6px;align-items:center;justify-items:center;margin:12px 0}
+.loadout .portrait{width:96%;grid-area:1/2/3/3;box-shadow:0 0 0 3px #caa870}
+.socket{display:flex;gap:4px;align-items:center;justify-content:center;width:100%;height:100%;padding:7px 1px;background:#a67c3b12;border:1px solid #ab8655;font-size:13px}
+.socket b{display:block}.socket:last-child{grid-column:1/-1;width:54%}
+.stamp41{height:2em;vertical-align:middle;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linejoin:round}
+.boost{width:100%;text-align:center;border-collapse:collapse;line-height:1.8}.boost tr:nth-child(odd){background:#ad6a1720}
+.kitcmd{flex-wrap:wrap}.kitcmd .btn{padding-inline:8px;flex:auto}.wares{margin-top:10px}
+.autos{display:flex;align-items:center;gap:5px;justify-content:center}
+.battling .autos .btn{padding:6px 10px;background:#553321;color:#ffedc8;min-height:35px}
+.battling .debating .match{background:linear-gradient(140deg,#fcf3d9f2,#c0d5bdd9),var(--vista) 65% 35%/cover;border-color:#375449}
+.debating .moves button,.debating .autos .btn{background:linear-gradient(#284f47,#132f2d)}
+.debating .intent{font-style:italic;color:#15463d}
+.debating .life i{background:#276555}
+.stopopt{display:block;cursor:pointer}
+.effigy{position:relative;flex-shrink:0}.vitals h2 em{font:600 .65em var(--serif)}
+.moves strong i{font:700 .82em var(--serif);color:#f0c486;border:1px solid;padding:0 2px}
+.impact{position:absolute;inset:28% 0 auto;text-align:center;color:#fff4cd;font:900 26px var(--serif);text-shadow:1px 2px 4px #640e0e,0 0 4px #4b120e;pointer-events:none;animation:strike .62s both}
+@keyframes strike{from{transform:scale(.7)}35%{opacity:1;transform:scale(1.2)}to{transform:translateY(-18px);opacity:0}}
+.clashing .effigy:has(.impact):before{content:"";position:absolute;inset:49% -10%;background:#fff4d4;box-shadow:0 0 8px 3px #f2a144;transform:rotate(-41deg);animation:flash .23s both;z-index:2}
+@keyframes flash{to{opacity:0}}
+.simple *,.simple *:before{animation:none!important}.simple .impact{display:none}
+.battling .match{padding:6px 10px;gap:3px}
+.battling .vitals{min-width:0}.battling .vitals p{font-size:clamp(11px,1.2vw,17px)}
+.battling .fighter{display:block;width:min(18cqw,26cqh,220px)}
+.battling .replay{word-break:keep-all;text-align:center}
+.battling .moves button{word-break:keep-all}
+.battling .moves small{line-height:1.15}
+.battling .moves strong{white-space:nowrap}
+.battling .duelists{gap:1%}
+.stopopt input{accent-color:#892315}
+.journey .central,.journey .orders,.journey .orders button,.journey .letter,.journey .scrollpaper,.journey .letter>div{min-height:0;min-width:0}
+.journey .scrollpaper{display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;grid-template-columns:100%;row-gap:5px}
+.journey .letter{height:100%}.letter>div{max-height:100%;overflow:auto;scrollbar-width:thin;flex:1}.journey .letter{container-type:size}.journey .letter .mug{width:min(26cqw,76cqh,210px);height:auto;aspect-ratio:1}
+.journey .orders{grid-template-rows:repeat(2,minmax(0,1fr))}
+.journey .orders button{padding:1px;word-break:keep-all}
+.where41{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px;font-size:.88em;line-height:1.5;color:#edcf99}
+.where41 b{font-size:1.12em;color:#ffdb84}
+.journey .stat em{color:#b3dab3;font-size:.8em}
+@media(orientation:portrait),(max-width:760px){
+ .journey .orders button{font-size:clamp(12px,3.36vw,17px);letter-spacing:-.035em}
+ .journey .attributes{padding:6px 10px;gap:5px}
+ .journey .chronicle button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:49%}
+ .battling .arena{width:96%;gap:6px;height:98%}
+ .battling .moves{gap:5px;grid-template-columns:1fr 1fr}
+ .battling .moves button{min-height:clamp(50px,7.6vh,78px);padding:3px 1px;gap:2px}
+ .battling .moves small{font-size:clamp(11px,3.2vw,15px)}
+ .battling .fighter{width:min(22vw,24cqh)}
+ .battling .vitals{width:100%;font-size:13px}
+}
+@media(max-height:720px) and (orientation:portrait){
+ .journey .scrollpaper{grid-template-rows:minmax(0,1fr) auto;padding:6px 10px}
+ .journey .freeline,.journey .rolltitle{display:none}
+ .journey .numbers .stat{gap:3px;flex-direction:row;justify-content:center}.journey .numbers label{font-size:11px}
+ .journey .central{grid-template-rows:minmax(0,1fr) 38px 100px;gap:7px}
+ .journey .letter h2{font-size:18px;margin:0}
+ .journey .orders{gap:4px}.journey .orders button{gap:2px}
+ .journey .basecamp{gap:7px;padding:6px 10px}
+ .journey .bottom{height:49px}.journey header,.battling header{height:40px}
+ .battling .match{padding:3px 6px;gap:2px}
+ .battling .intent,.battling .replay{font-size:12px;padding:1px}
+ .battling .fighter{max-width:16vw}.battling .vitals{line-height:1.28}
+}
+@media(orientation:landscape) and (max-height:505px){
+ .journey .central{grid-template-rows:minmax(0,1fr) 31px 86px;gap:6px}
+ .journey .orders button{font-size:12px;line-height:1.1}
+ .journey .rolltitle{display:none}
+ .journey .scrollpaper{grid-template-rows:minmax(0,1fr) auto;padding:4px 9px}
+ .battling .match{padding:3px 6px}
+ .battling .arena{height:97%;width:98%}
+ .battling .fighter{max-width:13vh}
+ .battling .vitals{width:100%}
+}
+@container(max-height:275px){.battling .fighter{width:42px}.battling .duelist{gap:1px}.battling .intent{font-size:12px}}
+@media(orientation:portrait) and (max-height:570px){.battling .duelist{gap:2px}.battling .fighter{width:34px}.battling .moves button{min-height:45px;font-size:13px}.battling .arena-title{font-size:14px}}
+#toast:has(.xpstrip){border-color:#dba456}
+
+.mapDialog{width:min(1200px,96vw)}.mapDialog .dialog-body{padding:0;display:block}
+.atlas41{display:grid;height:77vh;height:77dvh;grid-template-columns:1fr min(310px,35%);min-height:0}
+.atlas41 section{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0}
+.atlas41 .row{gap:4px;padding:6px}.atlas41 .row select{min-width:70px;flex:1;width:80px}
+.atlas41 .btn{padding:7px 10px;margin:2px;min-height:36px}
+.atlas41 .city41{overflow:auto;background:#f6e7c9;padding:14px;border:1px solid #af8c59}
+.atlas41 p{margin:6px 0}.atlas41 .city41 b{display:block}
+#roads{overflow:auto;cursor:grab;touch-action:none;user-select:none;background:#adc7c1;scrollbar-width:thin}
+#roads svg{max-width:none;display:block}#roads text{text-anchor:middle;font:900 18px var(--serif);paint-order:stroke;stroke-width:4px;stroke:#f6e9ca;stroke-linejoin:round}
+#roads [data-city]{cursor:pointer}#roads g:hover circle{stroke:#a4190b}
+@media(orientation:portrait){.atlas41{grid-template-columns:100%;grid-template-rows:58% 42%}.atlas41 .city41{padding:9px}.atlas41 .city41 p{line-height:1.45}}
+
+@media(orientation:portrait) and (min-width:470px) and (max-height:870px){
+ .journey .basecamp{font-size:15px;gap:8px}.journey .orders button{font-size:15px}.journey .orders .icon{font-size:19px}
+ .journey .orders{gap:5px}.journey .letter h2{font-size:20px}.journey .letter p{font-size:15px;line-height:1.4}
+}
+.front41{color:#603622;font-weight:bold;font-size:13px}
+#roads svg{min-height:0}.atlas41 .city41{min-height:0}
+.dialog-body{min-height:0}
+@media(orientation:landscape) and (max-height:560px){.front41{grid-column:1}.fieldDialog .warbuttons{grid-area:1/2/5/3}}
+.effigy{display:grid;place-items:center}
+.effigy .fighter{justify-self:center}
+.isGuard .fighter{box-shadow:0 0 0 3px #dfc581,0 0 18px #478e8f}
+.isCounter .fighter{animation:parry .32s ease-out}
+.isUlt .fighter{animation:flame .38s ease-out}
+@keyframes parry{40%{transform:translateX(6px) rotate(5deg)}}
+@keyframes flame{45%{box-shadow:0 0 0 6px #ffcf69,0 0 34px 14px #ec5819}}
+.clashing .effigy:has(.impact):before{inset:49% 25%;width:50%}
+.clashing .effigy.isGuard:has(.impact):before{background:#6dbbb2;box-shadow:0 0 10px #216354}
+.battling .duelists{text-align:center}.debating .versus{background:#27554b}
+.squadStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.squadStats>div{display:grid;grid-template-columns:1fr auto;gap:0;font-size:13px}
+.unitOrders{gap:6px}.unitOrders>.btn{padding:6px 4px}
+@media(max-width:420px){.unitOrders>.btn{font-size:14px}.squadStats>div{font-size:12px}}
+.city41 .row{padding:0}
+#roads{background:linear-gradient(160deg,#96b3b3,#b5c5b7)}
+#roads svg{background:transparent}
+#roads [data-city] text{font-size:16px}
+.city41 h3{font-size:18px;display:flex;align-items:center;gap:6px}
+.city41 .owner{width:11px;height:11px;display:inline-block;border:1px solid #3c2011}
+.mapDialog .dialog-head{padding-block:9px}
+.city41 .btn{font-size:14px}
+@media(max-height:610px){.mapDialog .dialog-head{padding-block:5px}.atlas41 .city41 p{font-size:13px;line-height:1.38}.city41 h3{font-size:16px}.atlas41 .row .btn{min-height:33px;padding:4px 8px}}
+.where41{cursor:pointer}
+.journey .where41 b{display:flex;align-items:center;gap:4px}
+.journey .where41 span{font-variant-numeric:tabular-nums}
+@media(orientation:portrait) and (max-height:710px){
+ .journey .numbers .stat.stress label{font-size:10px;letter-spacing:-1px}
+ .journey .numbers .stat.stress{gap:2px}
+ .journey .numbers .stat b{font-size:13px}
+ .journey .numbers .stat.gold b{max-width:100%;overflow-wrap:anywhere}
+ .journey .numbers .stat.gold{gap:1px}
+ .journey .profile{overflow:hidden;white-space:nowrap}
+}
+@media(orientation:landscape) and (max-height:519px){
+ .compact .stats{display:flex;justify-content:space-evenly;flex-wrap:wrap}
+ .compact .stats .stat{display:flex;gap:3px}.compact .stats .stat .track{display:none}
+ .compact .stat:nth-child(9){display:none}
+}
+@media(orientation:portrait) and (max-height:579px){
+ [data-count="5"] .actions button{font-size:13px;min-height:39px}
+ .compact .track{display:none}
+ .journey .letter h2{font-size:16px}
+ .journey .letter small{display:none}
+ .journey .scrollpaper{padding:3px 7px;row-gap:2px}
+ .journey .actionseal{min-height:32px}
+ .journey .letter p{-webkit-line-clamp:2}
+}
+@media(orientation:landscape) and (min-width:761px) and (max-height:450px){
+ .journey .basecamp .attributes{gap:3px}.journey .numbers{gap:4px 10px}
+ .journey .where41{font-size:11px;line-height:1.35}
+ .journey .where41 b{font-size:13px}
+}
+@media(orientation:portrait) and (max-width:400px){.where41{font-size:11.5px}.where41 b{font-size:13px}}
+@media(max-width:760px){.autoHint{max-width:16em}}
+@media(min-height:700px) and (orientation:portrait){.battling .vitals small{display:block}}
+@media(prefers-reduced-motion:reduce){.impact{display:none}}
+

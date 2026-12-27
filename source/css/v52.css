@@ -1,0 +1,166 @@
+/* 사건과 능력치는 같은 밝은 종이 위에서, 스크롤은 긴 본문 안에서만 */
+#root.playing{background:#f7eacd;color:#4d3022;backdrop-filter:none;grid-template-rows:auto auto minmax(0,1fr) auto}
+#root.playing .compact{background:#fffaf0;border-bottom:1px solid #e0c6a2;color:#533322}
+#root.playing .board{grid-row:3;min-height:0}
+#root.playing .stage{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(7px,1.6vh,17px)}
+#root.playing #card{width:100%;height:auto;min-height:0;padding:clamp(12px,2.5vh,28px) 5%;gap:5px;touch-action:pan-y;justify-content:space-evenly}
+#card:before{inset:6px;border:1px solid #e7cda6;border-radius:12px}
+#card .large{width:min(36cqh,49cqw);flex:none}
+#card .story{min-height:0;overflow:auto;overscroll-behavior:contain;line-height:1.5;overflow-wrap:anywhere;max-width:min(31em,100%)}
+#card.trim52 .large{width:min(21cqh,110px)}
+#card.trim52 .guide,#card.tight52 .tag{display:none}
+#card.tight52 .large{width:44px}
+#card.tight52 .speaker{font-size:14px}
+#card.tight52 h2{font-size:17px}
+#root.playing .actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:stretch}
+#root.playing .actions button{border-radius:12px;min-height:62px;padding:9px 5px;line-height:1.3;background:#265d58;color:white;box-shadow:0 2px #3e211827;border:none;overflow-wrap:anywhere}
+#root.playing .actions button:first-child{background:#ab422d}
+#root.playing .actions small{font-size:clamp(12px,1vw,15px);color:#fff1c4}
+#root.playing .actions .effects52{color:#fff}
+#root .stat{position:relative}
+#root .stat .delta52{display:block;position:absolute;right:0;bottom:0;transform:translateY(0);pointer-events:none;background:#fffdf1;box-shadow:0 1px 4px #68431340;z-index:3;border-radius:6px;padding:0 4px;white-space:nowrap;font:bold 13px/1.4 var(--sans)}
+#root .stat .delta52.gain,.gain{color:#126941}
+#root .stat .delta52.loss,.loss{color:#ad301e}
+#root .compact .stat em,#root aside .stat em{font-size:.9em;color:#136754}
+@media(max-width:680px) and (orientation:portrait){
+ #root .compact{padding:5px 3vw;gap:4px;font-size:13px}
+ #root .compact .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13px}
+ #root .compact .stats .stat{display:flex;gap:2px;justify-content:center;align-items:center;flex-wrap:wrap;line-height:1.12}
+ #root .compact .stats .stat.merit,#root .compact .track{display:none}
+ #root.playing .board{padding:8px 3vw}
+ #root.playing .actions button{font-size:14px;padding:6px 4px}
+ #card .story{font-size:clamp(15px,4vw,18px)}
+}
+@media(max-height:620px) and (orientation:portrait){
+ #card .guide,#card .tag{display:none}
+ #card .large{width:min(60px,24cqh)}
+ #root.playing .actions button{min-height:50px;padding-block:4px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #root.playing .stage{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:1fr;max-width:none}
+ #root.playing .board{display:grid;grid-template-columns:1fr;padding:6px 12px}
+ #root.playing .board aside,#card .guide{display:none}
+ #root.playing .actions button{padding:4px;font-size:14px}
+ #root.playing .compact{display:flex;padding:4px;gap:3px;font-size:13px}
+ #root.playing .compact .stats{display:flex;gap:6px;justify-content:space-evenly;flex-wrap:wrap}
+ #root.playing .stat{display:flex;gap:3px}
+ #root.playing .stat .track{display:none}
+}
+.learning52{background:#f9efcf;padding:12px;border-radius:14px;margin:10px 0;color:#563724}
+.learning52 p{font-size:14px;line-height:1.65;margin:8px 0}
+.learning52 strong{display:block;font-size:19px;color:#136754}
+.dialog-body .learning52 strong{animation:raise52 .28s ease-out}
+@keyframes raise52{from{transform:translateY(5px);opacity:.3}}
+.simple .learning52 strong{animation:none}
+.journal .learning52{font-size:12px;padding:6px}
+.journal .learning52 p{font-size:12px}
+/* 전장과 천하 지도는 뷰포트를 독립적으로 사용한다. */
+#modal:is(.mapDialog,.boardDialog){
+ margin:0;inset:0;box-sizing:border-box;width:100%;height:100vh;height:100dvh;max-width:none;max-height:none;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ border:0;border-radius:0;box-shadow:none;background:#fcf4e0;animation:none;overflow:hidden
+}
+#modal:is(.mapDialog,.boardDialog) .dialog-head{flex:none;padding:6px 14px;background:#f9e7c3;min-height:42px}
+#modal:is(.mapDialog,.boardDialog) .dialog-body{min-height:0;display:block;flex:1;padding:6px;overflow:hidden}
+#modal :is(.battlefield,.atlas41){height:100%;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(334px,39%,600px);gap:10px;align-items:stretch}
+#modal .atlas41{grid-template-columns:minmax(0,1fr) clamp(312px,31%,490px)}
+#modal .tactical52{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;gap:5px;min-width:0}
+#modal .fieldmap,#modal #roads{min-width:0;min-height:0;display:block;overflow-anchor:none;overflow:hidden;cursor:grab;touch-action:none;user-select:none;overscroll-behavior:contain;background:#efe5ca;border-radius:12px}
+#modal #roads{background:#b8dbd9}
+#modal.boardDialog .fieldmap .board5,#modal #roads svg{display:block;max-height:none;min-height:0;max-width:none;min-width:0}
+#roads:not(.magnified) .garrison52{display:none}
+#modal #roads [data-city] text{font-size:19px}
+#modal .battle-count{font-size:clamp(13px,1.45vw,20px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#modal .lens52,.groups52,#modal .orders5,.route52,.town52,.journey52>div{display:flex;align-items:stretch;gap:5px}
+#modal .lens52{justify-content:center;align-items:center}
+#percent52{font-weight:800;text-align:center;min-width:54px;font-size:14px;color:#613a2b}
+#modal .lens52 .btn,#modal .route52 .btn{font-size:14px;padding:4px 10px;min-height:36px;min-width:38px;margin:0}
+#modal .control5{display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,1.5vh,18px);min-width:0;min-height:0;padding-inline:1.5%}
+#modal .control5>p,#modal .aim5,#modal .hint5{font-size:clamp(14px,1.14vw,20px);margin:0;text-align:center;line-height:1.35;word-break:keep-all;color:#553320;font-weight:600}
+#modal .aim5{background:#f2e5c5;padding:6px;border:0;border-radius:8px}
+#modal .hint5{max-height:4.3em;overflow:auto;min-height:2.55em;background:#e2eddb;color:#195247;border-radius:9px}
+#modal .control5 .btn,#modal .order5{flex:auto;font-size:clamp(14px,1.1vw,18px);min-height:46px;padding:6px 3px;line-height:1.12;border-radius:10px;box-shadow:none}
+#modal .order5{background:#fffaf1;color:#42331f}
+#modal .order5:disabled{color:#6d5b49;background:#eae3d4;border-color:#ccbaa1;opacity:1}
+#modal .order5 small{display:block;font-weight:400;font-size:11px;word-break:keep-all;margin-top:3px}
+#modal .order5.marked,#modal .btn.selected52{background:#226b62;color:white;border-color:#205a4c}
+#modal .groups52 .order5{color:#a23721;border-color:#c88566}
+#modal .control5 .row{margin:0;gap:4px;grid-template-columns:repeat(auto-fit,minmax(22%,1fr))}
+#modal .atlas41 .city41{padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:hidden;border:0;color:#4b2f1a}
+#modal .atlas41 .route52{padding:0 0 6px}
+#modal .route52 input,#modal .route52 select{min-width:0;flex:1;width:0;padding:4px;font-size:14px}
+.town52{justify-content:space-between;align-items:center}
+#modal .city41 .btn{font-size:14px;min-height:40px;margin:0;padding:6px}
+#modal .city41 .town52 h3{font-size:18px;margin:0}
+#modal .extra52{min-height:0;overflow:auto;background:#fff7e5;border-radius:8px;padding:0 10px}
+#modal .extra52 .btn{margin:2px}
+#modal .journey52{flex:none;margin-top:auto;display:grid;gap:8px}
+.journey52>div{flex-wrap:wrap}
+#modal .journey52 .btn{flex:auto}
+#modal .journey52 b{font-size:14px;text-align:center}
+#modal .journey52 .note{padding:3px;margin:0}
+@media(orientation:portrait){
+ #modal :is(.battlefield,.atlas41){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}
+ #modal .atlas41 .city41{max-height:42vh;max-height:42dvh;gap:5px;padding:7px}
+ #modal .control5{gap:5px;padding:0}
+ #modal .route52 .btn{font-size:13px;padding:4px 6px;min-width:32px}
+ #modal .control5 .btn,#modal .order5{min-height:40px;font-size:14px}
+ #modal .hint5{max-height:3.3em;padding:5px;min-height:2em}
+ #modal .control5 p,#modal .aim5{font-size:13px}
+ #modal .battle-count{font-size:13px}
+}
+@media(max-height:735px) and (orientation:portrait),(max-height:500px) and (orientation:landscape){
+ #modal:is(.mapDialog,.boardDialog) .dialog-head{padding-block:3px;min-height:36px}
+ #modal :is(.battlefield,.atlas41),#modal .control5,#modal .tactical52,.groups52,#modal .orders5{gap:4px}
+ #modal .control5 p,#modal .hint5,#modal .aim5{font-size:12px;line-height:1.25;padding:2px;max-height:2.85em;overflow:auto}
+ #modal .control5 .btn,#modal .order5{min-height:35px;font-size:13px;padding:4px 2px}
+ #modal .lens52 .btn{min-height:31px;padding-block:2px}
+ #modal .atlas41 .city41{padding:6px;gap:3px}
+ #modal .order5 small{font-size:11px;margin-block:1px}
+ #modal .city41 .btn{min-height:35px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:530px){
+ #modal .battlefield{grid-template-columns:minmax(0,1fr) minmax(350px,50%)}
+ #modal .control5{justify-content:space-evenly}
+}
+@media(orientation:landscape) and (min-height:531px){
+ #modal .extra52[hidden]{display:block}
+ #modal .town52 button{display:none}
+}
+
+#toast{top:44%;max-height:36vh;max-height:36dvh;background:#fff9e9fa;color:#532e1f;border-radius:14px;box-shadow:0 5px 20px #4422072b;border:1px solid #c4935a}
+#toast .gain,#root aside .gain{color:#15653c}
+#toast .loss,#root aside .loss{color:#a22d19}
+#root .stat .delta52{bottom:auto;top:0;right:0;line-height:1.12;max-height:100%;white-space:nowrap}
+#root .stat:has(.delta52) .track{background:#ffbe5e}
+#modal .control5 .groups52{flex-shrink:0}
+@media(orientation:landscape) and (max-height:560px){
+ #root.playing .actions{grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:4px}
+ #root.playing .actions button,#root.playing .actions button:nth-child(n+1){display:grid;grid-template-columns:1.45fr 1fr;grid-template-rows:auto auto;justify-items:center;align-content:center;font-size:14px;min-height:0;padding:3px 5px;text-align:center;gap:1px}
+ #root.playing .actions button b{grid-row:1/3}
+ #root.playing .actions small{font-size:12px}
+}
+@media(orientation:landscape){
+ #modal .extra52[hidden]{display:block}
+ #modal .town52 button{display:none}
+}
+
+#root .stat label .delta52{position:static;display:inline-block;margin-inline-start:2px;font-size:11px;padding:1px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#root .stat label:has(.delta52){white-space:nowrap}
+@media(max-width:460px){
+ #root .numbers .stat label:has(.delta52){font-size:11px;letter-spacing:-1px}
+ #root .numbers .stat label .delta52{font-size:11px}
+}
+@media(max-height:610px){
+ #root .stat label .delta52{display:none}
+ #root .stat:has(.delta52) b{background:#ffe89e;border-radius:4px}
+ #root .stat:has(.delta52.gain) b{color:#126941}
+ #root .stat:has(.delta52.loss) b{color:#aa311e}
+}
+
+#card .tag .routeTag52{font:600 13px/1.2 var(--sans);padding:6px 9px;margin-left:8px;min-height:30px;letter-spacing:0;border:none;background:#e4f2e1;color:#174d40}
+#card .tag:has(.routeTag52){display:flex;align-items:center;justify-content:center;letter-spacing:0}
+#card .tag:has(.routeTag52):before,#card .tag:has(.routeTag52):after{content:none}
+#card.tight52 .tag:has(.routeTag52){font-size:13px}
+#root .actions button .effects52{font-weight:500}
+

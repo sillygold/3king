@@ -1,0 +1,106 @@
+.bottom button{width:16.66%}
+.bottom [data-act="actions"]{background:linear-gradient(#b34c302b,#9f391837);color:#ffde9b}
+.warn{color:#f49a76;font:600 .86em var(--sans)}
+.arrival .tag{background:#892b20;color:#fff0c4;padding:.2em .75em;border:1px solid #eac079;box-shadow:0 0 0 1px #7b2c1d}
+.arrival .tag:before,.arrival .tag:after{color:#f5cb84}
+.simple *{transition:none!important;animation:none!important}
+.dialog-body{grid-template-columns:minmax(0,1fr)}
+.dialog-body>.grid2,.dialog-body .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dialog-body>.grid2 button,.command{padding:8px 6px}
+.command,.moves button{display:flex;flex-direction:column;gap:3px;line-height:1.45}
+.command small,.npc small{font-weight:400;font-size:12px;color:#755232}
+.command:disabled{opacity:.7;background:#86684418}
+.aim{text-align:left}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{border:1px solid #946d3a70;padding:5px 9px;background:#fff2ce70;font-size:13px}
+#filter{width:42%;flex-shrink:0}
+#people{display:grid;gap:7px}
+.npc{grid-template-columns:auto 1fr auto;align-items:center;text-align:left;font-size:14px}
+.npc small{display:block;margin-top:4px}
+.npc .portrait{width:42px}
+.npc span:last-child{color:#975f2a;font-size:22px}
+.dialog-body .pairs{font-size:13px}
+.dialog-body .note{overflow-wrap:anywhere}
+.dialog-body .box .row{margin-bottom:4px}
+.dialog-body .stats{gap:6px}
+.battling{background:linear-gradient(#160f0abf,#170f0aec);color:var(--cream);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.battling .btn{min-height:32px;font-size:13px;background:#241912;color:var(--gold)}
+.arena{display:grid;grid-template-rows:minmax(0,1fr) auto;align-self:center;gap:clamp(12px,3vh,40px);width:min(90vw,1180px);height:min(82dvh,945px);margin:auto}
+.match{display:flex;position:relative;flex-direction:column;justify-content:space-evenly;align-items:center;gap:6px;background:linear-gradient(120deg,#fff4dbe0,#f4d8aabd),var(--vista) center/cover;color:var(--ink);border:4px double #814925;box-shadow:0 0 0 3px #291912,0 0 0 4px #d1a568,0 16px 50px #0008;text-align:center;padding:1vh 3%;container-type:size}
+.arena-title{display:flex;align-items:center;justify-content:center;gap:1em;letter-spacing:.07em;color:#80281a;font:900 clamp(18px,5.7cqh,36px) var(--serif)}
+.arena-title i{width:6vw;height:1px;background:linear-gradient(to right,transparent,#8b4f32)}
+.arena-title i:last-child{transform:rotate(180deg)}
+.duelists{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:100%;gap:3%;align-items:center}
+.versus{font:900 clamp(28px,5vw,68px) var(--serif);background:#8f2d1d;color:#f8dfae;padding:.12em .18em .19em;line-height:1;border:3px double #eab478;box-shadow:0 0 0 1px #7d2618;transform:rotate(-7deg)}
+.fighter{width:min(37cqh,20cqw,250px);border:3px double #613420}
+.vitals{font-size:clamp(13px,1.2vw,19px);font-weight:600;line-height:1.65}
+.vitals h2{font:900 clamp(19px,5cqh,34px) var(--serif);margin-bottom:4px}
+.vitals small{color:#704727}
+.force{display:flex;align-items:center;gap:.6em;font-size:.9em;max-width:24em;margin:auto}
+.force div{background:#57351e38;height:8px;flex:1;box-shadow:inset 0 1px 2px #3c210d33}
+.force i{display:block;height:100%;background:#962f21}
+.energy i{background:#346363}
+.force b{width:2em;text-align:right}
+.intent{font:700 clamp(15px,4cqh,26px) var(--serif);border-block:1px solid #9f653b70;padding:1vh 4vw}
+.intent b{color:#952f1b}
+.replay{font-size:clamp(12px,3cqh,18px)}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.moves button{min-height:clamp(52px,8.5vh,106px);font-size:clamp(15px,1.3vw,21px);color:#ffebbf;background:linear-gradient(#463225,#291d16);border:1px solid #cd9b5f;box-shadow:inset 0 0 0 3px #281914,inset 0 0 0 4px #bc85436e;padding:6px}
+.moves strong{font:700 1.08em var(--serif)}
+.moves em{font:500 .84em var(--sans);color:#e5c689}
+.moves small{font-size:.78em;color:#edcc97}
+.moves button:last-child:nth-child(7){grid-column:span 2}
+.moves button:first-child{background:#8a2b1f}
+.moves button:disabled{filter:grayscale(.8)}
+@media(max-width:779px),(orientation:portrait){
+ .version{letter-spacing:0;font-size:12px}
+ .bottom button{font-size:clamp(10px,2.75vw,14px);white-space:nowrap}
+ .arena{height:calc(100dvh - 110px);width:92vw;gap:16px}
+ .duelists{gap:2%;position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .versus{position:absolute;font-size:21px;top:17%;left:50%;transform:translateX(-50%) rotate(-6deg)}
+ .fighter{width:min(32cqh,31cqw)}
+ .vitals{font-size:clamp(11px,2.8vw,16px)}
+ .vitals small{font-size:.96em}
+ .moves{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .moves button{min-height:clamp(49px,7.4vh,82px);font-size:15px;padding:5px 3px}
+ .match{padding:2%}
+ .intent{padding:6px 14px}
+ .force{gap:4px}
+ .battling .btn{font-size:12px;padding:5px 7px}
+ .replay{max-width:25em;line-height:1.4}
+}
+@media(max-height:700px) and (orientation:portrait){
+ .moves button{min-height:40px}
+ .moves small{display:none}
+ .arena{height:calc(100dvh - 85px)}
+ .vitals{line-height:1.45}
+}
+@media(max-height:519px) and (orientation:landscape){
+ .arena{height:calc(100dvh - 68px);width:95vw;grid-template:1fr / 1.6fr 1fr;gap:16px}
+ .moves{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .moves button{font-size:13px;padding:5px;min-height:0}
+ .versus{font-size:21px}
+ .duelists{gap:1.5%}
+ .fighter{width:min(26cqh,19cqw)}
+ .vitals,.vitals small{font-size:11px;line-height:1.5}
+ .vitals h2{font-size:16px}
+ .intent{padding:2px 12px}
+ .force{gap:3px}
+ .match{gap:3px;padding:4px 8px}
+ .replay{font-size:11px}
+ .battling .btn{padding:2px 8px}
+ .bottom button{font-size:12px}
+ .moves small{font-size:11px}
+}
+@media(max-height:365px) and (orientation:landscape){.moves small,.vitals small{display:none}.arena{height:calc(100dvh - 60px)}}
+.speaker .speakerbtn{all:unset;display:inline-block;cursor:pointer;color:inherit;font:inherit}
+.speakerbtn small{font:inherit;font-size:.8em}
+.speakerbtn:hover,.speakerbtn:focus-visible{text-decoration:underline}
+.quickpeople{display:flex;gap:5px;flex-wrap:wrap}
+.quickpeople .btn{min-height:34px;padding:3px 8px;font-size:13px}
+@media(max-height:680px){.quickpeople{display:none}}
+@media(orientation:portrait),(max-width:779px){
+ .arena-title{font-size:clamp(17px,5.2vw,28px);gap:.65em;white-space:nowrap}
+ .arena-title i{width:4vw}
+ .intent{font-size:clamp(13px,3.6vw,22px);padding-inline:2vw}
+}

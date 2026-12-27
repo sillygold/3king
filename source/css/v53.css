@@ -1,0 +1,32 @@
+.lessonIntro,.lesson53{padding:9px 12px;margin:0 0 8px;border-radius:14px;font-size:13px;line-height:1.5}
+.lessonIntro{background:#daeee0;color:#164f47}
+.lesson53{background:#fffcf1;border:1px solid #dfc49a}
+.lesson53>b{font-size:15px;color:#873d23}
+.lesson53 small{font-size:12px;display:inline-block}
+.lesson53 .grid2{margin:5px 0 0}
+.lesson53 .btn{padding:6px 2px;font-size:12px;min-height:46px}
+.lesson53 .btn small{display:block;font-weight:700}
+.agenda53{background:#fffaf0ef;border-radius:12px;padding:8px 12px;line-height:1.45;font-weight:650;font-size:clamp(13px,1.45vw,17px);text-align:left;color:#503424}
+.agenda53>*{display:block}
+.agenda53 strong{color:#076753}
+.agenda53 b{color:#9e3e22;font-size:1.09em}
+#root .agendaPaper{grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:4px}
+#root .agendaPaper :is(.rolltitle,.letter){display:none}
+#root .agendaPaper .agenda53{justify-self:end;position:relative;z-index:1;max-height:100%;overflow:auto;box-shadow:0 1px 5px #923b1815}
+#root .agendaPaper .vista{height:100%}
+@media(max-height:700px),(max-width:475px){
+ #root .agendaPaper .agenda53{font-size:13px;padding:4px 8px;line-height:1.28}
+ #root .agendaPaper{padding:4px 8px;row-gap:2px}
+}
+#mode53{max-width:78px;padding:4px}#modal .town52 h3{font-size:15px!important}.info52 .btn{min-height:34px;padding:6px}
+.unit53{display:flex;gap:8px;align-items:center}
+.unit53 .portrait{flex:0 0 90px}
+#modal.boardDialog .fieldmap .board5{justify-self:start;align-self:start;position:static;transform:none;margin-right:0}
+#modal .lens52 .btn{padding:3px 6px}
+#modal .hint5:has(#form53){padding:0;display:block}
+#form53{padding:2px 4px;min-height:28px;width:100%;font-size:13px}
+#modal .control5 .hint5{overflow:auto}
+.board5 [data-act] > *{pointer-events:none}
+.board5 [data-act] > rect:first-child{pointer-events:all}
+
+@keyframes depart53{from{opacity:.25;transform:translateX(16px)}}@media(prefers-reduced-motion:no-preference){body:not(.simple) .retreat53{animation:depart53 .25s}}

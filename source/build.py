@@ -1,0 +1,42 @@
+"""Offline release from the modular source. Python 3.9+, Node 20+."""
+import re, subprocess, sys
+from pathlib import Path
+root = Path(__file__).resolve().parent
+
+def build():
+    seen = set()
+
+    def read(name):
+        path = root / name
+        if name in seen:
+            raise ValueError(f'Duplicate module {name}')
+        seen.add(name)
+        if name.endswith('.js'):
+            subprocess.run(['node','--check',str(path)],check=True)
+        return path.read_text(encoding='utf8')
+
+    def bundle(match):
+        files = re.findall('src="([^"]+)"', match[0])
+        js = '\n;\n'.join(read(name) for name in files)
+        if len(files)>1:
+            js += '\n'
+        return '<script>'+js.replace('</script>', r'<\/script>')+'</script>'
+
+    # Preserve the inline grouping of V0.6 for the historical harness.
+    html = read('index.html')
+    html = re.sub(r'<link rel="stylesheet" href="(css/base.css)">\n<link rel="stylesheet" href="css/hero.css">',lambda m:'<style>'+read(m[1])+read('css/hero.css')+'\n</style>',html)
+    html = re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>'+read(m[1])+'</style>',html)
+    html = re.sub(r'<script src="[^"]+"></script>(?:\n<script src="js/hero/[^"]+"></script>)*',bundle,html)
+    if '<script src' in html or 'rel="stylesheet"' in html:
+        raise ValueError('Unresolved dependency')
+    for name in ('dist/index.html','SamgukjiSurvival-v0.6.1.html'):
+        out = root / name
+        out.parent.mkdir(exist_ok=True)
+        out.write_bytes(html.encode())
+        print(name,out.stat().st_size)
+
+if __name__ == '__main__':
+    try:
+        build()
+    except Exception as exc:
+        sys.exit(f'Build failed: {exc}')
