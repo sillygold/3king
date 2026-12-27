@@ -19,14 +19,18 @@ H.eligible=(s,e,cache={})=>{
  if(e.group===7&&s.land[s.city].owner!==s.fid&&!(o==='@yang'&&s.city==='하내'))return;
  return {id:e.id,n,other,fid:s.fid,city:s.city,lord:lord||'',house:n?G.house(s,n)||'':''}
 };
-H.pending=s=>{
- const h=H.init(s),q=h.pending,e=q&&H.events[q.id];if(!e||!H.safe(s))return;
+H.pending=(s,q=H.init(s).pending)=>{
+ const e=q&&H.events[q.id];if(!e||!H.safe(s)||q.until<T(s))return;
  const p=H.eligible(s,e);
  if(p&&p.fid===q.fid&&p.city===q.city&&p.lord===q.lord&&p.other===q.other&&p.n===q.n&&p.house===q.house)return e
 };
 H.queue=s=>{
  const h=H.init(s),now=T(s),gap=now-h.last;
  if(!H.safe(s)||s.realm.order?.urgent||s.realm.order?.column||s.realm.order?.story)return;
+ H.review(s);
+ if(h.visit&&(!H.visitor(s)||h.visitUntil<now))delete h.visit;
+ if(h.invite&&(h.invite!==s.fid||h.inviteUntil<now)){delete h.invite;delete h.meetNow}
+ h.waiting=h.waiting.filter(q=>H.pending(s,q));
  if(h.pending){if(H.pending(s))return;delete h.pending}
  if(h.next>now&&gap<9)return;
  h.next=now+2;
@@ -34,36 +38,68 @@ H.queue=s=>{
   if(a.step>=3||a.closed)continue;
   if(a.n&&(!G.alive(s,a.n)||a.house!==(G.house(s,a.n)||''))||a.fid&&a.fid!==s.fid||a.other&&!G.exists(s,a.other))a.closed=true;
  }
- if(!h.review&&!(h.delay>now)&&H.offers(s).length){h.review=true;return}
- if(h.review&&!H.offers(s).length)delete h.review;
- if(h.review)return;
- if(gap>=6&&s.stats.cha>=70&&!(h.nextVisit>now)){
+ if(!h.visit&&gap>=6&&s.stats.cha>=70&&!(h.nextVisit>now)){
   const pool=H.candidates(s,true).filter(x=>x!==G.ruler(s)&&!h.visits?.[x]&&(!G.house(s,x)||G.house(s,x)===s.fid)&&G.person(s,x).trust>=0);
   const score=x=>Math.max(...G.K.map(k=>G.npcStats(s,x)[k]))+(s.stats.cha>=90&&!G.house(s,x)?55:0);
   const n=pool.sort((x,y)=>score(y)-score(x))[0];
-  if(n&&(!G.house(s,n)||score(n)>=80)){h.visit=n;h.nextVisit=now+18;return}
+  if(n&&(!G.house(s,n)||score(n)>=80)){h.visit=n;h.visitUntil=now+12;h.nextVisit=now+18}
  }
  if(h.meetNow&&h.plan)delete h.meetNow;
- if(!h.meetNow&&s.stats.int>=75&&G.ruler(s)&&!(h.meeting>now)&&!h.plan&&!h.invite&&gap>=5){h.invite=s.fid;h.meetNow=true;return}
+ if(!h.meetNow&&s.stats.int>=75&&G.ruler(s)&&!(h.meeting>now)&&!h.plan&&!h.invite&&gap>=5){h.invite=s.fid;h.inviteUntil=now+15;h.meetNow=true}
  if(gap<5||gap<9&&!h.rankNews&&now%4)return;
  const cache={},valid=[];
  for(const e of pools){
+  if(h.waiting.some(q=>q.id===e.id))continue;
   const p=H.eligible(s,e,cache);if(!p)continue;
   const priority=e.stage>0?95:e.group===7?90:e.condition==='rank'?86:e.group===4||e.condition==='rival'?80:e.arc>=0?gap>=18?100:65:0;
   const w=priority+e.min/4+((now*19+valid.length*13+s.stats[G.K[e.k]])%23)+(e.k===4&&h.badge>=16?10:0)-(p.n&&p.n===h.recent?25:0);
   valid.push([p,w])
  }
  valid.sort((a,b)=>b[1]-a[1]);
- if(valid.length)h.pending=valid[0][0]
+ if(valid.length){
+  h.pending=valid[0][0];h.lastOpportunity=now;
+  if(!H.important(H.events[h.pending.id]))h.pending.until=now+18
+ }
 };
-H.stop=s=>{
- if(!H.safe(s))return '';
- const h=H.init(s);
- return H.visitor(s)?'특별 방문 · '+h.visit:h.legend!=null?'전설 위명 · '+H.names[h.legend]:h.unlock?'영웅 기술 · '+h.unlock:h.review&&H.offers(s).length?'특별 보직 발탁':h.meetNow&&H.council(s)?'군사 회의':H.pending(s)?.title||''
+H.important=e=>!!e&&(e.arc>=0||['champ','brain','crisis'].includes(e.condition)||
+ e.choices.some(([,k])=>k==='객'||k==='승'&&e.min>=85)||e.min>=95);
+// Defer choices with their original participants. Never select a response for the player.
+H.deferMinor=s=>{
+ const h=H.init(s),e=H.pending(s);
+ if(e&&!H.important(e)&&h.waiting.length<6){
+  h.waiting.push({...h.pending,until:h.pending.until??T(s)+18});
+  delete h.pending;h.last=T(s)
+ }
+};
+H.choices=s=>{
+ if(!H.safe(s))return [];
+ const h=H.init(s),out=[],e=H.pending(s);
+ if(e)out.push(['scene',e.title,H.important(e)]);
+ if(H.visitor(s))out.push(['guest','특별 방문 · '+h.visit,false]);
+ if(h.review&&H.offers(s).length)out.push(['court','특별 보직 발탁',false]);
+ if(h.meetNow&&H.council(s))out.push(['council','군사 회의',false]);
+ for(const q of h.waiting){
+  const a=H.pending(s,q);
+  if(a)out.push(['queued:'+q.id,a.title+' · '+(q.until-T(s))*10+'일 남음',false])
+ }
+ return out
+};
+H.stop=(s,auto=false)=>{
+ const rows=H.choices(s);
+ const required=rows.find(x=>x[2]);
+ if(required)return required[1];
+ if(auto&&!['all','personal'].includes(s.stop55)){
+  if(H.safe(s)){
+   H.deferMinor(s);
+   return H.pending(s)?.title||''
+  }
+  return ''
+ }
+ return rows[0]?.[1]||''
 };
 H.visitor=s=>{
  const h=H.init(s),n=h.visit;
- return H.safe(s)&&active(s,n)&&(!G.house(s,n)||G.house(s,n)===s.fid)&&!h.visits?.[n]
+ return H.safe(s)&&!(h.visitUntil<T(s))&&active(s,n)&&(!G.house(s,n)||G.house(s,n)===s.fid)&&!h.visits?.[n]
 };
 H.receive=(s,n,yes,r=Math.random)=>{
  const h=H.init(s);
@@ -96,6 +132,9 @@ H.after=(s,c,n)=>{
   if(s.fid!==h.delegate||s.captive)delete h.delegate;
   H.honours(s,c);H.queue(s)
  }
+ if(h.unlock){H.notify(s,'영웅 기술 습득 · '+h.unlock);delete h.unlock}
+ if(h.legend!=null){H.notify(s,'위명 획득 · '+H.names[h.legend]);delete h.legend}
+ for(const line of c.notes)if(/^(위명 획득|천하 순위|숙련 ·|영웅 기술 습득|군주 또는 소속 변경)/.test(line))H.notify(s,line)
 };
 H.effectNames={성:'성벽',인:'친분·민심',훈:'훈련',민:'민심',척:'정찰',기:'사기',무:'무장 정비',금:'도시 자금',치:'치안',명:'명성',량:'군량',승:'승부·명성',천:'추천',책:'전략',선:'선봉',호:'엄호',상:'상업',연:'연구',회:'회의 초청',화:'외교',정:'신임',휴:'회복',권:'임시 협동 지휘',농:'농업',객:'초빙 교섭'};
 H.choose=(s,id,index,r=Math.random)=>{
@@ -144,7 +183,7 @@ H.choose=(s,id,index,r=Math.random)=>{
   case '호':h.cover=s.fid;grant('fame',3);break;
   case '상':local('shop',8);break;
   case '연':G.gain(s,'int',32,c);break;
-  case '회':h.invite=s.fid;if(s.stats.int>=75&&!h.plan)h.meetNow=true;grant('merit',6);break;
+  case '회':h.invite=s.fid;h.inviteUntil=T(s)+15;if(s.stats.int>=75&&!h.plan)h.meetNow=true;grant('merit',6);break;
   case '화':H.peace(s,other,2,c);break;
   case '정':s.favor=clamp(s.favor+10);h.delay=0;break;
   case '휴':grant('hp',9);grant('stress',-7);break;

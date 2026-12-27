@@ -23,14 +23,33 @@ H.post=s=>{
  if(!a||s.end||s.captive||s.fid!==a.fid||!G.exists(s,a.fid)||G.ruler(s)!==a.lord||!G.alive(s,a.lord))return null;
  return H.posts[a.id]
 };
+// A lord approves manual requests against the same record as invitations.
+H.officeCheck=(s,p)=>{
+ const h=H.init(s),n=h.deeds[p.k],lord=G.ruler(s);
+ const merit=Math.max(0,40+(p.level-70)*2-s.stats.fame-s.favor-s.rank*6-(h.recommend?20:0)-(h.badges.length?8:0)-n*6);
+ const reason=!lord||F[s.fid].free||!G.exists(s,s.fid)||!G.alive(s,lord)?'섬기는 군주 없음':
+   s.end||s.captive?'활동 제한':H.post(s)?.id===p.id?'현재 보직':
+   s.stats[G.K[p.k]]<p.level?'능력 부족':s.favor<12?'신임 부족':
+   p.k===2&&!s.unit.size?'직속 병력 필요':p.level>=85&&!n?'해당 분야 활약 필요':
+   s.stats.merit<merit?'공적 부족':'';
+ return {reason,merit}
+};
+H.applications=s=>H.posts.filter(p=>!H.officeCheck(s,p).reason);
 H.offers=s=>{
- const h=H.init(s);
- if(s.end||s.captive||!G.ruler(s)||s.favor<12||F[s.fid].free||!G.exists(s,s.fid))return [];
- const current=H.post(s),score=s.stats.merit+s.stats.fame+s.favor+s.rank*6+(h.recommend?20:0)+(h.badges.length?8:0);
- return H.posts.filter(p=>{
-  const x=s.stats[G.K[p.k]],n=h.deeds[p.k];
-  return x>=p.level&&(!current||p.id!==current.id&&(p.k!==current.k||p.level>current.level))&&score+n*6>=40+(p.level-70)*2&&(p.level<85||n>0)&&(!(p.k===2)||s.unit.size>0)
- }).sort((a,b)=>s.stats[G.K[b.k]]-s.stats[G.K[a.k]]||b.level-a.level)
+ const h=H.init(s),lord=G.ruler(s),current=H.post(s);
+ if(h.alert==='off'||!lord||s.favor<12)return [];
+ const seen=new Set(h.proposals.filter(x=>x.fid===s.fid&&x.lord===lord&&x.choice!=='대기').map(x=>x.id));
+ return H.applications(s).filter(p=>!seen.has(p.id)&&(!current||p.id%5>current.id%5||
+  h.alert==='new'&&p.id%5===current.id%5&&p.level>=current.level))
+  .sort((a,b)=>b.id%5-a.id%5||s.stats[G.K[b.k]]-s.stats[G.K[a.k]])
+};
+H.review=s=>{
+ const h=H.init(s),lord=G.ruler(s),now=T(s),list=H.offers(s);
+ for(const row of h.proposals)if(row.choice==='대기'&&(row.lord!==lord||row.fid!==s.fid||!list.some(p=>p.id===row.id)))row.choice='자격 변경';
+ if(!list.length){delete h.review;return}
+ for(const p of list)if(!h.proposals.some(x=>x.id===p.id&&x.choice==='대기'))
+  h.proposals.push({id:p.id,fid:s.fid,lord,date:now,choice:'대기',renew:'새 군주 또는 새 세력'});
+ h.review=true
 };
 H.candidates=(s,local=false)=>G.names.filter(n=>{
  if(!G.alive(s,n)||G.people[n].first>G.year(s)||G.busy(s,n)||s.npcs[n]?.prisoner||s.npcs[n]?.hurtUntil>s.turn)return false;
@@ -49,15 +68,20 @@ H.peace=(s,f,n,c)=>{
  c.notes.push(F[f].name+' 관계 '+old+' → '+v)
 };
 H.safe=s=>!s.end&&!s.war&&!s.captive&&!s.battle&&!s.trip&&!s.roadEvent&&!G.required(s)&&!s.showCard;
-H.assign=(s,i,r=Math.random)=>{
- const h=H.init(s),list=H.offers(s),a=list.find(x=>x.id===i);
- if(!H.safe(s)||!list.length||h.delay>T(s)||!a&&![-1,-2].includes(i))return {error:'지금은 인사 심사를 받을 수 없습니다.'};
+H.assign=(s,i,r=Math.random,direct=false)=>{
+ const h=H.init(s),list=direct?H.applications(s):H.offers(s),a=list.find(x=>x.id===i);
+ if(!H.safe(s)||!list.length||!a&&(direct||![-1,-2,-3].includes(i)))return {error:'지금은 인사 심사를 받을 수 없습니다.'};
+ if(!direct)H.review(s);
  const friend=i===-2&&H.candidates(s,true).find(n=>n!==G.ruler(s)&&(!G.house(s,n)||G.house(s,n)===s.fid));
  if(i===-2&&!friend)return {error:'추천할 동료가 지역에 없습니다.'};
- const c=G.context(s,'군주의 특별 발탁',a?.name||(friend?friend+' 추천':'현직 유지'));
+ const c=G.context(s,'군주의 특별 발탁',a?.name||(friend?friend+' 추천':i===-3?'나중에 직접 신청':'현직 유지'));
+ for(const x of h.proposals)if(x.choice==='대기'){
+  x.choice=x.id===i?'수락':i===-1?'현직 유지':i===-3?'직접 신청 예정':'다른 후보 선택';x.decided=T(s)
+ }
+ if(direct)h.proposals.push({id:i,fid:s.fid,lord:G.ruler(s),date:T(s),choice:'직접 신청 승인'});
  if(a){h.office={id:a.id,fid:s.fid,lord:G.ruler(s)};c.notes.push('보직 수락 · '+a.desc+' · 월 봉록 +'+a.pay);h.recommend=false;if(!(h.postsSeen??={})[i]){h.postsSeen[i]=true;H.deed(s,a.k,1,c.notes)}}
  if(friend){G.bond(s,friend,10,8);c.fx.fame=4;H.deed(s,4,1,c.notes)}
- h.delay=T(s)+12;delete h.review;h.last=T(s);c.ticks=0;
+ delete h.review;h.last=T(s);c.ticks=0;
  return G.complete(s,c,r)
 };
 H.plans=['정면 공격 · 선두 훈련도 +10','기습 · 정찰 +12, 적 전위 혼란','보급 차단 · 적 군량 −22','수비 강화 · 첫 2턴 아군 피해 경감','유인 · 적 선두 피로 +28','외교 협상 · 적대 완화와 적 사기 −7','전략적 퇴각 · 후퇴 준비와 피로 경감','지원군 요청 · 기존 후위 부대 보급 및 엄호'];

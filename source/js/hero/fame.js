@@ -34,7 +34,7 @@ H.honours=(s,c)=>{
   h.badges.push(i);h.badge??=i;c.notes.push('위명 획득 · '+H.names[i]);
   if([4,8,12,15,18].includes(i))h.legend=i
  }});
- if(h.office&&!s.captive&&!H.post(s)){delete h.office;c.notes.push('군주 또는 소속 변경 · 특별 보직 해제')}
+ if(h.office&&!s.captive&&!H.post(s)){delete h.office;H.notify(s,'군주 또는 소속 변경 · 특별 보직 해제');c.notes.push('군주 또는 소속 변경 · 특별 보직 해제')}
  if(s.war||s.battle||s.captive||s.end)return;
  if(h.nextBoard>G.ticks(s))return;
  h.nextBoard=G.ticks(s)+9;h.board??={};

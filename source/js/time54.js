@@ -47,7 +47,7 @@ function reason(s,plan){
  if(s.realm.order?.urgent)return '긴급 군령 · '+s.realm.order.city;
  if(s.realm.order?.column)return '긴급 소집 · '+s.realm.order.city;
  if(s.realm.order?.story)return '역사 작전 · '+s.realm.order.text;
- if(G.H.stop(s))return G.H.stop(s);
+ const hero=G.H.stop(s,true);if(hero)return hero;
  if(danger(s))return '건강 위험 · 치료나 휴식 필요';
  const j=s.contract||s.quest;
  if(j&&j.due-T(s)<=2+(G.route(s,j.city||s.city)?.time||0))return '의뢰 기한 임박';
@@ -125,6 +125,12 @@ G.step55=(s,b,r=Math.random)=>{
  if(!b||b.finished)return false;
  const q=s.realm,p=b.plan,t=T(s),left=p.limit+b.start-t;
  const end=why=>{b.stop=why;b.finished=true;return false};
+ const collect=()=>{
+  const h=G.H.init(s);
+  for(const item of h.inbox.splice(0))if(!b.news.includes(item))b.news.push(item);
+  if(b.news.length>100)b.news.splice(0,b.news.length-100)
+ };
+ collect();
  const check=reason(s,p);if(check||left<=0)return end(check);
  const rank=s.rank,army=q.stats.wars,old=q.order?.start,f=s.fid,loot=s.foundGear,head=q.feed[0],bulletin=s.news[0],previous=s.card;
  const log=single(s,p,left,r);
@@ -133,9 +139,10 @@ G.step55=(s,b,r=Math.random)=>{
  for(const [k,v] of Object.entries(log.exp||{}))b.exp[k]=(b.exp[k]||0)+v;
  b.actions.push(log.choice);
  const fresh=(list,point)=>list.slice(0,point?Math.max(0,list.indexOf(point)):list.length);
- b.news.push(...fresh(q.feed,head),...fresh(s.news,bulletin).map(x=>x.date+' · '+(G.byId[x.id]?.tag||'전령')), ...log.notes.filter(v=>/^(월 봉록|숙련 ·|천하 순위)/.test(v)));
+ b.news.push(...fresh(q.feed,head),...fresh(s.news,bulletin).map(x=>x.date+' · '+(G.byId[x.id]?.tag||'전령')), ...log.notes.filter(v=>/^월 봉록/.test(v)));
  if(q.ordersWon>b.before.orders&&log.deltas.some(x=>x.key==='merit'))b.news.push(log.title+' · 공적 갱신');
  if(b.news.length>100)b.news.splice(0,b.news.length-100);
+ collect();
  let stop=reason(s,p);
  const personal=s.stop55==='personal'||s.stop55==='all';
  if(!stop&&s.showCard&&previous!==s.card){
@@ -150,7 +157,7 @@ G.step55=(s,b,r=Math.random)=>{
  if(!stop&&s.rank!==rank)stop='승진';
  if(!stop&&s.foundGear>loot&&(personal||log.notes.some(n=>/희귀|전설|영웅/.test(n))))stop='장비 발견';
  if(!stop&&q.order&&q.order.start!==old&&(personal||p.only))stop='군주 소집';
- if(!stop&&personal&&log.deltas.some(x=>G.K.includes(x.key)||x.key==='bond'))stop='개인 성장';
+ if(!stop&&personal&&log.deltas.some(x=>x.key==='bond'))stop='인물 교류';
  if(!stop&&s.stop55==='all'&&(q.stats.wars>army||q.feed[0]!==head||bulletin!==s.news[0]))stop='천하 소식';
  if(b.news.length>100)b.news.splice(0,b.news.length-100);
  if(stop||left===1)return end(stop);

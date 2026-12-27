@@ -151,7 +151,7 @@ function slots(){
   const d=vault.load(i),a=d?.state;
   return `<section class="box">
   <div class="row"><h3>슬롯 ${i} ${s&&i===slot?'· 현재':''}</h3><small>${d?.time?esc(new Date(d.time).toLocaleString('ko-KR')):''}</small></div>
-  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.6 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
+  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.6.1 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
   <div class="row">${a?btn('load:'+i,a.end?'결말 보기':'이어하기','dark grow')+btn('export:'+i,'내보내기')+(d.recovered?btn('raw:'+i,'원본 보관'):''):d?.error?btn('raw:'+i,'손상 원본 보관'):''}${btn('import:'+i,'가져오기')}</div></section>`;
  }).join('')+'<p>선택할 때마다 현재 슬롯에 자동 저장합니다. 파일에는 이 슬롯과 엔딩 도감, 소리 설정이 포함됩니다.</p>',back+btn('new','새 인생 시작','primary grow'));
 }
@@ -461,6 +461,7 @@ modal.addEventListener('cancel',ev=>{ev.preventDefault();act(modal.querySelector
 modal.addEventListener('change',e=>{
  if(s&&e.target.dataset.opt54){(s.auto54??={})[e.target.dataset.opt54]=e.target.checked;vault.save(slot,s);return}
  switch(e.target.id){
+ case 'office61':if(s){G.H.init(s).alert=e.target.value;G.H.review(s);vault.save(slot,s)}break;
  case 'travel56':case 'stop55':case 'life54':case 'death54':if(s){s[e.target.id]=e.target.value;vault.save(slot,s)}break;
  case 'league54':case 'with54':case 'all54':G.ranksPanel54(s,dialog,$('league54').value,$('with54').checked,$('all54').checked);vault.save(slot,s);break;
  case 'history54':if(s){s.history54=e.target.value;if(!G.historical54(s)&&s.realm.north54&&s.card!==s.realm.north54.wait)s.realm.north54.wait='';vault.save(slot,s)}break;

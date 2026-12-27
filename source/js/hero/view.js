@@ -4,7 +4,8 @@ const G=SG,H=G.H;
 H.ribbon=s=>{
  const h=H.init(s),b=H.names[h.badge],o=H.post(s),next=H.stop(s);
  const story=Object.keys(h.arcs).find(k=>!h.arcs[k].closed&&h.arcs[k].step<3);
- const label=next||[b,o?.name,story!=null?H.arcs[story]:''].filter(Boolean).join(' · ');
+ const count=H.choices(s).length+h.inbox.length;
+ const label=count?'영웅 소식 '+count+'건'+(next?' · 선택 대기':''):[b,o?.name,story!=null?H.arcs[story]:''].filter(Boolean).join(' · ');
  return label?G.btn('h60:go',G.escape(label)+'　›','ribbon60 '+(next?'primary':'')):''
 };
 H.ui=(s,raw,dialog,save,outcome)=>{
@@ -18,22 +19,29 @@ H.ui=(s,raw,dialog,save,outcome)=>{
  const go=act=>H.ui(s,'h60:'+act,dialog,save,outcome);
  if(op==='visit')return outcome(H.receive(s,v,+x===1),'방문');
  if(op==='go'){
-  if(H.visitor(s)){
+  const rows=H.choices(s),notes=h.inbox.splice(0);
+  if(notes.length){h.readAt=G.ticks(s);save()}
+  if(!rows.length&&!notes.length)return go('home');
+  return page('영웅 소식',rows.map(([link,name,urgent])=>row(esc(name),urgent?'중요 선택':'선택 대기',tab(link,'확인',urgent))).join('')+
+   notes.map(n=>row(esc(n),'확인한 소식')).join(''),'home')
+ }
+ if(op==='queued'){
+  const q=h.waiting.find(a=>a.id===v);
+  if(!q||!H.pending(s,q)||H.important(H.pending(s)))return go('go');
+  h.waiting=h.waiting.filter(a=>a!==q);H.deferMinor(s);
+  h.pending=q;save();return go('scene')
+ }
+ if(op==='guest'&&H.visitor(s)){
    const n=h.visit,free=!G.house(s,n)&&s.stats.cha>=90;
    return dialog('특별 방문 · '+e(n),'<section class="hero60"><div class="identity">'+G.portrait(n)+'<p>'+e(n)+(free?'이 뜻을 함께할 수 있는지 묻습니다. 교류 후 정식 등용 절차를 확인하세요.':'이 당신의 활약을 듣고 찾아왔습니다.')+'</p></div></section>',b('h60:visit:'+e(n)+':0','전송')+b('h60:visit:'+e(n)+':1','접견 · 10일','primary'))
   }
-  if(h.legend!=null){delete h.legend;save();return go('titles')}
-  if(h.unlock){const a=H.skills.find(t=>h.unlock.includes(t.name));delete h.unlock;save();return go('book:'+(a?.k||0))}
-  if(h.review&&H.offers(s).length)return go('court');
-  if(h.meetNow&&H.council(s))return go('council');
-  return go(H.pending(s)?'scene':'home')
- }
  if(op==='wear'&&h.badges.includes(i)){h.badge=i;save();return go('titles')}
  if(op==='defer'){
-  h.meetNow=false;h.review=false;h.delay=G.ticks(s)+9;
-  if(h.pending){delete h.pending;h.last=G.ticks(s)}
+  if(v==='meeting'){h.meetNow=false;delete h.invite;h.meeting=G.ticks(s)+9}
+  else if(h.pending){delete h.pending;h.last=G.ticks(s)}
   save();return go('home')
  }
+ if(op==='request')return outcome(H.assign(s,i,Math.random,true),'보직');
  if(op==='accept')return outcome(H.assign(s,i),'보직');
  if(op==='plan')return outcome(H.propose(s,i),'회의');
  if(op==='use')return outcome(H.policy(s,i),'영웅');
@@ -56,11 +64,15 @@ H.ui=(s,raw,dialog,save,outcome)=>{
   }).join('');
   return page('기술 수첩 · '+H.fields[k],'<div class="tabs60">'+H.fields.map((n,j)=>tab('book:'+j,n,j===k)).join('')+b('legacy60','기타')+'</div>'+msg('기본 '+G.labels[G.K[k]]+' '+s.stats[G.K[k]]+' · '+H.grade(s.stats[G.K[k]])+(k>=3&&h.policy>G.ticks(s)?' · 다음 결단 '+(h.policy-G.ticks(s))*10+'일 후':'')+'<br>상위 기술은 해당 분야 사건과 전공으로 익힙니다.')+list)
  }
- if(op==='court'){
-  const entries=H.offers(s),can=H.safe(s)&&!(h.delay>G.ticks(s));
-  return page('군주의 특별 발탁',msg(G.rankName(s)+' · '+(p?p.name+' · 봉록 +'+p.pay+'냥':'보직 미정')+'<br>군주 신임 '+s.favor+' · 계급과 지휘 한도 유지')+council()+(h.plan?msg('채택 · '+esc(H.plans[h.plan.i])):'')+
-   (can&&entries.length?entries.map((t,j)=>row(t.name,t.desc+' · 월 +'+t.pay+'냥',tab('accept:'+t.id,j?'다른 보직':'수락',!j))).join('')+tab('accept:-1','현직 유지')+tab('accept:-2','인재 추천'):msg('소속·주군·신임 12 이상, 능력과 명성·공적을 심사합니다. 포로·전장·진행 중인 사건은 먼저 마무리하세요.'))+
-   '<details><summary>모든 보직 확인</summary>'+H.posts.map(a=>row(a.name,G.labels[G.K[a.k]]+' '+a.level+' · '+a.desc)).join('')+'</details>')
+ if(op==='court'||op==='apply'){
+  const entries=H.offers(s),can=H.safe(s);
+  const intro=msg(G.rankName(s)+' · '+(p?p.name+' · 봉록 +'+p.pay+'냥':'보직 미정')+'<br>'+esc(G.ruler(s)||'재야')+' · 신임 '+s.favor+' · 공적 '+s.stats.merit+'<br>계급과 지휘 한도는 그대로 유지됩니다.');
+  if(op==='apply')return page('보직 직접 신청',intro+msg('군주가 현재 명성·신임·추천·활약을 반영해 필요한 공적을 정합니다. 승인 시 즉시 교체됩니다.')+H.posts.map(t=>{
+   const {reason,merit}=H.officeCheck(s,t);
+   return row(t.name+' · '+H.fields[t.k],G.labels[G.K[t.k]]+' '+t.level+' · 신임 12 · 필요 공적 '+merit+'<br>월 +'+t.pay+'냥 · '+t.desc+'<br>'+(reason||(!can?'진행 중인 활동부터 마치세요':'신청 가능')),can&&!reason?tab('request:'+t.id,'신청',true):'')
+  }).join(''),'court');
+  return page('군주의 특별 발탁',intro+tab('apply','15개 보직 확인 · 직접 신청',true)+council()+(h.plan?msg('채택 · '+esc(H.plans[h.plan.i])):'')+
+   (can&&entries.length?entries.map(t=>row(t.name,t.desc+' · 월 +'+t.pay+'냥',tab('accept:'+t.id,'수락'))).join('')+tab('accept:-1','현직 유지')+tab('accept:-3','나중에 직접 신청')+tab('accept:-2','인재 추천'):msg('새 제안이 없습니다. 알림을 꺼도 직접 신청할 수 있습니다.')))
  }
  if(op==='titles'){
   return page('대표 위명',msg('대표 한 가지의 효과만 적용합니다.')+(h.badges.map(j=>row(esc(H.names[j]),['적 사기 −5','정찰 +5','아군 사기 +6','정책 신임 +2','교류 친밀 +2'][H.badge(j)],tab('wear:'+j,h.badge===j?'대표':'선택',h.badge===j))).join('')||'소속 부대의 승리, 정책과 분야별 활약을 쌓아 보세요.')+msg('기존 별칭 · '+esc(s.realm.titles.join(' · ')||'없음')))
@@ -70,7 +82,7 @@ H.ui=(s,raw,dialog,save,outcome)=>{
   return page('천하의 맞수',(a&&G.alive(s,a.n)?msg('다음 경쟁 상대 · '+esc(a.n)+' '+G.labels[a.field]):'')+(Object.entries(h.rivals).filter(([n])=>G.alive(s,n)).map(([n,z])=>row(esc(n)+' · '+esc(z.type),esc(z.reaction)+' · '+z.wins+'승 '+z.losses+'패 · '+esc(G.place(s,n)||'이동 중'),b('npc:'+e(n),'인물'))).join('')||'일기토와 설전, 전투와 특별한 만남에서 인연이 시작됩니다.'))
  }
  if(op==='council'&&H.council(s)){
-  return dialog('군사 회의','<section class="hero60">'+msg(esc(G.ruler(s))+' · 채택 가능성 '+H.chance(s)+'% · '+(w?'출정 준비 중 1회':'약 10일')+'<br>채택된 작전은 다음 교전에 적용됩니다.')+H.plans.map((x,j)=>row(x.split(' · ')[0],x.split(' · ')[1],tab('plan:'+j,'제안'))).join('')+'</section>',b('h60:defer','다음에')+b('close','닫기'))
+  return dialog('군사 회의','<section class="hero60">'+msg(esc(G.ruler(s))+' · 채택 가능성 '+H.chance(s)+'% · '+(w?'출정 준비 중 1회':'약 10일')+'<br>채택된 작전은 다음 교전에 적용됩니다.')+H.plans.map((x,j)=>row(x.split(' · ')[0],x.split(' · ')[1],tab('plan:'+j,'제안'))).join('')+'</section>',b('h60:defer:meeting','다음에')+b('close','닫기'))
  }
  if(op==='scene'&&H.pending(s)){
   const t=H.pending(s),q=h.pending,a=h.arcs[t.arc],intro=t.stage>0?'지난 선택 · '+esc(H.events['A'+t.arc+'_'+(t.stage-1)].choices[a.choices[t.stage-1]][0]):t.group===7?'지역 이야기 · 창작 분기':H.groups[t.group]||'연속 이야기';

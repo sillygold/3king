@@ -67,7 +67,16 @@ H.skills=rows.split('\n').map((line,id)=>{
  const [,name,n,desc]=line.match(/^(.+?) (\d+) (.+)$/),k=+(id>=15)+(id>=30)+(id>=38)+(id>=53),level=+n;
  return {id,k,key:K[k],level,name,desc,limit:level===100?1:level>=90?2:3,cd:level>=90?4:2}
 });
-H.init=s=>s.hero60??={v:1,master:{},deeds:[0,0,0,0,0],seen:{},arcs:{},badges:[],rivals:{},corps:{wars:0,wins:0,skill:0,trust:0,honours:[]},start:G.ticks(s),last:G.ticks(s),next:G.ticks(s)+2};
+H.init=s=>{
+ const h=s.hero60??={v:1,master:{},deeds:[0,0,0,0,0],seen:{},arcs:{},badges:[],rivals:{},corps:{wars:0,wins:0,skill:0,trust:0,honours:[]},start:G.ticks(s),last:G.ticks(s),next:G.ticks(s)+2};
+ h.alert??='upper';h.proposals??=[];h.inbox??=[];h.waiting??=[];
+ return h
+};
+H.notify=(s,text)=>{
+ const h=H.init(s);
+ if(!h.inbox.includes(text))h.inbox.push(text);
+ if(h.inbox.length>60)h.inbox.shift()
+};
 H.lvl=(s,i)=>[1,3,6].filter(n=>(s.hero60?.master[i]||0)>=n).length;
 H.learned=(s,i)=>{
  const a=H.skills[i],h=s.hero60;
@@ -89,6 +98,10 @@ H.valid=s=>{
  const h=s?.hero60;
  if(!h)return true;
  const clean=x=>x==null||typeof x==='number'&&Number.isFinite(x)||typeof x==='boolean'||typeof x==='string'&&!/[<>]/.test(x)&&x.length<512||typeof x==='object'&&Object.entries(x).every(([k,v])=>!['constructor','prototype','__proto__'].includes(k)&&!/[<>]/.test(k)&&clean(v));
+ if(h.alert!==undefined&&!['upper','new','off'].includes(h.alert)||
+    h.proposals!==undefined&&(!Array.isArray(h.proposals)||!h.proposals.every(x=>Number.isInteger(x?.id)&&H.posts[x.id]&&Number.isInteger(x.date)&&typeof x.choice==='string'))||
+    h.inbox!==undefined&&(!Array.isArray(h.inbox)||!h.inbox.every(x=>typeof x==='string'))||
+    h.waiting!==undefined&&(!Array.isArray(h.waiting)||h.waiting.length>6||!h.waiting.every(x=>Object.hasOwn(H.events,x?.id)&&Number.isSafeInteger(x.until))))return false;
  if(!clean(h)||!Array.isArray(h.badges)||!h.badges.every(i=>Number.isInteger(i)&&H.names[i])||h.badge!=null&&!h.badges.includes(h.badge))return false;
  if(h.plan&&(!Number.isInteger(h.plan.i)||!H.plans[h.plan.i]||!G.factions[h.plan.fid]))return false;
  if(!h.arcs||!Object.entries(h.arcs).every(([k,a])=>Object.hasOwn(H.arcs,k)&&Number.isInteger(a?.step)&&a.step>=1&&a.step<=3&&Array.isArray(a.choices)&&a.choices.length===a.step&&a.choices.every(n=>[0,1].includes(n))))return false;

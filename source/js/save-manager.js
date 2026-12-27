@@ -162,7 +162,7 @@ function vault(storage,warning=()=>{}){
    }
    if(data.version===55){data.version=56;data.migrated=data.migrated||55}
    if(data.version===56&&validate(data.state)){SG.H.init(data.state);data.version=60;data.migrated=data.migrated||56}
-   if(data.version===VERSION&&SG.H.valid(data.state)&&integer(data.time,1e14)&&validate(data.state))return data;
+   if(data.version===VERSION&&SG.H.valid(data.state)&&integer(data.time,1e14)&&validate(data.state)){SG.H.init(data.state);return data;}
   }catch{}
   throw Error('저장 파일이 손상되었거나 지원하지 않는 버전입니다.');
  };
