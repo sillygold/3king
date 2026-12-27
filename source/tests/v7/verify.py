@@ -29,6 +29,10 @@ def verify():
     teams=data('teams')
     assert len(teams)==96 and all(len(b['rows'])==32 for b in teams)
     assert {(b['id'],b['side'],b['j'])for b in teams}=={(k,s,j)for k,s in keys for j in 'ABCDEF'}
+    assert sum(x['n'] for x in data('hero-credit'))==3072
+    paired=data('paired')
+    assert len(paired)==1152 and len(data('natural'))==16
+    assert {(x['id'],x['side'],x['label'],x['i']) for x in paired}=={(k,s,j,i)for k,s in keys for j in 'ABCDEF' for i in range(12)}
     for year in ('190','194'):
         prev,now=[data(year+'-auto'+v) for v in ['61','70']]
         assert len(now)==len(prev)==1200
