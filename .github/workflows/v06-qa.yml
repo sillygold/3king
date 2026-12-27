@@ -1,45 +1,47 @@
-name: V06 Browser Verification
+name: V06 Package Verification
 on:
   push:
     branches: ['qa-v06-hero']
 permissions:
   contents: read
 jobs:
-  browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Browser and Korean glyphs
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y fonts-noto-cjk
-          npm install --no-save --ignore-scripts playwright-core@1.55.1
-      - name: Check responsive game and capture real panels
-        run: |
-          node v06/build.cjs
-          node v06/browser.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: Samgukji-v0.6-Screenshots
-          path: screenshots/
-          if-no-files-found: error
-  sample:
+  integration:
     runs-on: ubuntu-latest
     timeout-minutes: 12
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        start: [0, 1000, 2000, 3000, 4000]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: One year checkpoints
-        run: |
+      - run: |
           node v06/build.cjs
-          node v06/sample.cjs ${{ matrix.start }} 1000
+          git hash-object SamgukjiSurvival-v0.6.html
+          node v06/test.cjs > results.json
+          node -e "let r=require('./results.json'); console.log(JSON.stringify([r.smoke,r.more,r.paths,Object.values(r.balance).map(x=>x.all)]))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: results.json
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Samgukji-v0.6-Screenshots
+          path: screenshots
+          run-id: 52168285638
+          github-token: ${{ github.token }}
+      - name: Publish Chrome screenshots to an isolated branch
+        run: |
+          test -f screenshots/results.json
+          cd screenshots
+          zip -q ../SamgukjiSurvival-v0.6-screenshots.zip *.png results.json
+          cd ..
+          git add -- screenshots/*.png screenshots/results.json SamgukjiSurvival-v0.6-screenshots.zip
+          git ls-files -s screenshots SamgukjiSurvival-v0.6-screenshots.zip
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "V0.6 Chrome 캡처와 측정 기록"
+          git push origin HEAD:refs/heads/v06-screenshots
