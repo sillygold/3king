@@ -117,6 +117,11 @@
  [
   22,
   "if(friend>0){G.npcTrain(s,n,",
-  "if(friend>0){if(s.stats.cha>=60)friend+=1;G.npcTrain(s,n,"
+  "if(friend>0){if(s.stats.cha>=60)friend+=1;if((s.hero60?.badge??-1)>=16)friend+=2;G.npcTrain(s,n,"
+ ],
+ [
+  25,
+  "c.result=result;c.rounds=b.history;",
+  "c.result=result;c.rounds=b.history;if(result!=='퇴각'&&G.people[n]){G.H.rival(s,n,b.talk?1:0,won?1:loss?-1:0);if(won)G.H.deed(s,b.talk?1:0,1,c.notes)}"
  ]
 ]
