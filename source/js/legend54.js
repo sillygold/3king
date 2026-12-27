@@ -29,6 +29,16 @@ function eligible(s,e){
  return true
 }
 G.eligible54=eligible;
+G.held61=(s,id)=>{
+ const z=state(s),e=C[id],rec=z.hold61?.[id];
+ return !!(z.later55?.includes(id)&&e&&G.optional55(e)&&eligible(s,e)&&
+ (!rec||rec.city===s.city&&rec.fid===s.fid&&rec.until>=T(s)&&rec.actor===contact(s,e,z.trail[e.arc])))
+};
+G.openHeld61=(s,id)=>{
+ if(!G.H.safe(s)||!G.held61(s,id))return false;
+ const z=state(s),e=C[id];
+ s.card=id;s.showCard=true;z.actor=contact(s,e,z.trail[e.arc]);return true
+};
 G.pick54=(s,r)=>{
  if(!s.realm||s.trip||s.war||s.captive||s.end)return;
  const t=T(s),q=s.realm,z=state(s),north=C[q.north54?.wait];
@@ -50,11 +60,10 @@ G.pick54=(s,r)=>{
    +r()*5-(z.past[e.id]?3:0)-(n&&n===z.last?5:0)+(s.activity==='돌발'&&e.kind==='보물'?6:0);
   options.push({e,n,score})
  }
+ // The player opens a deferred choice from the inbox. Do not draw it again.
  if(z.later55?.length){
-  z.later55=z.later55.filter(id=>C[id]&&eligible(s,C[id]));
-  if(z.later55.length&&!options.some(v=>!G.optional55(v.e))){
-   const e=C[z.later55[0]];z.actor=contact(s,e,z.trail[e.arc]);return e.id
-  }
+  z.later55=z.later55.filter(id=>G.held61(s,id));
+  for(let i=options.length-1;i>=0;i--)if(z.later55.includes(options[i].e.id))options.splice(i,1)
  }
  const selected=options.sort((a,b)=>b.score-a.score)[0];
  if(!selected){z.next=t+3;return}
@@ -146,6 +155,7 @@ G.resolve54=(s,card,i,r)=>{
  c.card=true;c.ticks=1;c.result=win?'성공':'아쉬운 결과';c.fx={merit:0,fame:win?2:0};
  s.seen[e.id]=s.turn;
  if(z.later55)z.later55=z.later55.filter(id=>id!==e.id);
+ if(z.hold61)delete z.hold61[e.id];
  z.past[e.id]={at:t,n:1+(z.past[e.id]?.n||0),i,win};z.next=t+(G.histMode54(s)==='heroic'?2:3)+Math.floor(r()*5);
  if(n){G.bond(s,n,(win?6:2)+(s.realm.titles.length?3:0),2);z.last=n}
  if(e.guide)z.rare=t+10;

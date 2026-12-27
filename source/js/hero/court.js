@@ -38,7 +38,7 @@ H.applications=s=>H.posts.filter(p=>!H.officeCheck(s,p).reason);
 H.offers=s=>{
  const h=H.init(s),lord=G.ruler(s),current=H.post(s);
  if(h.alert==='off'||!lord||s.favor<12)return [];
- const seen=new Set(h.proposals.filter(x=>x.fid===s.fid&&x.lord===lord&&x.choice!=='대기').map(x=>x.id));
+ const seen=new Set(h.proposals.filter(x=>x.fid===s.fid&&x.lord===lord&&!['대기','자격 변경'].includes(x.choice)).map(x=>x.id));
  return H.applications(s).filter(p=>!seen.has(p.id)&&(!current||p.id%5>current.id%5||
   h.alert==='new'&&p.id%5===current.id%5&&p.level>=current.level))
   .sort((a,b)=>b.id%5-a.id%5||s.stats[G.K[b.k]]-s.stats[G.K[a.k]])

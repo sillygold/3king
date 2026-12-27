@@ -133,6 +133,7 @@ G.boardUI=({settings,sync,dialog,get,save,outcome,back,select,ready})=>{
   }
   if(op==='tile'&&aim!=null){
    if(stamp===w.round&&G.H.options(s,true).some(x=>x.i===aim&&g.units[x.v].pos===+n)){pos=+n;board()}
+   else if(pos!=null){pos=null;board()}
    return true
   }
   if(op==='heroCast'){

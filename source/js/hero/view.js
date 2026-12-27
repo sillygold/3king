@@ -20,7 +20,7 @@ H.ui=(s,raw,dialog,save,outcome)=>{
  if(op==='visit')return outcome(H.receive(s,v,+x===1),'방문');
  if(op==='go'){
   const rows=H.choices(s),notes=h.inbox.splice(0);
-  if(notes.length){h.readAt=G.ticks(s);save()}
+  if(notes.length){h.readAt=G.ticks(s);delete h.unlock;delete h.legend;save(true)}
   if(!rows.length&&!notes.length)return go('home');
   return page('영웅 소식',rows.map(([link,name,urgent])=>row(esc(name),urgent?'중요 선택':'선택 대기',tab(link,'확인',urgent))).join('')+
    notes.map(n=>row(esc(n),'확인한 소식')).join(''),'home')

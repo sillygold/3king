@@ -66,7 +66,7 @@ H.queue=s=>{
   if(!H.important(H.events[h.pending.id]))h.pending.until=now+18
  }
 };
-H.important=e=>!!e&&(e.arc>=0||['champ','brain','crisis'].includes(e.condition)||
+H.important=e=>!!e&&(e.stage>0||[0,1,3,4,8,9,10,13,14].includes(e.arc)||['champ','brain','crisis'].includes(e.condition)||
  e.choices.some(([,k])=>k==='객'||k==='승'&&e.min>=85)||e.min>=95);
 // Defer choices with their original participants. Never select a response for the player.
 H.deferMinor=s=>{
@@ -87,16 +87,18 @@ H.choices=s=>{
   const a=H.pending(s,q);
   if(a)out.push(['queued:'+q.id,a.title+' · '+(q.until-T(s))*10+'일 남음',false])
  }
+ for(const id of s.realm.saga54?.later55||[])if(G.held61(s,id))out.push(['held:'+id,G.catalog54[id].tag,false]);
  return out
 };
-H.stop=(s,auto=false)=>{
+const hFull=s=>H.init(s).waiting.length>=6;
+H.stop=(s,auto=false,defer=false)=>{
  const rows=H.choices(s);
  const required=rows.find(x=>x[2]);
  if(required)return required[1];
  if(auto&&!['all','personal'].includes(s.stop55)){
   if(H.safe(s)){
-   H.deferMinor(s);
-   return H.pending(s)?.title||''
+   if(defer)H.deferMinor(s);
+   return hFull(s)?H.pending(s)?.title||'':''
   }
   return ''
  }
@@ -132,7 +134,7 @@ H.after=(s,c,n)=>{
  }
  if(n){
   if(['하북','북방','요동'].includes(G.cities[s.city]?.region))h.north=true;
-  for(const a of H.skills)if(a.level>s.hero60.lastBase?.[a.k]&&a.level<=s.stats[a.key]&&H.learned(s,a.id)&&a.level>=90)h.unlock=a.name;
+  for(const a of H.skills)if(a.level>s.hero60.lastBase?.[a.k]&&a.level<=s.stats[a.key]&&H.learned(s,a.id)&&!h.unlock?.split(' · ').includes(a.name))H.notify(s,'영웅 기술 습득 · '+a.name);
   h.lastBase=G.K.map(k=>s.stats[k]);
   if(s.fid!==h.delegate||s.captive)delete h.delegate;
   H.honours(s,c);H.queue(s)

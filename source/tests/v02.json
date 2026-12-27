@@ -1,0 +1,57 @@
+{
+ "version": 2,
+ "state": {
+  "name": "왕강",
+  "mode": "history",
+  "era": 184,
+  "start": 184,
+  "turn": 69,
+  "age": 21,
+  "fid": "qiang",
+  "origin": "몰락 귀족",
+  "path": "army",
+  "rank": 4,
+  "favor": 0,
+  "vacancy": true,
+  "bonds": {},
+  "seen": {},
+  "choices": [],
+  "flags": {},
+  "preserved": [],
+  "lost": [],
+  "recent": [],
+  "log": [],
+  "moves": [],
+  "changes": [],
+  "milestones": [
+   "184년 1월 · 강족에서 첫발을 내딛었다."
+  ],
+  "earned": 0,
+  "renown": 0,
+  "end": null,
+  "card": "boat",
+  "treaty": null,
+  "stats": {
+   "hp": 97,
+   "str": 94,
+   "int": 100,
+   "cmd": 64,
+   "pol": 77,
+   "cha": 84,
+   "loy": 57,
+   "fame": 14,
+   "merit": 0,
+   "gold": 21,
+   "stress": 7
+  }
+ },
+ "time": 15592141,
+ "book": [
+  "yellow",
+  "hero"
+ ],
+ "settings": {
+  "sound": false,
+  "volume": 31
+ }
+}

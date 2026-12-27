@@ -2,8 +2,9 @@
 const G=SG,T=G.ticks;
 G.mustStop55=s=>reason(s);
 // A first rumour can wait. Never resolve a choice on behalf of the player.
-G.optional55=e=>!!e&&(!e.stop||e.kind==='지역'||e.arc&&e.step===1&&
- ['bamboo54','forge54','falcon54','willow54','horse54','echo54','silk54','watch54','stars54','salt54','sea54'].includes(e.arc));
+G.optional55=e=>!!e&&(!e.stop||e.kind==='지역'||e.id==='over54'||
+ e.id.startsWith('merit54_')&&e.min<90&&e.id!=='merit54_1'||e.arc&&e.step===1&&
+ ['shadow54','split54','bamboo54','forge54','falcon54','willow54','horse54','echo54','silk54','watch54','stars54','salt54','sea54'].includes(e.arc));
 G.tasks54=s=>({...Object.fromEntries(G.K.map(k=>[k,G.train[k]])),rest:'휴식',work:'재산 확보 · 직업 활동',
  ...(s.trip?{journey56:'현재 여정 계속'}:{}),
  ...(G.cap(s)&&s.unit.size?{train:'직속 병사 훈련',refill:'병력 충원',spirit:'사기 관리',food:'군량 관리',camp:'부대 휴식'}:{}),
@@ -47,7 +48,7 @@ function reason(s,plan){
  if(s.realm.order?.urgent)return '긴급 군령 · '+s.realm.order.city;
  if(s.realm.order?.column)return '긴급 소집 · '+s.realm.order.city;
  if(s.realm.order?.story)return '역사 작전 · '+s.realm.order.text;
- const hero=G.H.stop(s,true);if(hero)return hero;
+ const hero=G.H.stop(s,true,!!plan);if(hero)return hero;
  if(danger(s))return '건강 위험 · 치료나 휴식 필요';
  const j=s.contract||s.quest;
  if(j&&j.due-T(s)<=2+(G.route(s,j.city||s.city)?.time||0))return '의뢰 기한 임박';
@@ -145,11 +146,19 @@ G.step55=(s,b,r=Math.random)=>{
  collect();
  let stop=reason(s,p);
  const personal=s.stop55==='personal'||s.stop55==='all';
- if(!stop&&s.showCard&&previous!==s.card){
+ if(!stop&&s.showCard&&(previous!==s.card||G.optional55(G.catalog54[s.card]))){
   if(personal)stop=G.current(s).tag;
   else if(G.catalog54[s.card]){
    const delayed=s.realm.saga54.later55??=[];
-   if(G.optional55(G.catalog54[s.card])&&!delayed.includes(s.card)){delayed.push(s.card);b.news.push('선택 보류 · '+G.current(s).tag)}
+   if(G.optional55(G.catalog54[s.card])){
+    if(!delayed.includes(s.card)){
+     delayed.push(s.card);
+     const z=s.realm.saga54;
+     (z.hold61??={})[s.card]={actor:z.actor,city:s.city,fid:s.fid,until:T(s)+18};
+     b.news.push('선택 보류 · '+G.current(s).tag)
+    }
+    s.showCard=false;s.card='quiet'
+   }
   }
  }
  if(stop||s.showCard)b.special++;

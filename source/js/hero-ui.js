@@ -35,6 +35,7 @@ G.summary54=(s,v,dialog)=>{
  <div class="diff54">${v.changes.map(([k,b,a])=>`<div>${label[k]||k} <b class="${(k==='stress')===(a>b)?'loss':'gain'}">${b} → ${a}</b></div>`).join('')}</div>
  <b>${Object.entries(v.exp).map(([k,n])=>G.labels[k]+' +'+n+' EXP').join(' · ')}</b>
  <small>${esc([...new Set(v.actions)].map(a=>{const n=v.actions.filter(x=>x===a).length;return n>1?a+' '+n+'회':a}).join(' · '))}</small>
+ ${G.H.choices(s).length?'<p>영웅 소식 · 선택 대기 '+G.H.choices(s).length+'건</p>':''}
  ${more?'<p>다음 선택 · '+esc(G.current(s).tag)+'</p>':''}
  ${v.news?.length?'<details class="opts54"><summary>영웅·천하 소식과 봉록 · '+v.news.length+'건</summary>'+v.news.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':''}</div>`,btn('close','닫기')+(G.H.stop(s)?btn('h60:go','영웅 소식','primary'):more?btn('incident','사건 확인','primary'):s.roadEvent?btn('map','이동 사건 확인','primary'):s.realm.order?btn('hall','정청으로','primary'):btn('time54','다음 활동','primary')))
 };

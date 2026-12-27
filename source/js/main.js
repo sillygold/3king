@@ -381,7 +381,11 @@ function act(raw,approved=false){
  if(settings.music)G.music(settings);
  const [action,arg]=raw.split(':'),i=Number(arg);
  root.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('chosen',b.dataset.act===action));
- if(s&&(action==='h60'||action==='skills'))return G.H.ui(s,action==='skills'?'h60:book:0':raw,dialog,()=>vault.save(slot,s),outcome);
+ if(s&&raw.startsWith('h60:held:')){
+  if(G.openHeld61(s,raw.slice(9)))vault.save(slot,s);
+  return render()
+ }
+ if(s&&(action==='h60'||action==='skills'))return G.H.ui(s,action==='skills'?'h60:book:0':raw,dialog,refresh=>{const ok=vault.save(slot,s);if(refresh&&!s.war)render();return ok},outcome);
  if(boardPage(raw)||cityPage(raw)||mapPage(raw)||hubPages(raw)||pages.handle(raw))return;
  switch(action){
 

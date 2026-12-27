@@ -69,7 +69,13 @@ H.skills=rows.split('\n').map((line,id)=>{
 });
 H.init=s=>{
  const h=s.hero60??={v:1,master:{},deeds:[0,0,0,0,0],seen:{},arcs:{},badges:[],rivals:{},corps:{wars:0,wins:0,skill:0,trust:0,honours:[]},start:G.ticks(s),last:G.ticks(s),next:G.ticks(s)+2};
- h.alert??='upper';h.proposals??=[];h.inbox??=[];h.waiting??=[];
+ const migrating=!h.inbox;
+ h.alert??='upper';h.proposals??=[];h.inbox??=[];h.waiting??=[];h.lastBase??=K.map(k=>s.stats[k]);
+ if(migrating){
+  if(h.unlock)h.inbox.push('영웅 기술 습득 · '+h.unlock);
+  if(h.legend!=null&&H.names[h.legend])h.inbox.push('위명 획득 · '+H.names[h.legend]);
+  delete h.unlock;delete h.legend
+ }
  return h
 };
 H.notify=(s,text)=>{
