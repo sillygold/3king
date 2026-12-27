@@ -1,0 +1,9 @@
+crash restored 0
+crash restored 1
+crash restored 3
+crash restored 6
+crash restored 9
+crash restored event
+crash restored battle
+crash restored prison
+quota, retry, manual stop PASS [0, 1, 3, 6, 9, 'event', 'battle', 'prison']

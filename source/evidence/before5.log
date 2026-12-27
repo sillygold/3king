@@ -1,0 +1,5 @@
+하비의 수문 1 [ '군량 지원 요청', '사기 +25' ] true
+0 군량이 가득 찼거나 세력 비축분이 부족합니다. 1 100 100
+1 undefined 2 100 100
+72 143 []
+PASS before5: 0.4.1 fixture → battle → save and reload

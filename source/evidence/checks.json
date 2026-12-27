@@ -1,0 +1,330 @@
+{
+ "jobs": [
+  {
+   "post": "군주 호위",
+   "name": "행차 경호",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "선봉장",
+   "name": "선봉 돌격 준비",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "돌격대장",
+   "name": "거점 돌파",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "정예부대 지휘관",
+   "name": "정예대 합동 기동",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "전선 지휘관",
+   "name": "전선 증원",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "군사 참모",
+   "name": "정세 분석 회의",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "작전 참모",
+   "name": "기습 작전 수립",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "군사 고문",
+   "name": "군량로 방위 전략",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "수석 책사",
+   "name": "위기 수습",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "군주 직속 군사",
+   "name": "군주 전략 자문",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "내정 담당",
+   "name": "수해 복구",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "외교 담당",
+   "name": "휴전 중재",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "재정 담당",
+   "name": "국고 감사",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "인재 담당",
+   "name": "인재 접견",
+   "offered": 20,
+   "complete": 20
+  },
+  {
+   "post": "군주 직속 고문",
+   "name": "국정 조정",
+   "offered": 20,
+   "complete": 20
+  }
+ ],
+ "skills": [
+  {
+   "id": 0,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 1,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 2,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 3,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 4,
+   "manual": true,
+   "choices": 4
+  },
+  {
+   "id": 5,
+   "manual": false,
+   "choices": 1
+  },
+  {
+   "id": 6,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 7,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 8,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 9,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 10,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 11,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 12,
+   "manual": false,
+   "choices": 1
+  },
+  {
+   "id": 13,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 14,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 15,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 16,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 17,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 18,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 19,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 20,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 21,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 22,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 23,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 24,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 25,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 26,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 27,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 28,
+   "manual": false,
+   "choices": 1
+  },
+  {
+   "id": 29,
+   "manual": false,
+   "choices": 1
+  },
+  {
+   "id": 30,
+   "manual": true,
+   "choices": 5
+  },
+  {
+   "id": 31,
+   "manual": true,
+   "choices": 5
+  },
+  {
+   "id": 32,
+   "manual": true,
+   "choices": 5
+  },
+  {
+   "id": 33,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 34,
+   "manual": true,
+   "choices": 1
+  },
+  {
+   "id": 35,
+   "manual": true,
+   "choices": 5
+  },
+  {
+   "id": 36,
+   "manual": true,
+   "choices": 2
+  },
+  {
+   "id": 37,
+   "manual": true,
+   "choices": 1
+  }
+ ],
+ "growth60": {
+  "직접": [
+   82.95,
+   93,
+   97.825
+  ],
+  "자동": [
+   81.225,
+   91.55,
+   96.65
+  ],
+  "수련장": [
+   89.1,
+   97.8,
+   100
+  ],
+  "전쟁과 사건": [
+   81.475,
+   91.475,
+   96.4
+  ]
+ },
+ "growth61": {
+  "직접": [
+   82.95,
+   93,
+   97.825
+  ],
+  "자동": [
+   81.225,
+   91.55,
+   96.65
+  ],
+  "수련장": [
+   89.1,
+   97.8,
+   100
+  ],
+  "전쟁과 사건": [
+   81.475,
+   91.475,
+   96.4
+  ]
+ }
+}

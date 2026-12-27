@@ -1,0 +1,10 @@
+V54 fixture, 100 copies, quota and malformed imports PASS
+fast yard 558 558
+fast solo 369 333
+normal yard 322 322
+normal solo 214 194
+real yard 240 240
+real solo 161 145
+alternate route h_zan 공손찬군 승리 199 true
+alternate route h_shao 원소군 승리 201 true
+stop priorities PASS
