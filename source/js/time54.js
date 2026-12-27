@@ -92,6 +92,7 @@ function single(s,plan,left,r){
   if(s.streak>=3&&(left<2||d&&d.slack<2))return err('연속 휴식에 20일 필요');
   return rest()
  }
+ if(!only&&!unitOps[k]){const auto=G.L.maintain(s,plan,r);if(auto)return auto}
  if(unitOps[k]){
   const u=s.unit;let op=unitOps[k];
   if(a.care!==false&&k==='train'&&(u.food<3||u.fatigue>=90))op=u.food<3?'보급':'휴식';

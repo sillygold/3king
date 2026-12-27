@@ -31,7 +31,7 @@ G.cityUI=({get,dialog,back})=>raw=>{
  case 'inn':
   dialog(s.city+' 주막','<p>'+esc(q.feed[0]||'아직 새 소문이 없습니다.')+'</p>'+btn('search','인재 탐색 · 1순','primary')+btn('social','장수와 교류')+btn('chron','전란과 소식')+'<h3>재야의 손님</h3>'+G.names.filter(k=>G.alive(s,k)&&G.place(s,k)===s.city&&!G.house(s,k)&&!G.busy(s,k)).map(k=>btn('npc:'+k,k)).join(''));break;
  case 'tent5':
-  dialog(s.city+' 군영',`<p>${G.rankName(s)} · ${s.rank<2?'상관의 명령을 수행합니다':s.rank<5?'직속 부대 독립 지휘':'연합 부대 지휘'}<br>주둔 ${a.garrison}명 · 군량 ${a.rice}석 · 군비 ${s.budget}냥</p><div class="grid2">${btn('army',s.war?'작전 계속':G.sortie61(s)?'자원 작전 · 참전':'전쟁 참전','primary')+btn('unit','부대 편성·훈련')+btn('hall','군주 명령')+btn('reports','전공 기록')}</div>`);break;
+  dialog(s.city+' 군영',`<p>${G.rankName(s)} · ${s.rank<2?'상관의 명령을 수행합니다':s.rank<5?'직속 부대 독립 지휘':'연합 부대 지휘'}<br>주둔 ${a.garrison}명 · 군량 ${a.rice}석 · 군비 ${s.budget}냥</p><div class="grid2">${btn('v7:camp','정예 군단','primary')+btn('v7:cup','천하 대회')+btn('army',s.war?'작전 계속':G.sortie61(s)?'자원 작전 · 참전':'전쟁 참전','primary')+btn('unit','부대 편성·훈련')+btn('hall','군주 명령')+btn('reports','전공 기록')}</div>`);break;
  case 'home5':
   dialog(s.city+' 자택','<div class="grid2">'+btn('health','휴식·치료')+btn('gear','장비와 소지품')+btn('skills','기술 수첩')+btn('goals','인생 목표')+'</div><p>획득 칭호 · '+(q.titles.map(esc).join(' / ')||'아직 없음')+'</p>');break;
  case 'reports':dialog('전공 기록',q.reports.map(z=>G.reportBlock(z)).join('')||'참전 뒤 보고서가 남습니다.');break;

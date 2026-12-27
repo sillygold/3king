@@ -150,7 +150,7 @@ function complete(s,c,r=Math.random){
   s.card=draw(s,r,!c.card);
   s.showCard=G.required(s)||!!G.catalog54[s.card]||(!s.war&&(G.current(s).group==='돌발'||G.current(s).group==='특수')&&r()<.48);
  }
- G.H.after(s,c,ticks);return log;
+ G.H.after(s,c,ticks);G.L.after(s,c,ticks);return log;
 }
 function duration(e,o){
  if(o.months>1)return o.months*3;

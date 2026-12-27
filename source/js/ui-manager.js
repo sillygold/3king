@@ -32,7 +32,7 @@ function titleScreen(sound){
    ${[['new','new','새 인생 시작'],['slots','save','이어하기'],['book','book','엔딩 도감']].map(([a,i,l])=>`<button class="brush" data-act="${a}">${icon(i)}<span>${l}</span><b></b></button>`).join('')}
   </nav></section>
   <button class="how" data-act="help">${icon('help')}게임 방법</button>
-  <small class="version">V0.6.1 · 난세의 명장</small>`;
+  <small class="version">V0.7 · 천하무쌍</small>`;
 }
 function portrait(name,group=''){return SG.sd(name,group)}
 function effect52(c){
@@ -111,5 +111,5 @@ SG.arena=s=>{
  <div class="intent">${t?'“'+G.speeches[b.intent]+'”':b.name+'의 예고'}　<b>${m[b.intent][0]}</b> · 변동 가능</div>
  <div class="replay">${b.pause?G.escape(b.pause):z?`${t?'“'+G.speeches[z.j]+'” '+G.answers[z.i]:m[z.i][0]+' 대 '+m[z.j][0]+' · '+G.escape(z.why)} · 나 −${z.take} / 상대 −${z.give}`:t?'논리 0이면 패배합니다. 평정은 방어로 회복합니다.':'전투 체력 0이면 패배합니다. 방어하면 기력을 회복합니다.'}</div>
  <div class="autos">${G.btn('autorun',b.auto?'수동 전환':'자동 전투')+G.btn('autoprefs',ctrl.style+' · '+ctrl.speed+'배속')+G.btn('instant','즉시 결과')}</div>
- </section><div class="moves">${m.map(([name,cost,hint],i)=>`<button data-act="fight:${i}" ${!G.legal(b,b.me,i,true)?'disabled':''} title="${hint}"><strong><i>${icons[i]}</i> ${name} <em>${cost?(cost>0?'−':'+')+Math.abs(cost):''}</em></strong><small>${cost>b.me.energy?'자원 부족':!cost?hint:cost<0?'피해 감소':'약 '+G.estimate(b,i,s)+' 피해'}${cost?' '+(G.hint(b,i).map((v,j)=>v?(j?'↓':'↑')+short(v):'').join('')||hint):''}</small></button>`).join('')}</div></div>`;
+ </section><div class="moves">${!t&&b.enemy.life<=24&&b.me.life>b.enemy.life?G.btn("fight:7","항복 권유","primary"):""}${m.map(([name,cost,hint],i)=>`<button data-act="fight:${i}" ${!G.legal(b,b.me,i,true)?'disabled':''} title="${hint}"><strong><i>${icons[i]}</i> ${name} <em>${cost?(cost>0?'−':'+')+Math.abs(cost):''}</em></strong><small>${cost>b.me.energy?'자원 부족':!cost?hint:cost<0?'피해 감소':'약 '+G.estimate(b,i,s)+' 피해'}${cost?' '+(G.hint(b,i).map((v,j)=>v?(j?'↓':'↑')+short(v):'').join('')||hint):''}</small></button>`).join('')}</div></div>`;
 };

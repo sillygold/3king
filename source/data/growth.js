@@ -161,7 +161,7 @@ function maxHP(s){
 function effective(s,k){
  const h=s.conditions;
  const penalty=(h.중상?12:h.가벼운부상?4:0)*(k==='str'||k==='cmd')+(h.전염병?8:0)+(h.과로?5:0)+(s.stats.stress>=85?4:0);
- return G.clamp(s.stats[k]+(G.gearBonus?.(s,k)||0)-penalty);
+ const add=G.gearBonus?.(s,k)||0;return G.clamp(s.stats[k]+add-penalty,0,100+add);
 }
 function afflict(s,n,ctx){
  const d={가벼운부상:3,중상:6,전염병:4,만성질환:20,노환:12,과로:3};

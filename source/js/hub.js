@@ -135,7 +135,7 @@ G.hubPages=({dialog,get,save,render,outcome,select,back,ready,toast,sound})=>{
   const funds=`<div class="box">세력 총병력 ${t?.total.toLocaleString()||0}명 · ${s.city} 주둔 ${s.land[s.city].garrison.toLocaleString()}명<br>세력 재정 ${t?.cash||0}냥 · 비축 군량 ${t?.grain||0}<br>배정 군비 ${s.budget}냥 · 개인 재산 ${s.stats.gold}냥 · 월 봉록 ${G.salary(s)}냥</div>`;
   const own=`<h3>개인 사병 ${s.guards} / 20명</h3><p>사병은 여정과 전투를 돕습니다. 4명당 매월 개인 재산 1냥을 씁니다.</p>${command('guards:hire','4명 고용 · 개인 18냥')}${s.guards?command('guards:release','4명 해산'):''}`;
   if(!G.cap(s))return dialog('부대 관리',funds+own+'<p>첫 승진부터 직접 지휘합니다. 일반 병사는 출정에서 소속 부대와 전투할 수 있습니다.</p>',back+btn('person','승진 조건'));
-  dialog('부대 · '+u.type,`${funds}<h3>직속 병력 ${u.size} / ${G.cap(s)}명 · 부관 ${u.deputy||'없음'}</h3>
+  dialog('부대 · '+u.type,`${btn('v7:camp','정예 군단 · 편성','primary')}${funds}<h3>직속 병력 ${u.size} / ${G.cap(s)}명 · 부관 ${u.deputy||'없음'}</h3>
   <div class="pairs squadStats">${['사기','훈련','피로','군량','장비','경험'].map((n,i)=>'<div>'+n+'<b>'+u[['morale','drill','fatigue','food','arms','xp'][i]]+'</b></div>').join('')}</div>
   <div class="grid2 unitOrders">${['모집','훈련','정비','보급','휴식','지원'].map((n,i)=>command('unit:'+n,['병력 충원 요청','병사 훈련 · 군비 4 · 군량 3 · 통솔 EXP','정비 · 군비 8','군량 지원 요청','부대 휴식','군비 요청 · 월 1회 즉시'][i])).join('')}</div><p>개인 재산은 차감되지 않습니다. 병종 변경은 훈련도 5를 소모합니다. 지원 요청 외 정비는 1순입니다.</p>
   <h3>병종 변경</h3><div class="grid2">${G.types(s).filter(t=>t!==u.type).map(n=>command('unit:'+n,n+(!G.troops.includes(n)?' · 특수':''))).join('')}</div>

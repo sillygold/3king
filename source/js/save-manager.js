@@ -39,7 +39,7 @@ function checkAdventure(s){
 }
 function validate(s){
  try{
-  if(!SG.valid51(s)||!SG.validBatch55(s))return false;
+  if(!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
   if(!record(s)||!str(s.name)||!s.name.trim()||s.name.length>12||!validId(SG.factions,s.fid)||!validId(SG.origins,s.origin)||
     !['army','civil','strategist'].includes(s.path)||!['history','fiction'].includes(s.mode)||!integer(s.start)||!SG.valid4(s)||!SG.valid41(s)||!SG.validRealm(s)||
     !(s.era===s.start||s.era==='chaos'&&s.mode==='fiction'&&s.start===184)||!integer(s.turn)||!integer(s.age,22,15)||!integer(s.rank,SG.ranks(s).length-1)||
@@ -94,7 +94,7 @@ function extra(s){
   const b=s.battle;
   if(s.end||!person(b.name)||!G.alive(s,b.name)||b.from?.invite||!['battle','duel','debate'].includes(b.type)||b.talk!==(b.type==='debate')||!integer(b.round,12,1)||b.feint!=null&&!integer(b.feint,100)||!array(b.history,n=>str(n)&&!/(NaN|Infinity|undefined)/.test(n))||!G.legal(b,b.enemy,b.intent))return false;
   if(b.from&&!b.from.war&&!b.from.invite&&!b.from.quest&&(b.from.id!==s.card||!integer(b.from.index,G.current(s).choices.length-1)))return false;
-  if(!str(b.enemy.personality)||![b.enemy,b.me].every(a=>integer(a.life,100,1)&&integer(a.energy,100)&&integer(a.hp,110)&&integer(a.status,2)&&integer(a.repeat,12)&&integer(a.last,6,-1)&&G.K.every(k=>integer(a[k],100))))return false;
+  if(!str(b.enemy.personality)||![b.enemy,b.me].every(a=>integer(a.life,100,1)&&integer(a.energy,100)&&integer(a.hp,110)&&integer(a.status,2)&&integer(a.repeat,12)&&integer(a.last,6,-1)&&G.K.every(k=>integer(a[k],a===b.me?200:100))))return false;
  }
  return s.log.every(x=>x.exp===undefined||nums(x.exp));
 }

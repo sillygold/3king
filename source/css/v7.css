@@ -1,0 +1,29 @@
+.v7{display:grid;gap:10px;min-width:0;font-size:15px;color:#3d3328;text-align:left;overflow-wrap:anywhere}
+.v7 .banner7{display:flex;gap:12px;align-items:center;padding:15px 18px;border-radius:10px;background:linear-gradient(120deg,#113c3d,#255752);border-bottom:3px solid #b58543;color:#fff7d8}
+.v7 .banner7 strong{display:block;font-size:20px;line-height:1.5}
+.v7 .banner7 small{color:#ffd483;letter-spacing:2px;font-size:12px}
+.v7 .banner7 span{font-size:14px}
+.v7 label,.v7 small,.v7 strong{display:block}
+.v7 small{font-size:13px;color:#63523c;line-height:1.6}
+.v7 .btn,.v7 select,.v7 input:not([type=checkbox]){min-height:44px;min-width:44px;padding:8px;max-width:100%;font-size:14px}
+.v7 select,.v7 input:not([type=checkbox]){width:100%;border-radius:7px;border:1px solid #b8a37c;background:#fffbeb;color:#35291d}
+.v7 .line7,.v7 .rail7,.v7 .flags7{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.v7 .line7{border-bottom:1px solid #d4c3a0;padding:6px 0 11px}
+.v7 .line7 .btn{flex:none}
+.v7 .rail7{font-size:13px;flex-wrap:wrap;color:#225754;font-weight:700}
+.v7 .vgrid,.v7 .edit7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.v7 .vgrid>span,.v7 .vgrid>div,.v7 .vgrid>b{background:#e9dcc23d;border-radius:7px;padding:8px}
+.v7 .edit7{grid-template-columns:minmax(0,1fr) auto}
+.v7 .flags7{gap:2px;flex-wrap:wrap}
+.v7 .flags7 .btn{width:44px;padding:0}
+.v7 .flags7 svg{width:40px;height:40px;vertical-align:middle}
+.v7 .marked7{outline:2px solid #9e4121}
+.v7 progress{width:100%;accent-color:#277162}
+.v7 .opt7{display:flex;gap:9px;min-height:44px;align-items:center}
+.v7 .prose7{font-family:serif;line-height:1.9;font-size:18px;padding:9px}
+.g5{color:#8c2760}
+dialog:has(.v7) .dialog-foot .btn{min-width:44px;min-height:44px}
+@media(min-width:700px){dialog:has(.v7){width:min(840px,94vw);max-width:94vw}.v7 .vgrid:has(>:nth-child(4)){grid-template-columns:repeat(4,1fr)}.v7{gap:13px}}.v7 .banner7{height:auto;min-height:76px;padding:10px 14px;line-height:1.4}
+.v7 .banner7 >svg{flex-shrink:0}
+#modal.boardDialog .target61 button.btn{flex:0 0 auto;min-height:44px!important;height:44px;min-width:44px}
+@media(max-height:640px){.v7{gap:7px}.v7 .banner7 small{display:none}}

@@ -15,6 +15,8 @@ console.log('V54 fixture, 100 copies, quota and malformed imports PASS');
 const r=()=>.56;
 function base(){
  const s=G.create({kind:'free',id:'farm',era:190},r);
+ // Isolate the nine training ticks from all optional story generators, including V0.7.
+ G.L.chronicle(s).last=G.ticks(s)+9;
  s.hero60.next=99;s.hero60.last=9; s.history54='open';s.card='quiet';s.stats.int=60;s.stats.gold=500;s.realm.saga54.next=500;s.quest=null;
  return s
 }

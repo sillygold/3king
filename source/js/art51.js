@@ -149,6 +149,6 @@ function sd(name,group='',s=G.view,mood=-1){
  let html=`<span class="portrait ${group}"><svg viewBox="0 0 130 152" aria-hidden="true" stroke="${ink}" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">${oval(65,142,42,'#59342430',6)}${pair(path('M28 49Q26 83 16 93L42 88L44 48Z',hairC))}${body}${top}${sword}</svg></span>`;
  if(cache.size>=144)cache.delete(cache.keys().next().value);cache.set(key,html);return html
 }
-function weaponId(n){return !n?0:/극/.test(n)?4:/궁/.test(n)?7:/언월|대도|보도|환도/.test(n)?3:/창|모/.test(n)?2:/추/.test(n)?8:1}
+function weaponId(n){return !n?0:/극/.test(n)?4:/궁|활/.test(n)?7:/언월|대도|보도|환도/.test(n)?3:/창|모/.test(n)?2:/추/.test(n)?8:1}
 Object.assign(G,{specs,parts51,look51,sd,colors,paint:{at,path,oval,weapon,horse,weaponId,ink,gold,iv,slate,sun,gem}});
 })();

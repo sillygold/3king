@@ -8,7 +8,7 @@ const walk=p=>fs.readdirSync(path.join(root,p),{withFileTypes:true}).flatMap(e=>
 const sources=['js','data','css'].flatMap(walk).filter(s=>/\.(js|css)$/.test(s));
 A.deepEqual(links.slice().sort(),sources.sort());
 const output=read('dist/index.html');
-A.equal(output,read('SamgukjiSurvival-v0.6.1.html'));
+A.equal(output,read('SamgukjiSurvival-v0.7.html'));
 A(!/<(?:link|script|img) [^>]*(?:href|src)="https?:/i.test(output));
 const load=require('../hero/engine.cjs'),base=load(root+'/tests/fixtures/v060.html'),g=load(root+'/dist/index.html');
 for(const [name,api,prior] of [['SG',g,base],['hero',g.H,base.H]]){

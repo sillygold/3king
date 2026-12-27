@@ -42,7 +42,7 @@ function badge(k){
  return `<svg class="badge51" viewBox="-25 -25 50 50" stroke="${dark}" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">${at(0,k==='heart'||k==='case'?-2:0,items[k],['heart','map','case'].includes(k)?.74:1)}</svg>`
 }
 function itemIcon(n,t){
- const a=G.items[n],i=a?.t??t,kind=weaponId(n),c=[slate,teal,'#2878bf','#9a56c7','#cb7b12'][a?.grade||0],unique=G.heirlooms[n];
+ const a=G.items[n],i=a?.t??t,craft=a?.custom&&G.view?.forge7?.special,kind=weaponId(craft?.model||n),c=craft?G.L.color[craft.color]:[slate,teal,'#2878bf','#9a56c7','#cb7b12','#a33976'][a?.grade||0],unique=G.heirlooms[n];
  let art=[at(-7,12,weapon(n?kind:1,c),.65,40),p('M-9 -17L-19 -10L-14 0L-11 -3L-13 16H13L11 -3L14 0L19 -10L9 -17L0 -10Z',c)+p('M-9 -15L0 0L9 -15M-10 6H10M-11 10H11','none','stroke="'+gold+'"'),at(-1,0,horse(/白|백|적로/.test(n)?iv:n==='적토마'?red:c),.72),at(0,0,rect(-13,-17,26,34,c)+rect(-8,-14,9,18,iv)+p('M6 12H11M6 6H11M6 -3H11M6 -9H11'),1,14),n==='백우선'?at(0,12,weapon(5),.73,20):p('M-13 -18L0 0L13 -18M0 16L-11 3L0 -7L11 3Z',gem)+o(0,3,5,c)][i]||p('M-7 -17H7L4 -10Q27 16 0 17Q-27 16 -4 -10Z',n==='약재'?leaf:n==='군량'?gold:red);
  if(unique){
   const j=Object.keys(G.heirlooms).indexOf(n),tint=G.colors[j%G.colors.length];

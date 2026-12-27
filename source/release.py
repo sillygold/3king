@@ -3,10 +3,10 @@ from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 import subprocess, sys
 ROOT=Path(__file__).resolve().parent
-VERSION='SamgukjiSurvival-v0.6.1'
-docs=['REPORT-v0.6.1.md','SOURCE-RESTRUCTURE-REPORT.md','OFFICE-NOTIFICATION-REPORT.md','AUTO-PROGRESSION-REPORT-v0.6.1.md','HISTORICAL-BATTLE-REPORT-v0.6.1.md','SMALL-FACTION-REPORT-v0.6.1.md','OFFICE-MISSION-REPORT.md','SKILL-TARGETING-REPORT.md','TEST-REGRESSION-REPORT.md','UI-TEST-REPORT-v0.6.1.md','SAVE-MIGRATION-REPORT.md','ASSET-LICENSES.md','README.md','CHANGELOG.md']
+VERSION='SamgukjiSurvival-v0.7'
+docs=['REPORT-v0.7.md', 'TROOP-CATALOG-v0.7.md', 'ELITE-UNIT-REPORT.md', 'FORMATION-REPORT.md', 'EQUIPMENT-CATALOG-v0.7.md', 'EQUIPMENT-BALANCE-REPORT.md', 'BATTLE-EFFECTS-REPORT.md', 'TOURNAMENT-REPORT.md', 'EVENT-CATALOG-v0.7.md', 'EVENT-CHAIN-REPORT-v0.7.md', 'BATTLE-REGRESSION-REPORT.md', 'AUTO-PROGRESSION-REPORT.md', 'PERFORMANCE-REPORT.md', 'UI-TEST-REPORT.md', 'SAVE-MIGRATION-REPORT.md', 'ASSET-LICENSES.md', 'README.md', 'CHANGELOG.md']
 def pick():
-    patterns=['js/**/*.js','data/*.js','css/*.css','tests/**/*.cjs','tests/**/*.py','tests/**/*.sh','tests/fixtures/*.html','tests/v0*.json','tests/end055.json','tests/results*/.gitkeep','evidence/*']
+    patterns=['js/**/*.js','data/**/*.js','css/*.css','tests/**/*.cjs','tests/**/*.py','tests/**/*.sh','tests/fixtures/*.html','tests/v0*.json','tests/end055.json','tests/results*/.gitkeep','evidence/*']
     fixed=['index.html','build.py','release.py','reports.html','THIRD-PARTY-NOTICES.md','CHARACTER-DATA-SOURCES.md','CHARACTER-DESIGN-REPORT.md','CHARACTER-BALANCE-REPORT.md']+docs
     return sorted(set(fixed+[f.relative_to(ROOT).as_posix() for pat in patterns for f in ROOT.glob(pat) if f.is_file()]))
 def pack(suffix,files):
@@ -24,3 +24,5 @@ if __name__=='__main__':
     subprocess.run([sys.executable,'build.py'],check=True,cwd=ROOT)
     pack('source-lite',pick()+['dist/index.html',VERSION+'.html'])
     pack('reports',docs+['reports.html'])
+    if (ROOT/'screenshots').exists():
+        pack('screenshots',[f.relative_to(ROOT).as_posix() for f in (ROOT/'screenshots').glob('*.png')])

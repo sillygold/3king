@@ -79,6 +79,9 @@ H.deferMinor=s=>{
 H.choices=s=>{
  if(!H.safe(s))return [];
  const h=H.init(s),out=[],e=H.pending(s);
+ const scene=G.L.pending?.(s);
+ if(scene)out.push(['story7',scene.title,scene.urgent]);
+ if(G.L.cupActive(s))out.push(['cup7','대회 속행 · '+G.L.cups[s.cup7.i],true]);
  if(e)out.push(['scene',e.title,H.important(e)]);
  if(H.visitor(s))out.push(['guest','특별 방문 · '+h.visit,false]);
  if(h.review&&H.offers(s).length)out.push(['court','특별 보직 발탁',false]);

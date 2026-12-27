@@ -20,14 +20,14 @@ for(const a of Object.values(items)){
  if(sub&&a.grade>0){a.sub=sub;a.extra=Math.ceil(a.value/2)}
 }
 const goods={약재:8,예물:9,군량:5,소금:15,비단:28,차:20};
-const gear=(s,t)=>items[s.equip?.[t]]?.value||0;
-const gearBonus=(s,k)=>Object.values(s.equip||{}).reduce((v,n)=>v+(items[n]?.key===k?items[n].value:items[n]?.sub===k?items[n].extra:0),0);
+const gear=(s,t)=>Math.round(G.L.item(s,s.equip?.[t])?.value||0);
+const gearBonus=(s,k)=>Math.round(Object.values(s.equip||{}).reduce((v,n)=>{const a=G.L.item(s,n);return v+(a?.key===k?a.value:a?.sub===k?a.extra:0)},0));
 function stock(s,r){
  s.owners={...heirlooms};s.pack[pick(['약재','군량','예물','소금','차'],r)]=1;
 }
 function add(s,n){
  if(heirlooms[n]){if(s.owners[n]==='나')return false;s.owners[n]='나'}
- s.pack[n]=(s.pack[n]||0)+1;
+ s.pack[n]=(s.pack[n]||0)+1;G.L.record(s,n);
  if(s.acquired){s.acquired[n]=++s.serial}
  return true;
 }
@@ -37,7 +37,7 @@ G.gift54=(s,c,t,r)=>{
  add(s,item.name);s.sources[item.name]=G.date(s)+' · '+c.title;s.foundGear++;c.notes.push(rarity[item.grade]+' 장비 · '+item.name)
 };
 function loot(s,c,r,grade=0,defeated=null){
- const available=Object.values(items).filter(a=>a.grade===grade&&(!heirlooms[a.name]||s.owners[a.name]!=='나'&&(!G.alive(s,s.owners[a.name])&&G.year(s)>G.people[s.owners[a.name]].until)));
+ const available=Object.values(items).filter(a=>!a.custom&&(!s.war||s.war.new7||!a.new7)&&a.grade===grade&&(!heirlooms[a.name]||s.owners[a.name]!=='나'&&(!G.alive(s,s.owners[a.name])&&G.year(s)>G.people[s.owners[a.name]].until)));
  const trophy=defeated&&Object.keys(s.owners).find(n=>s.owners[n]===defeated);
  const n=trophy&&r()<.22?trophy:pick(available,r)?.name;
  if(!n||!add(s,n))return;
@@ -87,11 +87,11 @@ function deal(s,op,n){
  }
  if(!owned)return false;
  if(op==='wear'&&a){if(s.equip[a.t]===n)delete s.equip[a.t];else s.equip[a.t]=n;return true}
- if(op!=='sell'||heirlooms[n]||s.locks[n]||a&&s.equip[a.t]===n)return false;
+ if(op!=='sell'||a?.custom||s.forge7?.fav[n]||heirlooms[n]||s.locks[n]||a&&s.equip[a.t]===n)return false;
  s.stats.gold=clamp(s.stats.gold+price(s,n,true),0,999999999);
  const key=s.city+'_'+n;if(!s.demand)s.demand={};
  if(s.demand[key]?.turn!==s.turn)s.demand[key]={turn:s.turn,qty:0};s.demand[key].qty++;
- if(!--s.pack[n])delete s.pack[n];return true;
+ if(!--s.pack[n]){delete s.pack[n];if(s.forge7)delete s.forge7.levels[n]}return true;
 }
 function trade(s,op,n){
  if(!deal(s,op,n))return false;
@@ -111,5 +111,5 @@ function progress(s,c,r){
  if(c.notes.some(n=>n.startsWith('승진')))loot(s,c,r,Math.min(4,s.rank));
  if(c.action==='gift'&&s.bonds[c.choice]>=45&&r()<.28)loot(s,c,r,2);
 }
-Object.assign(G,{skills,items,heirlooms,slots,rarity,goods,stock,loot,gear,gearBonus,trade,price,shelf,teach,invoke,progress,families});
+Object.assign(G,{receive7:add,skills,items,heirlooms,slots,rarity,goods,stock,loot,gear,gearBonus,trade,price,shelf,teach,invoke,progress,families});
 })();

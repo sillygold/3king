@@ -154,7 +154,7 @@ const jobs61=[
  ['인재 접견',6,'cha','재야 인재의 신분을 확인해 군주에게 천거하라'],
  ['국정 조정',9,'pol','국경 도시의 물자와 외교 정책을 조율하라']
 ];
-G.orderName61=o=>jobs61[o.job61]?.[0]||duties[o.type][0];
+G.orderName61=o=>G.L.jobs?.[o.elite7]?.[0]||jobs61[o.job61]?.[0]||duties[o.type][0];
 function jobEffect(s,o,c){
  const a=s.land[o.city],h=G.H.init(s),u=s.unit,q=s.realm;
  switch(o.job61){
@@ -186,7 +186,8 @@ function issueOrder(s,now=false,col=null,type,city,text){
  const names=G.names.filter(n=>!G.house(s,n)&&G.alive(s,n)&&!G.busy(s,n)&&G.place(s,n)===city&&!s.npcs[n]?.prisoner);
  const other=G.cities[city].links.map(n=>s.land[n].owner).find(id=>id&&id!==s.fid&&G.exists(s,id));
  const role=type==null&&!text?G.H.post(s):null,job=role&&jobs61[role.id];
- if(job)type=job[1];
+ const elite=type==null&&!text&&(s.rank>=4||role||Math.max(...G.K.map(k=>s.stats[k]))>=90)&&(t+q.ordersWon)%4!==0?G.L.mission?.(s,role):null;
+ if(elite!=null)type=G.L.jobs[elite][1];else if(job)type=job[1];
  type=type??(s.rank>=4?one(s,[2,5,6,7,11]):undefined)??(!q.ordersWon?(s.path==='army'?5:8):one(s,s.path==='army'?[2,3,4,5,10,11,6]:[7,8,9,10,6,2,11]));
  if(type===6&&!names.length||type===7&&!other||type===2&&s.land[city].rice<30)type=10;
  q.lastIssue=t;
@@ -196,7 +197,8 @@ function issueOrder(s,now=false,col=null,type,city,text){
  const due=t+span;
  q.order={issuer:lord,type,city,text:text||duties[type][2],fid:s.fid,start:t,startDue:due-dist-1,due,
   column:col?.uid||0,story:col?.story||null,stage:0,reward,supply:0,other:other||null,person:names[0]||null,travel:dist};
- if(role){
+ if(elite!=null){if(role)q.order.job61=role.id;q.order.elite7=elite;q.order.text=G.L.jobs[elite][3];q.order.reward+=10}
+ else if(role){
   q.order.job61=role.id;q.order.text=job[3];
   if(role.id===11&&!other)q.order.text='협상에 앞서 도시 질서와 사절단의 안전을 확보하라';
   if(role.id===13&&!names.length)q.order.text='지역 인재의 추천서를 심사하고 후보를 발굴하라'
@@ -236,7 +238,7 @@ function court(s,arg,r){
   return G.free51(s,G.context(s,'정청','자원 신청'));
  }
  if(!o||o.fid!==s.fid||s.war)return err('현재 집행할 군령이 없습니다.');
- const [name,,key]=jobs61[o.job61]||[duties[o.type][0],null,duties[o.type][1]],city=s.land[o.city],t=s.nations[s.fid];
+ const [name,,key]=G.L.jobs?.[o.elite7]||jobs61[o.job61]||[duties[o.type][0],null,duties[o.type][1]],city=s.land[o.city],t=s.nations[s.fid];
  const c=G.context(s,name,'명령 수락');
  if(['work','yes'].includes(arg)&&G.plan53(s).slack<0)return err('기한 연장이나 다른 대응을 선택하세요.');
  if(arg==='no'){q.order=null;q.declined=o.column;c.choice='거부';sanction(s,c)}
@@ -245,7 +247,7 @@ function court(s,arg,r){
  else if(arg==='alt'&&!o.alt){
   o.alt=true;c.choice='대안 건의';
   if(o.column){o.text='선봉 대신 보급로를 엄호하라';o.reward+=3}
-  else{if(o.job61!=null){delete o.job61;o.reward=10+s.rank*2}o.type=o.type===10?3:10;o.text=duties[o.type][2]}
+  else{if(o.elite7!=null){delete o.elite7;delete o.job61;o.reward=10+s.rank*2}if(o.job61!=null){delete o.job61;o.reward=10+s.rank*2}o.type=o.type===10?3:10;o.text=duties[o.type][2]}
  }else if(arg==='yes'&&!o.stage){
   o.stage=1;c.notes.push(o.city+' · '+o.text);
  }else if(arg==='work'&&o.stage){
@@ -267,6 +269,7 @@ function court(s,arg,r){
    c.fx={merit:o.reward,loy:3,fame:3};q.rest53=Math.max(ticks(s)+3+Math.floor(r()*3),o.due);q.ordersWon++;
    c.notes.push('자유 활동 '+(q.rest53-ticks(s)-1)*10+'일 · 긴급 소집 제외');
    if(o.due>ticks(s)+1){s.favor=clamp(s.favor+2);c.notes.push('조기 완수 · 신임 +2')}
+   if(o.elite7!=null)G.L.jobEffect(s,o.elite7,c);
    if(o.job61!=null&&G.H.post(s)?.id===o.job61)jobEffect(s,o,c);
    if(o.type===2)G.gain(s,'pol',10,c);
    q.failures=Math.max(0,q.failures-1);

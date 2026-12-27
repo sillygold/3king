@@ -55,12 +55,12 @@ function military(s,op,arg,r){
  const err=error=>({error}),u=s.unit,w=s.war,c=G.context(s,'부대 관리',arg);
  if(op==='unit'){
   if(!cap(s)||w)return err('지휘권이 없거나 교전 중입니다.');
-  if(types(s).includes(arg)){u.type=arg;u.drill=Math.max(0,u.drill-5)}
+  if(types(s).includes(arg)){u.type=arg;const lead=s.legion?.units.find(x=>x.size);if(lead){lead.base=arg;lead.spec=null}u.drill=Math.max(0,u.drill-5)}
   else if(s.staff.includes(arg)&&G.alive(s,arg)){u.deputy=arg;c.choice='부관 임명 · '+arg}
   else{
    const problem=G.logistics(s,arg,c);if(problem)return err(problem);
    if(arg==='지원'){c.ticks=0;return G.free51(s,c)}
-   if(arg==='훈련'){u.drill=clamp(u.drill+16+(s.stats.cmd>=60?4:0));if(s.stats.cmd>=80)G.H.init(s).corps.skill=clamp(s.hero60.corps.skill+3);u.fatigue=clamp(u.fatigue+10);u.morale=clamp(u.morale+3);u.food-=3;G.gain(s,'cmd',8,c);u.xp+=8}
+   if(arg==='훈련'){u.drill=clamp(u.drill+16+(s.stats.cmd>=60?4:0));if(s.stats.cmd>=80)G.H.init(s).corps.skill=clamp(s.hero60.corps.skill+3);u.fatigue=clamp(u.fatigue+10);u.morale=clamp(u.morale+3);u.food-=3;G.gain(s,'cmd',8,c);G.L.train(s,c);u.xp+=8}
    if(arg==='보급'){G.gain(s,'pol',10,c);G.gain(s,'cmd',7,c)}
    if(arg==='정비')u.arms=clamp(u.arms+20);
    

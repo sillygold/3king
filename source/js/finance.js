@@ -30,13 +30,13 @@ function logistics(s,a,c){
  if(a==='훈련'&&(!u.size||u.food<3||u.fatigue>=95))return '병력·군량 3 이상과 피로 95 미만 필요';
  const bonus=Math.min(10,Math.floor(s.stats.merit/25))+s.rank*3+(s.war?5:0);
  if(a==='모집'){
-  const n=Math.min(s.realm?G.reserve(s,s.fid):Infinity,G.cap(s)-u.size,Math.ceil(G.cap(s)*(.30+bonus/200)),Math.floor(t.total*.28)-u.size,t.cash*10);
+  const n=Math.min(s.realm?G.reserve(s,s.fid):Infinity,G.cap(s)-u.size,Math.ceil(G.cap(s)*(.30+bonus/200)),Math.floor(t.total*.28)-u.size,Math.min(t.cash,s.limit7??Infinity)*10);
   if(n<=0)return '결원, 예비 병력 또는 세력 재정을 확인하세요.';
-  t.cash-=Math.ceil(n/10);const corps=G.H.init(s).corps;corps.skill=Math.floor(corps.skill*u.size/(u.size+n));u.size+=n;c.notes.push('예비대 '+n+'명 배속');
+  if(s.limit7!=null)s.charge7=Math.ceil(n/10);t.cash-=Math.ceil(n/10);const corps=G.H.init(s).corps;corps.skill=Math.floor(corps.skill*u.size/(u.size+n));u.size+=n;c.notes.push('예비대 '+n+'명 배속');
  }else if(a==='보급'){
-  const food=Math.min(t.grain,100-u.food,28+bonus,t.cash*8);
+  const food=Math.min(t.grain,100-u.food,28+bonus,Math.min(t.cash,s.limit7??Infinity)*8);
   if(!food)return '군량이 가득 찼거나 세력 비축분이 부족합니다.';
-  t.grain-=food;t.cash-=Math.ceil(food/8);u.food+=food;c.notes.push('군량 +'+food);
+  if(s.limit7!=null)s.charge7=Math.ceil(food/8);t.grain-=food;t.cash-=Math.ceil(food/8);u.food+=food;c.notes.push('군량 +'+food);
  }else if(a==='지원'){
   if(s.grant51===s.turn)return '이번 달 군비 지원을 받았습니다.';
   const grant=Math.min(t.cash,Math.max(0,50+15*s.rank-s.budget),8+bonus);
@@ -45,7 +45,7 @@ function logistics(s,a,c){
  }else{
   const cost={훈련:4,정비:8,휴식:0}[a];
   if(cost==null||s.budget<cost)return '배정 군비 부족 · 상관에게 지원을 요청하세요.';
-  s.budget-=cost;if(cost)c.notes.push('군비 −'+cost);
+  if(s.limit7!=null)s.charge7=cost;s.budget-=cost;if(cost)c.notes.push('군비 −'+cost);
  }
 }
 function casualties(s,id,loss){

@@ -42,7 +42,7 @@ H.options=(s,all=false)=>{
   if(i===19&&!cover||i===18&&next(g,v,u.pos)==null||i===23&&next(g,v,u.pos,true)==null)continue;
   const stat=G.effective(s,t.key),opp=G.npcStats(s,v.leader)?.[t.key]||55;
   const weather=i===20?(w.weather==='폭우'?-36:w.weather==='강풍'?10:[1,8].includes(g.tiles[v.pos])?7:0):cover?6:0;
-  const rate=team||i===15?100:Math.round(clamp(72+(stat-opp)*.65+H.lvl(s,i)*4+(mind?weather+Math.min(10,w.scout*.55)+(u.morale+u.food-130)*.09-(z?.alert||0):u.morale*.09-u.fatigue*.12),22,98));
+  const rate=team||i===15?100:Math.round(clamp(72+(stat-opp)*.65+H.lvl(s,i)*4+(mind?(w.new7&&G.L.art(s,"지략")?8:0)+weather+Math.min(10,w.scout*.55)+(u.morale+u.food-130)*.09-(z?.alert||0):u.morale*.09-u.fatigue*.12),22,98));
   const tag=i===4&&v.leader===G.ruler(s)?'군주 직접 호위':i===4&&low(v)<1?'고립 장수 구출':i===11?'지휘부 습격':i===3?'선봉 돌파':i===33?'위기 지원':i===1&&v.leader&&low(v)<.9?'패잔 장수 추격':'';
   out.push({i,v:v.id,rate,left,center61:all&&[30,32].includes(i),tag:s.stats.str>=80?tag:'',name:v.player?'내 부대':v.leader||v.type+' '+v.id})
   }
@@ -64,22 +64,23 @@ H.pick=(s,op)=>{
 H.perform=(s,m,c,r,hit)=>{
  const w=s.war,g=w.grid,z=state(w),{i}=m,t=H.skills[i],u=g.units[0],v=g.units[m.v],a=friends(g,0),b=friends(g,1),lv=H.lvl(s,i),enemy=v.side,old=w.damage;
  const oldMorale=v.morale,oldFood=v.food,oldFat=v.fatigue,oldPos=v.pos;
- const around=b.filter(x=>dist(g,x.pos,v.pos)<=1),near=b.filter(x=>dist(g,x.pos,u.pos)<=2),aid=a.filter(x=>dist(g,x.pos,[30,32].includes(i)&&m.center61?v.pos:u.pos)<=(s.rank>=3&&!g.detail?2:1));
+ const center=m.point??v.pos,around=b.filter(x=>dist(g,x.pos,center)<=1),near=b.filter(x=>dist(g,x.pos,u.pos)<=2),aid=a.filter(x=>dist(g,x.pos,[30,32].includes(i)&&m.center61?center:u.pos)<=(s.rank>=3&&!g.detail?2:1));
  const morale=(x,n)=>x.morale=clamp(x.morale+n),guard=(x,n=1)=>{x.ward60=w.round+n;x.guard=true},tire=(x,n)=>x.fatigue=clamp(x.fatigue+n);
  const dmg=(x,f)=>{
   if(!x.size)return;
   const cap=g.detail?Math.min(105,28+s.unit.size*1.6):Math.min(750,u.size*.55+75);
   const n=Math.min(cap,Math.max(3,Math.min(u.max,x.max)*.23+35))*(1+.065*lv)*f;
-  w.damage+=hit(s,x,Math.max(1,Math.round(Math.min(x.max*.48,n))));
+  const loss=hit(s,x,Math.max(1,Math.round(Math.min(x.max*.48,n*(u.det7?G.L.mod(s,w,u,x,i===3?2:1):1)))));w.damage+=loss;G.L.step(w,u,i===3?2:1,x,loss);
  };
  const shift=(x,to,away)=>{const p=next(g,x,to,away);if(p!=null){g.fx.push([x.pos,p,0,0]);x.pos=p}};
  const shock=(x,n=2)=>{x.confused=Math.max(n,x.confused);x.guard=false};
  const charge=()=>{shift(u,v.pos);dmg(v,1.32);morale(v,-13)};
  c.choice=t.name+(m.tag?' · '+m.tag:'')+' → '+m.name;
  z.used[i]={count:1+(z.used[i]?.count||0),next:w.round-1+t.cd};
- H.use(s,i,c);u.food=clamp(u.food-3);tire(u,3);u.order=t.name;u.guard=false;
+ H.use(s,i,c);u.food=clamp(u.food-G.L.rations(s,u,3));tire(u,3);u.order=t.name;u.guard=false;
  g.fx.push([u.pos,v.pos,t.k===1?7:enemy?2:8,0]);
  const ok=r()*100<m.rate;
+ if(w.new7&&!g.skip7)g.fx7={turn:w.round,i,ok,from:u.pos,to:center,points:(!ok?[v]:[24,25,26].includes(i)||m.point!=null&&[19,20].includes(i)?around:[30,32].includes(i)?aid:[v]).map(x=>x.pos)};
  if(t.k===1)z.alert=Math.min(18,z.alert+3);
  if(ok){
   switch(i){
@@ -102,8 +103,8 @@ H.perform=(s,m,c,r,hit)=>{
    case 16:shock(v);v.cover=false;v.exposed60=w.round+2;break;
    case 17:shock(v,3);tire(v,26);break;
    case 18:shift(v,u.pos);tire(v,14);shock(v);break;
-   case 19:dmg(v,1.55);shock(v);break;
-   case 20:dmg(v,w.weather==='폭우'?.65:1.52);morale(v,-20);break;
+   case 19:for(const x of m.point==null?[v]:around){dmg(x,x===v?1.55:.72);shock(x)}break;
+   case 20:for(const x of m.point==null?[v]:around){dmg(x,(w.weather==='폭우'?.65:1.52)*(x===v?1:.55));morale(x,-20)}break;
    case 21:v.food=clamp(v.food-64);tire(v,15);break;
    case 22:shock(v,3);morale(v,-22);break;
    case 23:shift(v,u.pos,true);shock(v);break;

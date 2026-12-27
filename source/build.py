@@ -26,10 +26,10 @@ def build():
     html = read('index.html')
     html = re.sub(r'<link rel="stylesheet" href="(css/base.css)">\n<link rel="stylesheet" href="css/hero.css">',lambda m:'<style>'+read(m[1])+read('css/hero.css')+'\n</style>',html)
     html = re.sub(r'<link rel="stylesheet" href="([^"]+)">',lambda m:'<style>'+read(m[1])+'</style>',html)
-    html = re.sub(r'<script src="[^"]+"></script>(?:\n<script src="js/hero/[^"]+"></script>)*',bundle,html)
+    html = re.sub(r'<script src="[^"]+"></script>(?:\n<script src="(?:js/hero|js/v7|data/v7)/[^"]+"></script>)*',bundle,html)
     if '<script src' in html or 'rel="stylesheet"' in html:
         raise ValueError('Unresolved dependency')
-    for name in ('dist/index.html','SamgukjiSurvival-v0.6.1.html'):
+    for name in ('dist/index.html','SamgukjiSurvival-v0.7.html'):
         out = root / name
         out.parent.mkdir(exist_ok=True)
         out.write_bytes(html.encode())

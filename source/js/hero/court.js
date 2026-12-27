@@ -79,7 +79,7 @@ H.assign=(s,i,r=Math.random,direct=false)=>{
   x.choice=x.id===i?'수락':i===-1?'현직 유지':i===-3?'직접 신청 예정':'다른 후보 선택';x.decided=T(s)
  }
  if(direct)h.proposals.push({id:i,fid:s.fid,lord:G.ruler(s),date:T(s),choice:'직접 신청 승인'});
- if(a){h.office={id:a.id,fid:s.fid,lord:G.ruler(s)};c.notes.push('보직 수락 · '+a.desc+' · 월 봉록 +'+a.pay);h.recommend=false;if(!(h.postsSeen??={})[i]){h.postsSeen[i]=true;H.deed(s,a.k,1,c.notes)}}
+ if(a){h.office={id:a.id,fid:s.fid,lord:G.ruler(s)};c.notes.push('보직 수락 · '+a.desc+' · 월 봉록 +'+a.pay);h.recommend=false;if(!(h.postsSeen??={})[i]){h.postsSeen[i]=true;H.deed(s,a.k,1,c.notes);G.L.give(s,G.L.gearList[[4,11,13,35,38,55,56,59,62,65,71,72,73,74,76][i]],c)}}
  if(friend){G.bond(s,friend,10,8);c.fx.fame=4;H.deed(s,4,1,c.notes)}
  delete h.review;h.last=T(s);c.ticks=0;
  return G.complete(s,c,r)

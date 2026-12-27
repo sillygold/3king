@@ -1,6 +1,6 @@
 (()=>{
 const G=SG,{clamp,pick}=G;
-const arts=[['강공',15,'강한 일격'],['속공',5,'선제 공격'],['방어',-12,'피해를 줄이고 회복'],['반격',9,'강공과 필살기에 유리'],['계략',12,'방어를 뚫고 교란'],['필살기',40,'최대 피해'],['퇴각',0,'승부를 포기']];
+const arts=[['강공',15,'강한 일격'],['일반 공격',5,'선제 공격'],['방어',-12,'피해를 줄이고 회복'],['반격',9,'강공과 필살기에 유리'],['기습',12,'방어를 뚫고 교란'],['필살기',40,'최대 피해'],['퇴각',0,'승부를 포기']];
 const words=[['논리적 주장',9,'지력으로 논지를 펼친다'],['논리 반박',8,'주장과 압박에 대응'],['정치적 압박',15,'정치로 몰아붙인다'],['감정 호소',8,'매력으로 마음을 연다'],['약점 지적',18,'지력과 정치로 허점을 찌른다'],['침착한 방어',-17,'평정심을 회복한다'],['타협안 제시',11,'정치와 매력으로 양보를 얻는다']];
 words.push(['포기',0,'논쟁을 끝낸다']);
 const counters=[[1,3],[3,0],[3,5],[4,2]],logic=[[1,0],[1,2],[4,3],[6,5],[2,4],[0,6],[3,1]];
@@ -73,7 +73,12 @@ function feint(b){
  return clamp(Math.round((b.talk?23:18)+e.int*.17+((b.talk?e.int:e.str)-(b.talk?b.me.int:b.me.str))*.26),15,48);
 }
 function fight(s,i,r=Math.random){
- const b=s.battle;if(!b||!legal(b,b.me,i,true))return;
+ const b=s.battle;
+ if(b&&!b.talk&&i===7){
+  if(b.enemy.life>24||b.me.life<=b.enemy.life)return {error:'상대 전투 체력 24 이하, 내 체력 우세 시 가능합니다.'};
+  b.history.unshift('항복 권유 · 승복');return settle(s,'승리',r)
+ }
+ if(!b||!legal(b,b.me,i,true))return;
  if(!legal(b,b.enemy,b.intent))b.intent=intent(b,r);
  if(!legal(b,b.enemy,b.intent))return {error:'상대 상태 이상 · 백업을 복원하세요.'};
  const m=moves(b),a=b.me,d=b.enemy;
@@ -92,8 +97,8 @@ function fight(s,i,r=Math.random){
  const j=pool.length&&r()*100<feint(b)?pick([...pool,...response,...priorities,...priorities],r):b.intent;
  const prev=[a.life,d.life,a.energy,d.energy];
  const special=G.invoke(s,b.talk?3:0,i,b.history),blocking=i===(b.talk?5:2),bonus=blocking?0:special;
- const dealt=Math.round(damage(b,true,i,j,r)*(!b.talk&&G.H.learned(s,13)?1.22:!b.talk&&G.H.learned(s,0)?1.06:1)*(1+(G.bonus(s,b.talk?'talk':'hit')+(!b.talk&&[0,3,5].includes(i)?G.gear(s,0)*3:0)+bonus)/100));
- const taken=Math.round(damage(b,false,j,i,r)*(!b.talk&&b.name==='여포'?1.07:b.talk&&b.name==='곽가'?1.05:1)*(1-(G.bonus(s,'guard')+(blocking?special:0)+(!b.talk?G.gear(s,1)*3:0))/100));
+ const dealt=Math.round(damage(b,true,i,j,r)*(!b.talk&&G.L.art(s,'연무')?1.18:1)*(!b.talk&&G.H.learned(s,13)?1.22:!b.talk&&G.H.learned(s,0)?1.06:1)*(1+(G.bonus(s,b.talk?'talk':'hit')+(!b.talk&&[0,3,5].includes(i)?G.gear(s,0)*3:0)+bonus)/100));
+ const taken=Math.round(damage(b,false,j,i,r)*(!b.talk&&G.L.art(s,'호신')?.85:1)*(!b.talk&&b.name==='여포'?1.07:b.talk&&b.name==='곽가'?1.05:1)*(1-(G.bonus(s,'guard')+(blocking?special:0)+(!b.talk?G.gear(s,1)*3:0))/100));
  function hit(p,i,dmg){
   p.life=clamp(p.life-dmg);p.energy=clamp(p.energy-m[i][1]);p.repeat=p.last===i?p.repeat+1:0;p.last=i;p.status=Math.max(0,p.status-1);
  }
@@ -137,7 +142,8 @@ function settle(s,result,r){
   if(real&&won&&!a.prisoner){a.hurtUntil=s.turn+3;a.health=75}
  }
  if(won){G.teach(s,b.talk?3:0,c,r);if(real)G.loot(s,c,r,1,n)}
- if(b.from?.quest)G.questFinish(s,c,won,r);
+ if(b.cup7)G.L.nextCup(s,won,c,r);
+ else if(b.from?.quest)G.questFinish(s,c,won,r);
  else if(b.from?.war)G.challengeResult(s,c,won);
 
  else if(b.from)G.recordChoice(s,G.byId[b.from.id]||G.current(s),b.from.index,c,won,n);

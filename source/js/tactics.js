@@ -61,7 +61,7 @@ function startFront(s,id,r,request){
  }
  if(!atk||!def||!s.nations[atk]?.total||!s.nations[def]?.total||atk===def)return err('맞서는 정규군이 없습니다.');
  const defending=me===def||me!==atk&&!['h_yellow','h_gate','h_lu'].includes(id);
- const w=s.war={id,rules56:1,name:h?h[0]:id==='raid'?'산성 탈환':'변경의 불길',site,defending,enemy:defending?atk:def,
+ const w=s.war={id,new7:true,rules56:1,name:h?h[0]:id==='raid'?'산성 탈환':'변경의 불길',site,defending,enemy:defending?atk:def,
   stage:0,round:0,wave:0,weather:pick(['맑음','폭우','안개','강풍'],r),terrain:id==='h_fleet'?'수전':defending?'수성전':id==='raid'?'공성전':h?.[2]||pick(['야전','기습전','수전','매복전'],r),
   scout:o?.alt?7:q.intel>ticks(s)?5:0,enemyType:pick(G.troops,r),challenged:false,log:[],ordered:!!col,bonus:o?.reward||0};
  G.prepare56(w);
@@ -164,8 +164,8 @@ function makeGrid(s){
  w.objective=w.defending?'10턴 방어 · 성문·본진을 지키고 전력 20% 이상 유지':siege(w)?'성벽 파괴 후 적진 진입 또는 수비군 와해':'적진 점령 또는 적군 와해';
  if(w.id==='h_fleet')w.objective=w.defending?'10턴 · 수상 진영을 지키고 전력 우위 확보':'적 함대 와해 또는 수상 진영 점령';
  if(w.id==='h_zan'&&w.defending)w.objective='10턴 · 성문과 전력 20% 유지, 굴착대를 격파해 적의 압박을 꺾어라';
- if(G.profile56(w)){G.field56(w);return}
- if(w.op55)G.placeOp55(w);
+ if(G.profile56(w)){G.field56(w);G.L.deploy(s);return}
+ if(w.op55)G.placeOp55(w);G.L.deploy(s);
  if(w.id==='h_shao')w.objective+=' · 적 군량고 점령도 승리';
 }
 function migrateField51(s){
@@ -209,9 +209,9 @@ function duty(s,i,pos,c,r){
 Object.assign(G,{migrateField51,choice51,fieldActions:w=>attached(w)?jobs:acts,formationCount:countFor});
 
 const terrainAt=(w,pos)=>w.grid.tiles[pos];
-const stepCost=(w,u,i)=>[2,3,6].includes(terrainAt(w,i))&&type(u)!==6?2:1;
+const stepCost=(w,u,i)=>G.L.type(u)?.terrain===terrainAt(w,i)?1:[2,3,6].includes(terrainAt(w,i))&&type(u)!==6?2:1;
 const reach=(w,u)=>{
- const left=Array(w.grid.tiles.length).fill(-1),todo=[u.pos];left[u.pos]=([3,5].includes(type(u))?2:1)+(u.form===3?1:0);
+ const left=Array(w.grid.tiles.length).fill(-1),todo=[u.pos];left[u.pos]=G.L.stride(u)+([3,5].includes(type(u))?2:1)+(u.form===3?1:0);
  while(todo.length){
   const p=todo.shift();
   for(const n of adj(w.grid,p)){
@@ -229,7 +229,7 @@ function options(s,i,u=s.war.grid.units[s.war.grid.control]){
  const match=(list)=>list.map(v=>v.pos);
  switch(i){
   case 0:return reach(w,u);
-  case 1:return match(opponents.filter(v=>dist(g,v.pos,u.pos)<=(type(u)===2?2:1)));
+  case 1:return match(opponents.filter(v=>dist(g,v.pos,u.pos)<=(G.L.range(u)??(type(u)===2?2:1))));
   case 2:return u.fatigue>75||u.food<6?[]:match(adjacent);
   case 4:return match(adjacent.filter(a=>own.some(b=>b!==u&&dist(g,b.pos,a.pos)===1)));
   case 5:return [1,2].includes(terrainAt(w,u.pos))||w.weather==='안개'?match(adjacent):[];
@@ -259,7 +259,7 @@ function damage(s,u,v,i){
  const relief=!w.defending&&coverPlan==='ridge'&&v.food&&v.morale>20?.16:0;
  const shield=screen?Math.min(.48,skillGuard+relief+(w.op55&&[1,5,6,8,9,10].includes(w.op55.id)?.11:0)+(!w.defending&&siege(w)?.10:0)+(w.defending&&['ridge','store'].includes(coverPlan)?.11:0)):0;
  const base=cover*(1-shield)*(Math.min(u.size,v.max*(v.player?.95:1.45))*.68+Math.min(v.max,u.size*3)*.13)*(.21+(i===2?.13:i===4?.2:i===5?.17:0));
- return Math.min(v.size,Math.max(1,Math.round(base*clamp(factor,20,185)/100*(v.ward60>=w.round?.62:1)*(v.exposed60>=w.round?1.24:1))));
+ return Math.min(v.size,Math.max(1,Math.round(G.L.mod(s,w,u,v,i)*base*clamp(factor,20,185)/100*(v.ward60>=w.round?.62:1)*(v.exposed60>=w.round?1.24:1))));
 }
 const reasons=['이동 · 군량 거점에서 보급','공격','돌격 · 피로 +20','방어 · 피로 −18','협공 · 포위 피해','기습 · 지형 공격','진형을 선택하세요','혼란 2턴 · 사기 −14','지원대 사기·피로 회복','사기 +18','일기토 승리 시 적 사기 붕괴','전장 이탈 · 패전 위험'];
 function preview(s,i,pos){
@@ -273,13 +273,13 @@ function preview(s,i,pos){
 function hit(s,u,amount){
  const w=s.war,a=w.contingents[u.side],loss=Math.min(u.size,amount);u.size-=loss;u.loss51=(u.hit51===w.round?u.loss51:0)+loss;u.hit51=w.round;
  const d=w.grid.detail;
- const own=u.player?Math.min(s.unit.size,Math.round(loss*s.unit.size/Math.max(1,u.size+loss))):0;
+ const own=u.det7&&w.legion7?G.L.loss(s,u,loss):u.player?Math.min(s.unit.size,Math.round(loss*s.unit.size/Math.max(1,u.size+loss))):0;
  if(own){s.unit.size-=own;G.debit(s,s.fid,own)}
  a.size-=loss-own;G.debit(s,a.fid,loss-own);
  if(u.player&&d){d.assigned=s.unit.size;w.grid.company.size=Math.min(100,u.size)}
  if(u.player&&w.aux)w.aux=Math.min(w.aux,u.size);
  if(u.side)w.hostile-=loss;else w.friendly-=loss;
- u.morale=clamp(u.morale-Math.ceil((u.leader==='관우'&&u.size<u.max*.6?24:u.form===0?34:45)*loss/Math.max(1,u.max)));
+ u.morale=clamp(u.morale-Math.ceil((1-((G.L.type(u)?.cohesion||0)*.007+(G.L.has(u,1)?.12:0)+(G.L.has(u,11)?.07:0))*(u.det7?.scale||0))*(u.leader==='관우'&&u.size<u.max*.6?24:u.form===0?34:45)*loss/Math.max(1,u.max)));
  if(!u.size&&u.leader&&G.alive(s,u.leader)){
   G.patch(s,u.leader).hurtUntil=s.turn+2;w.injured.push(u.leader);u.leader=null;
  }
@@ -287,7 +287,7 @@ function hit(s,u,amount){
 }
 function play(s,u,i,pos,c,r){
  const w=s.war,g=w.grid,v=g.units.find(a=>a.size&&a.pos===pos);
- g.fx?.push([u.pos,pos,i,type(u)]);u.guard=false;u.order=acts[i];u.food=clamp(u.food-([2,7].includes(i)?6:3)+(u.leader==='제갈량'?2:0));
+ g.fx?.push([u.pos,pos,i,type(u)]);u.guard=false;u.order=acts[i];u.food=clamp(u.food-G.L.rations(s,u,[2,7].includes(i)?6:3)+(u.leader==='제갈량'?2:0));
  if(u.leader==='장비')for(const e of alive(w,1-u.side))if(dist(g,e.pos,u.pos)===1)e.morale=clamp(e.morale-3);
  u.fatigue=clamp(u.fatigue+(i===2?20:i===3?-18:5));
  if(!u.food)u.morale=clamp(u.morale-9);
@@ -310,16 +310,19 @@ function play(s,u,i,pos,c,r){
  }else if(i===9)v.morale=clamp(v.morale+18);
  else{
   const skill=u.player?[1,2].reduce((a,f)=>a+G.invoke(s,f,({1:type(u)===2?4:0,2:3,4:1,5:5})[i],c.notes),0):0;
-  const loss=hit(s,v,Math.max(1,Math.round(damage(s,u,v,i)*(.85+r()*.3+skill*.01))));
+  const loss=hit(s,v,Math.max(1,Math.round(damage(s,u,v,i)*(.85+r()*.3+skill*.01))));G.L.step(w,u,i,v,loss);
   if(!u.side&&siege(w)&&!w.defending&&[5,6].includes(terrainAt(w,v.pos)))g.wall=Math.max(0,g.wall-(u.ram53?30:17));
   if(u.side&&w.defending&&[5,6].includes(terrainAt(w,v.pos)))g.wall=Math.max(0,g.wall-(type(u)===2&&!u.ram53?0:u.ram53?13:v.guard?2:i===2?8:4));
   if(!u.side&&!g.detail&&u.id===g.control){w.damage+=loss;w.heroics+=1+Math.floor(loss/Math.max(1,u.max)*4)}
   if(!v.size||i===4||i===5)c.notes.push(u.call+' · '+v.call+' '+(!v.size?'격파':acts[i]+' 성공')+' −'+loss);
   if(u.id===g.control||v.player)c.notes.push((v.player?'우리 부대 피해 ':'적군 피해 ')+loss+'명');
  }
+ if([0,3,6,7,8,9].includes(i))G.L.step(w,u,i,v);
  u.confused=Math.max(0,u.confused-1);
 }
 function plan(s,u,style='균형'){
+ style=G.L.roleStyle(u,style);
+ if(G.L.range(u)>1&&style!=='생존'){const shots=options(s,1,u);if(shots.length)return [1,shots[0]]}
  const w=s.war,g=w.grid,foes=alive(w,1-u.side),own=alive(w,u.side),base=u.side?g.tiles.length-1-(g.n>>1):g.n>>1;
  const choose=(i,a=options(s,i,u))=>[i,a[0]];
  const defending=w.defending&&!u.side&&g.wall>0,gate=(g.tiles.length>>1)+g.n;
@@ -540,7 +543,7 @@ function tactic(s,arg,r=Math.random){
    const j=pick.slice(w.round%3).find(k=>choice51(s,k).length)??6;
    return [j,choice51(s,j)[0]]
   })():auto?plan(s,u,s.realm.auto.style):arg.split('|').map(Number);
-  const hero=auto?G.H.pick(s,i):i===60?G.H.options(s,true).find(x=>x.i===pos&&x.v===Number(arg.split('|')[3])):null;
+  const hero=auto?G.H.pick(s,i):i===60?G.L.find(s,pos,Number(arg.split('|')[3])):null;
   if(i===60&&!hero)return err('기술 조건이나 대상이 달라졌습니다.');
   if(!hero&&!choice51(s,i).includes(pos))return err('이 대상에 실행할 수 없습니다.');
   if(i===6&&!g.detail&&!auto&&arg.split('|').length===4){
@@ -549,7 +552,7 @@ function tactic(s,arg,r=Math.random){
   }
   w.pause='';c.choice=G.fieldActions(w)[i];c.kind='전투';
   if(!hero&&i===10){w.auto=false;return G.openBattle(s,w.officer,'battle',{war:true},r)}
-  w.round++;g.fx=[];w.wave=w.round>4?1:0;
+  w.round++;g.fx=[];g.skip7=instant;w.wave=w.round>4?1:0;
   if(i===11){g.fx.push([u.pos,u.pos,11,type(u)]);decide(s,w,false,'자진 퇴각',c)}
   else{
    for(const v of g.units)v.cover=false;
@@ -633,7 +636,7 @@ function settle(s,w,c,r){
  G.gain(s,'cmd',18+bonus,c);G.gain(s,w.scout>10||s.path!=='army'?'str':'int',7,c);G.gain(s,w.scout>10||s.path!=='army'?'int':'str',won?20:10,c);
  if(w.grid?.detail?.wins){s.favor=clamp(s.favor+Math.min(4,w.grid.detail.wins));c.fx.fame+=Math.ceil(w.grid.detail.wins/3)}
  for(const u of w.grid?.units||[])if(u.leader)G.npcTrain(s,u.leader,'cmd',15+w.round);
- G.H.finish(s,w,c,won);q.glory+=c.fx.merit;c.result=won?'전쟁 승리':'철군 보고';
+ G.L.finish(s,w,c);G.L.warLoot(s,w,c);G.H.finish(s,w,c,won);q.glory+=c.fx.merit;c.result=won?'전쟁 승리':'철군 보고';
  const lord=w.general,foe=w.officer;
  const service=w.strategic55?'전략적 성공':w.withdraw55?'성공적인 퇴각':w.heroics>=4||w.grid?.detail?.wins?'임무 기여':'전공 미달';
  const state=n=>!n?'무명 지휘관':n+' · '+(!G.alive(s,n)?'전사':s.npcs[n]?.prisoner||q.npcPrison[n]?'생포':w.injured.includes(n)?'부상':'생존');

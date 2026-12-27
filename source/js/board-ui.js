@@ -12,7 +12,7 @@ function infantry(a,ram){
 function drawBoard(s,i,target,settings,fresh,targets){
  const art=G.field53(s,infantry,settings.grid53);
  const w=s.war,g=w.grid,ok=targets|| (i==null?[]:G.choice51(s,i)),u=g.units[g.control];
- const animate=fresh&&!settings.noFX&&!G.low&&!document.body.classList.contains('simple')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const animate=fresh&&s.legion?.effects!=='off'&&s.realm.auto.speed!==4&&!settings.noFX&&!G.low&&!document.body.classList.contains('simple')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
  const coord=k=>[k%g.n*80+40,Math.floor(k/g.n)*80+32];
  const fx=animate?(g.fx||[]).map(([a,b,op,type])=>{
   const [x,y]=coord(a),[tx,ty]=coord(b);
@@ -29,15 +29,15 @@ function drawBoard(s,i,target,settings,fresh,targets){
   return `<g data-act="tile:${k}" ${targets&&on?'data-target61="yes"':''} transform="translate(${x},${y})" role="button" aria-label="${label} ${a?esc(a.call)+' '+a.type+' '+a.size+'명':''}" tabindex="0">
    ${art.tile(v,k)}
    ${g.point56===k||w.op55&&(w.op55.point===k||a&&a.id===w.op55.actor)?'<path d="M4 27V4H27M53 76H76V53" stroke="#ffed88" stroke-width="6" fill="none"/>':''}
-   ${a?`<g class="army51 ${animate?(a.confused?'confused51':a.guard?'shield51':'fx'+G.acts.indexOf(a.order)):''}">${mov?`<animateTransform attributeName="transform" type="translate" from="${coord(mov[0])[0]-x-40} ${coord(mov[0])[1]-y-32}" to="0 0" dur=".24s"/>`:''}${art.unit(a)}</g>`:''}
+   ${a?`<g class="army51 ${animate?(a.confused?'confused51':a.guard?'shield51':'fx'+G.acts.indexOf(a.order)):''}">${mov?`<animateTransform attributeName="transform" type="translate" from="${coord(mov[0])[0]-x-40} ${coord(mov[0])[1]-y-32}" to="0 0" dur=".24s"/>`:''}${art.unit(a)}${a.det7?G.L.flag(a.det7):''}</g>`:''}
    ${on||u.pos===k?`<rect x="4" y="4" width="72" height="72" rx="8" fill="${on?'#ffe32648':'none'}" stroke="${chosen?'#fff':on?'#ffa300':'#713e1a'}" stroke-width="${chosen?7:on?6:3}" stroke-dasharray="${on||chosen?'none':'4 3'}"/>`:''}</g>`
  }).join('');
- return `<svg class="board5" viewBox="0 0 ${g.n*80} ${g.n*80}" role="group" aria-label="전술 지도">${art.base}${parts}<g pointer-events="none">${fx}</g></svg>`;
+ return `<svg class="board5" viewBox="0 0 ${g.n*80} ${g.n*80}" role="group" aria-label="전술 지도">${art.base}${parts}<g pointer-events="none">${fx}${animate?G.L.vfx(s,settings,coord):''}</g></svg>`;
 }
 
 function totals(s){
  const w=s.war,u=w.grid.units[w.grid.control];
- return `<div class="battle-count"><b>${F[w.sideId].name} ${w.friendly}/${w.first}</b><b>${F[w.enemy].name} ${w.hostile}/${w.second}</b></div><p>${G.forms53[u.form||0]} · ${w.grid.detail?'직속 '+s.unit.size+'명 ⊂ '+esc(u.call)+' 본대':u.player?'직속':esc(u.call)} ${u.type} ${u.size} · 사기 ${u.morale} · 군량 ${u.food} · 피로 ${u.fatigue} · ${w.id==='h_fleet'?'수상 진영':'성벽 '+w.grid.wall}</p>`
+ return `<div class="battle-count"><b>${F[w.sideId].name} ${w.friendly}/${w.first}</b><b>${F[w.enemy].name} ${w.hostile}/${w.second}</b></div><p>${G.forms53[u.form||0]} · ${w.grid.detail?'직속 '+s.unit.size+'명 ⊂ '+esc(u.call)+' 본대':u.player?'직속':esc(u.call)} ${u.det7?esc(u.det7.name)+' · '+G.L.grades[u.det7.grade]+' '+(G.L.type(u)?.name||u.type):u.type} ${u.size} · 사기 ${u.morale} · 군량 ${u.food} · 피로 ${u.fatigue} · ${w.id==='h_fleet'?'수상 진영':'성벽 '+w.grid.wall}</p>`
 }
 function reportBlock(z){
  const list=a=>a?.map(esc).join(' · ')||'없음';
@@ -87,18 +87,18 @@ G.boardUI=({settings,sync,dialog,get,save,outcome,back,select,ready})=>{
    return `<button class="order5 ${i===j?'marked':''}" data-act="move5:${j}" ${why?'disabled':''} title="${why||actions[j]}">${actions[j]}${why&&!w.auto?'<small>'+why+'</small>':''}</button>`
   };
   const moves=groups[group].slice(1).map(move).join('')+(group===groups.length-1&&!w.auto&&G.H.options(s).length?btn('h60:field','영웅 기술','primary'):'');
-  const choices=aim==null?null:G.H.options(s,true).filter(x=>x.i===aim);
-  const targets=choices?.map(x=>g.units[x.v].pos),selected=choices?.find(x=>g.units[x.v].pos===pos);
+  const choices=aim==null?null:G.L.options(s,aim);
+  const targets=choices?.map(x=>G.L.pos(g,x)),selected=choices?.find(x=>G.L.pos(g,x)===pos);
   const skill=G.H.skills[aim];
   const hint=choices?esc(skill.name+' · '+(selected?selected.name+' '+selected.rate+'% · '+skill.desc:'금색 칸을 누르세요')):i===6&&!g.detail?select('form53',G.forms53.map((n,j)=>[j,n+' · '+G.formTips[j]]),g.units[g.control].form??0):i==null?log:pos==null?G.fieldActions(w)[i]+' · 금빛 칸을 선택하세요.':G.preview(s,i,pos);
-  const buttons=choices?btn('cancel5','취소')+(selected?btn('heroCast:'+aim+':'+selected.v+':'+stamp,selected.rate+'% 실행','primary grow'):''):i==null?btn('pref5',pref.style+' ×'+pref.speed)+btn('auto5',w.auto?'일시정지':'자동 지휘','primary')+btn('skip5','즉시 결과'):btn('cancel5','취소')+(pos!=null?btn('ok5',G.fieldActions(w)[i]+' 실행','primary grow'):'');
+  const buttons=choices?btn('cancel5','취소')+(selected?btn('heroCast:'+aim+':'+(selected.code??selected.v)+':'+stamp,selected.rate+'% 실행','primary grow'):''):i==null?btn('pref5',pref.style+' ×'+pref.speed)+btn('auto5',w.auto?'일시정지':'자동 지휘','primary')+btn('skip5','즉시 결과'):btn('cancel5','취소')+(pos!=null?btn('ok5',G.fieldActions(w)[i]+' 실행','primary grow'):'');
   const overall=totals(s),br=overall.indexOf('<p>');
   dialog((w.op55?.label||w.name)+' · '+(w.wave?'결전':'교전')+' '+(w.round+1)+'/'+g.limit+'턴',`<div class="battlefield">
    <section class="tactical52">${overall.slice(0,br)}<div class="fieldmap">${drawBoard(s,i,pos,settings,fresh,targets)}</div>
    <div class="lens52">${btn('scale52:fit','전체')+btn('scale52:out','−')}<span id="percent52"></span>${btn('scale52:in','＋')+btn('scale52:me','내 부대')+btn('grid53',settings.grid53?'격자 끄기':'격자')}</div></section>
    <section class="control5">
    ${overall.slice(br)}<div class="aim5">${w.weather} · ${w.id==='h_yiling'&&!w.defending&&w.round<3?'3턴 산불 · 산개진 또는 고지 방어':w.round<3&&g.effect?esc(g.effect)+' · 3턴까지 중앙 다리나 남쪽 길 사수':esc(w.objective)}</div>
-   ${choices?'<div class="target61">'+choices.map(x=>btn('tile:'+g.units[x.v].pos,esc(x.name),x===selected?'primary':'')).join('')+'</div>':'<div class="groups52">'+tabs+move(11)+'</div><div class="orders5">'+moves+'</div>'}
+   ${choices?'<div class="target61">'+choices.filter(x=>x.point==null).map(x=>btn('tile:'+G.L.pos(g,x),esc(x.name),x===selected?'primary':'')).join('')+'</div>':'<div class="groups52">'+tabs+move(11)+'</div><div class="orders5">'+moves+'</div>'}
    <div class="hint5${choices?' preview61':''}">${hint}</div><div class="row">${(choices?'':btn('brief5','상세'))+buttons}</div></section></div>`,null);
   pan=G.camera(document.querySelector('.fieldmap'),cam,1);
   if(w.auto&&!document.hidden){
@@ -119,7 +119,7 @@ G.boardUI=({settings,sync,dialog,get,save,outcome,back,select,ready})=>{
   const log=G.command(s,'tactic',arg);outcome(log,'전투');
   if(!log.error&&!s.battle&&!s.end&&s.war===w){
    if(w.stage===4)board();
-   else dialog(w.name+' · 전투 종료',totals(s)+G.afterFight(s));
+   else{G.sound(settings,w.win?'win':'loss');dialog(w.name+' · 전투 종료',totals(s)+G.afterFight(s))}
   }
  }
  return raw=>{
@@ -132,13 +132,13 @@ G.boardUI=({settings,sync,dialog,get,save,outcome,back,select,ready})=>{
    return true
   }
   if(op==='tile'&&aim!=null){
-   if(stamp===w.round&&G.H.options(s,true).some(x=>x.i===aim&&g.units[x.v].pos===+n)){pos=+n;board()}
+   if(stamp===w.round&&G.L.options(s,aim).some(x=>G.L.pos(g,x)===+n)){pos=+n;board()}
    else if(pos!=null){pos=null;board()}
    return true
   }
   if(op==='heroCast'){
    const [,a,t,stamp60]=raw.split(':');
-   if(!w.auto&&+stamp60===w.round&&(!G.H.manual(+a)||aim===+a&&g.units[t]?.pos===pos))execute([60,a,stamp60,t].join('|'));return true
+   if(!w.auto&&+stamp60===w.round&&(!G.H.manual(+a)||aim===+a&&G.L.options(s,+a).some(x=>(x.code??x.v)===+t&&G.L.pos(g,x)===pos)))execute([60,a,stamp60,t].join('|'));return true
   }
   if(op==='grid53'){settings.grid53=!settings.grid53;sync();board();return true}
   if(op==='scale52'){
