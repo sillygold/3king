@@ -52,7 +52,12 @@ function validate(s){
   if(!array(s.log,x=>[x.date,x.title,x.choice,x.result].every(str)&&array(x.notes,str)&&array(x.deltas,d=>validId(SG.labels,d.key)&&integer(d.n,1e9,-1e9))))return false;
   if(s.treaty!==null&&!(validId(SG.factions,s.treaty.a)&&validId(SG.factions,s.treaty.b)&&typeof s.treaty.ally==='boolean'))return false;
   if(!str(s.card)||!extra(s)||s.mode==='history'&&s.treaty)return false;
-  if(!s.end&&SG.expired(s)&&s.card!=='fall'&&!s.captive)return false;
+  // draw() defers the fall event until the deployed force has settled.
+  // validRealm already checked the deployed front and both contingents.
+  if(!s.end&&SG.expired(s)&&s.card!=='fall'&&!s.captive){
+   const w=s.war;
+   if(s.card!=='quiet'||!w||w.contingents[0].fid!==s.fid||w.started>SG.ticks(s))return false;
+  }
   if(!s.end&&SG.byId[s.card]?.dynamic&&(!SG.alive(s,s.actor)||s.npcs[s.actor]?.prisoner))return false;
   const e=SG.current(s);if(!e?.choices?.length)return false;
   if(!s.end){
