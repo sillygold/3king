@@ -1,32 +1,36 @@
-# 삼국지 생존기 · 난세의 인생 V0.6
+# 삼국지 생존기 · 난세의 인생 V0.6.1
 
-[웹에서 실행](https://sillygold.github.io/3king/) · [전체 보고서 열기](https://sillygold.github.io/3king/reports.html)
+모바일·PC용 1인용 영웅 성장 RPG. SamgukjiSurvival-v0.6.1.html을 내려받아 브라우저에서 열거나 https://sillygold.github.io/3king/ 에 접속한다. 인터넷 없이도 기본 게임이 작동한다. 저장은 기기와 브라우저 주소별로 분리된다. 파일 앱의 미리보기에서는 JavaScript나 로컬 저장이 제한될 수 있다. 저장 관리에서 내보낸 뒤 옮길 곳에서 가져온다.
 
-## 게임 시작
-SamgukjiSurvival-v0.6.html을 브라우저에서 열면 설치 없이 실행됩니다. 게임 실행에 외부 서버가 필요하지 않습니다.
+## 달라진 조작
 
-기존 캐릭터는 평소 이용하던 주소와 브라우저에서 이어서 진행하세요. 다른 기기나 파일 실행으로 전환하기 전에 저장 관리에서 JSON을 내보내세요. 브라우저는 사이트 주소와 파일에 따라 저장소를 분리할 수 있습니다.
+- 영웅 소식을 누르면 대기 중인 선택과 일반 소식이 나뉜다. 보직 제안 알림은 상위만, 모든 신규, 끄기 중 고를 수 있다.
+- 인물의 영웅 정보에서 보직을 열면 다른 직군에도 직접 신청할 수 있다. 군영의 자원 작전은 참여를 선택할 때만 시작한다.
+- 전투에서 영웅 기술을 고른 뒤 지도에 강조된 부대나 이름을 누른다. 예상 효과와 성공률을 확인한 다음 실행하거나 취소한다.
 
-## 명장으로 가는 길
-1. 인물 → 영웅 정보에서 기본 등급과 부대 기록을 확인합니다. 기술 수첩의 기타 탭에서 기존 기술을 관리합니다.
-2. 일반 기술은 기본 능력 조건만 채우면 사용할 수 있습니다. 90 이상 기술은 분야 활약이 필요합니다. 여러 분야를 함께 키울 수 있습니다.
-3. 전투 중 내 부대 차례에 특수 또는 특수 행동 → 영웅 기술을 누르세요. 거리와 대상에 맞는 기술이 있을 때 버튼이 나타납니다.
-4. 지력 75부터 발언권을 얻으면 군사 회의에서 다음 교전의 작전을 건의합니다. 특별 보직은 계급과 따로 심사합니다.
-5. 자국 도시에서 기술 수첩의 문관 탭을 눌러 정책을 실행하거나 인덕 탭에서 교류합니다. 자동 진행이 멈추면 영웅 소식을 확인하세요.
+## 빌드와 검증
 
-## 소스와 재현
-기준 a34b2cca의 단일 HTML 전체를 v06/base.html에 보관했습니다. 기존 인라인 스크립트 65개에 대한 수정 위치는 v06/patches.json에 있습니다. v06의 JS 모듈 7개와 hero.css가 확장 소스입니다. 빌드는 각 수정 위치가 정확히 한 번 일치하는지 확인합니다.
+GitHub에서는 source 디렉터리로 이동한다. 배포 ZIP에서는 압축을 푼 최상위가 같은 위치다. Python 3.9 이상과 Node 20 이상을 권장한다. 검사 환경은 Node 24와 Chromium이다. 실행본에는 외부 패키지가 필요 없다.
 
-Node.js 22 환경에서 압축을 푼 루트 폴더 기준으로 실행합니다.
+```
+python build.py
+node tests/v61/structure.cjs
+node tests/v61/regression.cjs
+node tests/hero/test.cjs --quick
+bash tests/v61/suite.sh
+node tests/v61/battles.cjs 240 old
+node tests/v61/battles.cjs 240
+OUTPUT=tests/v61/classes.json node tests/v61/battles.cjs 12 extra
+ERA=190 node tests/v61/auto.cjs old
+ERA=190 node tests/v61/auto.cjs
+ERA=194 node tests/v61/auto.cjs old
+ERA=194 node tests/v61/auto.cjs
+node tests/v61/careers.cjs old
+node tests/v61/careers.cjs
+python tests/v61/long.py 2 --restore
+python release.py
+```
 
-    node v06/build.cjs
-    node v06/test.cjs --quick
-    node v06/test.cjs
-    node v06/sample.cjs 0 1000
+개발용 index.html과 data, js, css를 수정한 뒤 다시 빌드한다. 출력은 dist/index.html과 버전명 HTML이다. 과거 완성 HTML을 패치하지 않는다. release.py는 동봉된 문서와 검사 원자료까지 묶는다. evidence는 제출 시점 스냅샷이며 새 측정은 tests/v61과 logs 아래에 기록된다. 5,000명 검사는 수 시간이 걸릴 수 있다.
 
-표본 시작 번호는 0, 1000, 2000, 3000, 4000입니다. Chrome과 한국어 글꼴 설치 후 브라우저 검사는 다음 명령으로 실행합니다.
-
-    npm install --no-save --ignore-scripts playwright-core@1.55.1
-    node v06/browser.cjs
-
-버전별 파일과 테스트의 차이는 REPORT-v0.6.md를 확인하세요. 실제 화면 PNG는 별도 스크린샷 ZIP으로 배포합니다.
+브라우저 검사는 playwright-core, Python playwright와 CHROME 환경 변수로 지정한 Chromium이 필요하다. node tests/hero/browser.cjs 및 python tests/recovery55.py를 실행한다. 주요 보고서는 reports.html로 통합했다. 이 버전은 안드로이드 설치 파일이 아니다.
