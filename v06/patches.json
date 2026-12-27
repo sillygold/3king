@@ -1,0 +1,42 @@
+[
+ [
+  52,
+  "VERSION=56,key='samgukji.life.v56'",
+  "VERSION=60,key='samgukji.life.v60',v56='samgukji.life.v56'"
+ ],
+ [
+  52,
+  "if(data.version===VERSION&&",
+  "if(data.version===56&&validate(data.state)){SG.H.init(data.state);data.version=60;data.migrated=data.migrated||56}\n   if(data.version===VERSION&&SG.H.valid(data.state)&&"
+ ],
+ [
+  52,
+  "[key,v55",
+  "[key,v56,v55"
+ ],
+ [
+  52,
+  "v55+'.book',key",
+  "v55+'.book',v56+'.book',key"
+ ],
+ [
+  52,
+  "??read(v55+'.settings')",
+  "??read(v56+'.settings')??read(v55+'.settings')"
+ ],
+ [
+  52,
+  "??read(v55+'.'+i)",
+  "??read(v56+'.'+i)??read(v55+'.'+i)"
+ ],
+ [
+  52,
+  "if(!validate(s)){warning",
+  "if(!validate(s)||!SG.H.valid(s)){warning"
+ ],
+ [
+  26,
+  "G.initRealm(s,r);s.card",
+  "G.initRealm(s,r);G.H.init(s);s.card"
+ ]
+]
