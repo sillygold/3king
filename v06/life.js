@@ -5,7 +5,7 @@ const active=(s,n)=>n&&G.people[n]&&G.people[n].first<=G.year(s)&&G.alive(s,n)&&
 H.eligible=(s,e,cache={})=>{
  const h=H.init(s),o=e.condition,arc=h.arcs[e.arc];
  if(h.seen[e.id]||s.stats[G.K[e.k]]<e.min||e.arc>=0&&((arc?.step||0)!==e.stage||arc?.due>T(s)||arc?.closed))return;
- const lord=G.ruler(s),local=()=>cache.local??=H.candidates(s,true);
+ const lord=cache.lord??(cache.lord=G.ruler(s)),local=()=>cache.local??=H.candidates(s,true);
  let n='',other='';
  if(o==='court'&&!lord||o==='unit'&&(!s.unit.size||!lord)||o==='crisis'&&(!lord||G.empire(s,s.fid).length>2&&!s.realm.columns.some(x=>s.land[x.to]?.owner===s.fid))||o==='veteran'&&!s.war&&!s.realm.reports.length||o==='loss'&&!h.lost&&!s.conditions.중상||o==='rank'&&!h.rankNews||o==='badge'&&!h.badges.length||o.startsWith('@')&&(!lord||s.fid!==o.slice(1)))return;
  if(o==='neighbor'){
@@ -16,7 +16,7 @@ H.eligible=(s,e,cache={})=>{
   n=arc?.n||list[0];if(!list.includes(n)||!active(s,n))return;
  }
  if(e.arc>=0&&arc?.fid&&s.fid!==arc.fid)return;
- if(e.group===7&&s.land[s.city].owner!==s.fid)return;
+ if(e.group===7&&s.land[s.city].owner!==s.fid&&!(o==='@yang'&&s.city==='하내'))return;
  return {id:e.id,n,other,fid:s.fid,city:s.city,lord:lord||'',house:n?G.house(s,n)||'':''}
 };
 H.pending=s=>{
@@ -36,6 +36,7 @@ H.queue=s=>{
  }
  if(!h.review&&!(h.delay>now)&&H.offers(s).length){h.review=true;return}
  if(h.review&&!H.offers(s).length)delete h.review;
+ if(h.meetNow&&h.plan)delete h.meetNow;
  if(!h.meetNow&&s.stats.int>=75&&G.ruler(s)&&!(h.meeting>now)&&!h.plan&&!h.invite&&gap>=5){h.invite=s.fid;h.meetNow=true;return}
  if(gap<5||gap<9&&!h.rankNews&&now%4)return;
  const cache={},valid=[];

@@ -137,7 +137,7 @@ H.policy=(s,i,r=Math.random)=>{
   case 58:H.peace(s,other,1,c);h.invited=other;c.notes.push(F[other].name+'의 초빙장');break;
   case 59:friends.slice(0,4).forEach(visit);add('heart',v+6);break;
  }
- h.policy=T(s)+6;h.last=T(s);c.fx.fame=4+(a.level>=90?3:0);if(!F[s.fid].free)c.fx.merit=8+Math.floor((a.level-60)/3);
+ if(h.badge>=13&&h.badge<16)s.favor=clamp(s.favor+2);h.policy=T(s)+6;h.last=T(s);c.fx.fame=4+(a.level>=90?3:0);if(!F[s.fid].free)c.fx.merit=8+Math.floor((a.level-60)/3);
  H.use(s,i,c);H.deed(s,a.k,1,c.notes);G.gain(s,a.key,24,c);c.ticks=1;return G.complete(s,c,r)
 };
 })();
