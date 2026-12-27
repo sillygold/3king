@@ -1,47 +1,38 @@
-name: V06 Package Verification
+name: Verify published V06 downloads
 on:
   push:
     branches: ['qa-v06-hero']
 permissions:
   contents: read
 jobs:
-  integration:
+  pages:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 3c337cbcb848cf33cd9bece1d23c9147bbde6b62
           persist-credentials: false
-      - run: |
-          node v06/build.cjs
-          git hash-object SamgukjiSurvival-v0.6.html
-          node v06/test.cjs > results.json
-          node -e "let r=require('./results.json'); console.log(JSON.stringify([r.smoke,r.more,r.paths,Object.values(r.balance).map(x=>x.all)]))"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: test-results
-          path: results.json
-  screenshots:
-    runs-on: ubuntu-latest
-    timeout-minutes: 4
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: Samgukji-v0.6-Screenshots
-          path: screenshots
-          run-id: 52168285638
-          github-token: ${{ github.token }}
-      - name: Publish Chrome screenshots to an isolated branch
+      - name: Package verification
         run: |
-          test -f screenshots/results.json
-          cd screenshots
-          zip -q ../SamgukjiSurvival-v0.6-screenshots.zip *.png results.json
-          cd ..
-          git add -- screenshots/*.png screenshots/results.json SamgukjiSurvival-v0.6-screenshots.zip
-          git ls-files -s screenshots SamgukjiSurvival-v0.6-screenshots.zip
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "V0.6 Chrome 캡처와 측정 기록"
-          git push origin HEAD:refs/heads/v06-screenshots
+          unzip -tq SamgukjiSurvival-v0.6-source-lite.zip
+          unzip -tq SamgukjiSurvival-v0.6-reports.zip
+          unzip -tq SamgukjiSurvival-v0.6-screenshots.zip
+          mkdir -p "$RUNNER_TEMP/offline"
+          unzip -q SamgukjiSurvival-v0.6-source-lite.zip -d "$RUNNER_TEMP/offline"
+          ( cd "$RUNNER_TEMP/offline"; node v06/build.cjs )
+          cmp index.html "$RUNNER_TEMP/offline/SamgukjiSurvival-v0.6.html"
+          echo "PASS: archive and build"
+      - name: Compare the public downloads with this exact commit
+        run: |
+          site='https://sillygold.github.io/3king/'
+          for i in {1..18}; do
+            if curl --max-time 15 -fsSL "$site?v=3c337cbcb848cf33cd9bece1d23c9147bbde6b62" -o "$RUNNER_TEMP/game.html" && cmp -s index.html "$RUNNER_TEMP/game.html"; then break; fi
+            sleep 10
+          done
+          cmp index.html "$RUNNER_TEMP/game.html"
+          for file in SamgukjiSurvival-v0.6-source-lite.zip SamgukjiSurvival-v0.6-reports.zip SamgukjiSurvival-v0.6-screenshots.zip SamgukjiSurvival-v0.6.html reports.html; do
+            curl -fsSL --max-time 25 --retry 2 "$site$file" -o "$RUNNER_TEMP/live"
+            cmp "$file" "$RUNNER_TEMP/live"
+            echo "MATCH $file $(wc -c < "$file")"
+          done
