@@ -38,5 +38,65 @@
   26,
   "G.initRealm(s,r);s.card",
   "G.initRealm(s,r);G.H.init(s);s.card"
+ ],
+ [
+  42,
+  "G.deploy53(s,w,siege(w));hierarchy(s,w);",
+  "G.deploy53(s,w,siege(w));hierarchy(s,w);G.H.deploy(s);"
+ ],
+ [
+  42,
+  "base*clamp(factor,20,185)/100",
+  "base*clamp(factor,20,185)/100*(v.ward60>=w.round?.62:1)*(v.exposed60>=w.round?1.24:1)"
+ ],
+ [
+  42,
+  "const [a,b]=plan(s,v,style);play",
+  "const [a,b]=plan(s,v,style);if(a===0&&v.root60>=w.round){v.order='포위됨';continue}play"
+ ],
+ [
+  42,
+  "if(!choice51(s,i).includes(pos))return",
+  "const hero=auto?G.H.pick(s,i):i===60?G.H.options(s).find(x=>x.i===pos&&x.v===Number(arg.split('|')[3])):null;\n  if(i===60&&!hero)return err('기술 조건이나 대상이 달라졌습니다.');\n  if(!hero&&!choice51(s,i).includes(pos))return"
+ ],
+ [
+  42,
+  "if(i===10){w.auto=false",
+  "if(!hero&&i===10){w.auto=false"
+ ],
+ [
+  42,
+  "if(g.detail)duty(s,i,pos,c,r);else play",
+  "if(hero)G.H.perform(s,hero,c,r,hit);else if(g.detail)duty(s,i,pos,c,r);else play"
+ ],
+ [
+  42,
+  "if(g.detail)g.detail.pos=g.units[0].pos;",
+  "if(g.fx.length>30)g.fx.length=30;\n   if(g.detail)g.detail.pos=g.units[0].pos;"
+ ],
+ [
+  42,
+  "q.glory+=merit;",
+  "G.H.finish(s,w,c,won);q.glory+=c.fx.merit;"
+ ],
+ [
+  42,
+  "const report={grade55:",
+  "const report={hero60:w.hero60,grade55:"
+ ],
+ [
+  25,
+  "const dealt=Math.round(damage(b,true,i,j,r)*",
+  "const dealt=Math.round(damage(b,true,i,j,r)*(!b.talk&&G.H.learned(s,13)?1.22:!b.talk&&G.H.learned(s,0)?1.06:1)*"
+ ],
+ [
+  35,
+  "u.size+=n;c.notes.push('예비대 ",
+  "const corps=G.H.init(s).corps;corps.skill=Math.floor(corps.skill*u.size/(u.size+n));u.size+=n;c.notes.push('예비대 "
+ ],
+ [
+  31,
+  "u.drill=clamp(u.drill+16)",
+  "u.drill=clamp(u.drill+16+(s.stats.cmd>=60?4:0));if(s.stats.cmd>=80)G.H.init(s).corps.skill=clamp(s.hero60.corps.skill+3)"
  ]
 ]
