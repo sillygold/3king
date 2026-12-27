@@ -47,10 +47,11 @@ H.ui=(s,raw,dialog,save,outcome)=>{
  if(op==='use')return outcome(H.policy(s,i),'영웅');
  if(op==='answer')return outcome(H.choose(s,v,+x),'영웅');
  if(op==='field'&&w?.stage===4){
-  const options=H.options(s);
+  const options=H.options(s,true).filter((a,j,ls)=>ls.findIndex(q=>q.i===a.i)===j);
   const list=options.map(o=>{
    const a=H.skills[o.i];
-   return row(a.name+' · '+esc(o.name),a.desc+'<br>'+o.rate+'% · '+o.left+'회 남음'+(o.tag?' · '+o.tag:''),b('heroCast:'+o.i+':'+o.v+':'+w.round,'사용','primary'))
+   const manual=H.manual(o.i);
+   return row(a.name+' · '+(manual?(w.grid.units[o.v].side?'적군':'아군'):esc(o.name)),a.desc+'<br>'+(manual?'대상 선택 후 성공률 확인':o.rate+'%')+' · '+o.left+'회 남음',manual?b('heroAim:'+o.i+':'+w.round,'대상 선택','primary'):b('heroCast:'+o.i+':'+o.v+':'+w.round,'사용','primary'))
   }).join('');
   return dialog('영웅 기술 · '+(w.round+1)+'턴','<section class="hero60">'+msg('1회 행동 · 내 부대 기준으로 사거리 안의 대상 지정. 실패해도 이번 행동을 소모합니다.')+(list||'지금 쓸 수 있는 기술이 없습니다. 적에게 접근하거나 재사용을 기다리세요.')+'</section>',b('cancel5','전장 복귀'),'cancel5')
  }

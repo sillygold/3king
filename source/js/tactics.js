@@ -540,7 +540,7 @@ function tactic(s,arg,r=Math.random){
    const j=pick.slice(w.round%3).find(k=>choice51(s,k).length)??6;
    return [j,choice51(s,j)[0]]
   })():auto?plan(s,u,s.realm.auto.style):arg.split('|').map(Number);
-  const hero=auto?G.H.pick(s,i):i===60?G.H.options(s).find(x=>x.i===pos&&x.v===Number(arg.split('|')[3])):null;
+  const hero=auto?G.H.pick(s,i):i===60?G.H.options(s,true).find(x=>x.i===pos&&x.v===Number(arg.split('|')[3])):null;
   if(i===60&&!hero)return err('기술 조건이나 대상이 달라졌습니다.');
   if(!hero&&!choice51(s,i).includes(pos))return err('이 대상에 실행할 수 없습니다.');
   if(i===6&&!g.detail&&!auto&&arg.split('|').length===4){

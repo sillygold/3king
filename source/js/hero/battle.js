@@ -23,7 +23,8 @@ H.deploy=s=>{
  if(office?.id===4)for(const a of friends(w.grid,0))a.morale=clamp(a.morale+6);
  H.deployLife?.(s);
 };
-H.options=s=>{
+H.manual=i=>![5,12,28,29].includes(i);
+H.options=(s,all=false)=>{
  const w=s.war,g=w?.grid;
  if(!g||s.end||s.battle||s.captive||w.stage!==4||g.control!==0)return [];
  const u=g.units[0],a=friends(g,0),b=friends(g,1),z=w.hero60,cmd=s.rank>=3&&!g.detail||s.hero60?.delegate===s.fid&&s.unit.size>0;
@@ -34,7 +35,8 @@ H.options=s=>{
   const t=H.skills[i],r=z?.used[i],left=t.limit-(r?.count||0);
   if(!H.learned(s,i)||!left||r&&w.round<r.next||i>=34&&!cmd||i>=30&&(!u.size||!s.unit.size&&i!==30))continue;
   const mind=t.k===1,lead=t.k===2,team=[4,30,31,32,33,35,36].includes(i),radius=mind?4:team?cmd?3:1:[3,5,10,12,14,34,37].includes(i)?2:1;
-  const v=(team?a:b).find(x=>D(x)<=radius&&(![4,6,11].includes(i)||x.leader&&G.alive(s,x.leader))&&(i!==4||x!==u)&&(i!==33||x!==u&&low(x)<1.17)&&(i!==36||x!==u&&x.pos>u.pos&&next(g,x,u.pos)!=null)&&(i!==35||next(g,x,g.n*g.n-1-(g.n>>1))!=null));
+  const targets=(team?a:b).filter(x=>D(x)<=radius&&(![4,6,11].includes(i)||x.leader&&G.alive(s,x.leader))&&(i!==4||x!==u)&&(i!==33||x!==u&&low(x)<1.17)&&(i!==36||x!==u&&x.pos>u.pos&&next(g,x,u.pos)!=null)&&(i!==35||next(g,x,g.n*g.n-1-(g.n>>1))!=null));
+  for(const v of (all&&H.manual(i)?targets:targets.slice(0,1))){
   if(!v||i===7&&u.size>v.size&&u.size>u.max*.7||i===34&&!a.some(x=>x!==u&&dist(g,x.pos,v.pos)<=2))continue;
   const cover=[1,2].includes(g.tiles[u.pos])||w.weather==='안개';
   if(i===19&&!cover||i===18&&next(g,v,u.pos)==null||i===23&&next(g,v,u.pos,true)==null)continue;
@@ -42,7 +44,8 @@ H.options=s=>{
   const weather=i===20?(w.weather==='폭우'?-36:w.weather==='강풍'?10:[1,8].includes(g.tiles[v.pos])?7:0):cover?6:0;
   const rate=team||i===15?100:Math.round(clamp(72+(stat-opp)*.65+H.lvl(s,i)*4+(mind?weather+Math.min(10,w.scout*.55)+(u.morale+u.food-130)*.09-(z?.alert||0):u.morale*.09-u.fatigue*.12),22,98));
   const tag=i===4&&v.leader===G.ruler(s)?'군주 직접 호위':i===4&&low(v)<1?'고립 장수 구출':i===11?'지휘부 습격':i===3?'선봉 돌파':i===33?'위기 지원':i===1&&v.leader&&low(v)<.9?'패잔 장수 추격':'';
-  out.push({i,v:v.id,rate,left,tag:s.stats.str>=80?tag:'',name:v.player?'내 부대':v.leader||v.type+' '+v.id})
+  out.push({i,v:v.id,rate,left,center61:all&&[30,32].includes(i),tag:s.stats.str>=80?tag:'',name:v.player?'내 부대':v.leader||v.type+' '+v.id})
+  }
  }
  return out
 };
@@ -61,7 +64,7 @@ H.pick=(s,op)=>{
 H.perform=(s,m,c,r,hit)=>{
  const w=s.war,g=w.grid,z=state(w),{i}=m,t=H.skills[i],u=g.units[0],v=g.units[m.v],a=friends(g,0),b=friends(g,1),lv=H.lvl(s,i),enemy=v.side,old=w.damage;
  const oldMorale=v.morale,oldFood=v.food,oldFat=v.fatigue,oldPos=v.pos;
- const around=b.filter(x=>dist(g,x.pos,v.pos)<=1),near=b.filter(x=>dist(g,x.pos,u.pos)<=2),aid=a.filter(x=>dist(g,x.pos,u.pos)<=(s.rank>=3&&!g.detail?2:1));
+ const around=b.filter(x=>dist(g,x.pos,v.pos)<=1),near=b.filter(x=>dist(g,x.pos,u.pos)<=2),aid=a.filter(x=>dist(g,x.pos,[30,32].includes(i)&&m.center61?v.pos:u.pos)<=(s.rank>=3&&!g.detail?2:1));
  const morale=(x,n)=>x.morale=clamp(x.morale+n),guard=(x,n=1)=>{x.ward60=w.round+n;x.guard=true},tire=(x,n)=>x.fatigue=clamp(x.fatigue+n);
  const dmg=(x,f)=>{
   if(!x.size)return;
