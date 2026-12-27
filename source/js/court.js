@@ -134,8 +134,49 @@ G.plan53=s=>{
 G.agenda53=s=>{
  const o=s.realm.order,d=G.plan53(s);
  if(!d)return '';
- return `<div class="agenda53"><b>${o.column?'긴급 · ':''}${o.city} · ${duties[o.type][0]}　공적 +${o.reward}</b><span>기한 ${d.end} · ${Math.max(0,d.left)*10}일 남음</span><span>이동 ${isFinite(d.travel)?d.travel*10+'일':'불가'} · ${o.column?'집결':'수행'} 10일　<strong>${d.slack<0?'연기 필요':'자유 '+d.days+'일'}</strong></span></div>`;
+ return `<div class="agenda53"><b>${o.column?'긴급 · ':''}${o.city} · ${G.orderName61(o)}　공적 +${o.reward}</b><span>기한 ${d.end} · ${Math.max(0,d.left)*10}일 남음</span><span>이동 ${isFinite(d.travel)?d.travel*10+'일':'불가'} · ${o.column?'집결':'수행'} 10일　<strong>${d.slack<0?'연기 필요':'자유 '+d.days+'일'}</strong></span></div>`;
 };
+// Preserve ordinary order types for routing, deadlines and delegation.
+const jobs61=[
+ ['행차 경호',10,'str','군주의 이동로와 피난처를 확보하라'],
+ ['선봉 돌격 준비',5,'str','공격로를 정하고 선봉 군기를 받아라'],
+ ['거점 돌파',5,'str','요새로 침투할 선발대를 편성하라'],
+ ['정예대 합동 기동',3,'cmd','정예병과 수비대의 합동 기동을 이끌어라'],
+ ['전선 증원',11,'cmd','후방 부대를 지원하고 전선을 재편하라'],
+ ['정세 분석 회의',5,'int','정찰 장부를 읽고 작전 회의에 참석하라'],
+ ['기습 작전 수립',5,'int','유인과 기습에 필요한 전황을 분석하라'],
+ ['군량로 방위 전략',5,'int','보급로를 지킬 경계망을 지휘하라'],
+ ['위기 수습',10,'int','방어 태세와 동요한 민심을 추슬러라'],
+ ['군주 전략 자문',5,'int','다음 전쟁의 방어선과 계책을 주군에게 올려라'],
+ ['수해 복구',8,'pol','수로와 민가를 복구해 이재민을 구하라'],
+ ['휴전 중재',7,'pol','이웃 영주와 국경 통행을 협상하라'],
+ ['국고 감사',9,'pol','사라진 상단 납세금을 추적하라'],
+ ['인재 접견',6,'cha','재야 인재의 신분을 확인해 군주에게 천거하라'],
+ ['국정 조정',9,'pol','국경 도시의 물자와 외교 정책을 조율하라']
+];
+G.orderName61=o=>jobs61[o.job61]?.[0]||duties[o.type][0];
+function jobEffect(s,o,c){
+ const a=s.land[o.city],h=G.H.init(s),u=s.unit,q=s.realm;
+ switch(o.job61){
+  case 0:h.cover=s.fid;break;
+  case 1:h.vanguard=s.fid;break;
+  case 2:h.vanguard=s.fid;h.recon=true;break;
+  case 3:h.corps.skill=clamp(h.corps.skill+6);break;
+  case 4:u.morale=clamp(u.morale+10);u.food=clamp(u.food+15);break;
+  case 5:h.invite=s.fid;h.meetNow=true;h.inviteUntil=ticks(s)+15;break;
+  case 6:h.recon=true;break;
+  case 7:s.nations[s.fid].grain+=60;h.cover=s.fid;break;
+  case 8:q.failures=Math.max(0,q.failures-2);a.wall=clamp(a.wall+9,0,160);break;
+  case 9:h.cover=s.fid;h.recon=true;break;
+  case 10:a.heart=clamp(a.heart+9);a.rice+=60;break;
+  case 11:if(o.other)G.H.peace(s,o.other,1,c);else a.order=clamp(a.order+7);break;
+  case 12:s.nations[s.fid].cash+=75;break;
+  case 13:h.recommend=true;break;
+  case 14:a.farm=clamp(a.farm+6);if(o.other)G.H.peace(s,o.other,1,c);break;
+ }
+ G.H.deed(s,G.H.posts[o.job61].k,1,c.notes);
+ c.fx.fame+=2+o.job61%5
+}
 function issueOrder(s,now=false,col=null,type,city,text){
  const q=s.realm,f=F[s.fid],t=ticks(s);
  if(f.free||s.war||!G.exists(s,s.fid)||s.captive||(!now&&(q.order||t<Math.max(q.rest53||0,q.lastIssue+((q.rest53||0)>q.lastIssue?0:10)))))return;
@@ -144,15 +185,22 @@ function issueOrder(s,now=false,col=null,type,city,text){
  city=col?.to||city||(!q.ordersWon?s.city:one(s,ls))||s.city;
  const names=G.names.filter(n=>!G.house(s,n)&&G.alive(s,n)&&!G.busy(s,n)&&G.place(s,n)===city&&!s.npcs[n]?.prisoner);
  const other=G.cities[city].links.map(n=>s.land[n].owner).find(id=>id&&id!==s.fid&&G.exists(s,id));
- type=type??(G.H.post(s)?one(s,G.H.post(s).jobs):s.rank>=4?one(s,[2,5,6,7,11]):undefined)??(!q.ordersWon?(s.path==='army'?5:8):one(s,s.path==='army'?[2,3,4,5,10,11,6]:[7,8,9,10,6,2,11]));
+ const role=type==null&&!text?G.H.post(s):null,job=role&&jobs61[role.id];
+ if(job)type=job[1];
+ type=type??(s.rank>=4?one(s,[2,5,6,7,11]):undefined)??(!q.ordersWon?(s.path==='army'?5:8):one(s,s.path==='army'?[2,3,4,5,10,11,6]:[7,8,9,10,6,2,11]));
  if(type===6&&!names.length||type===7&&!other||type===2&&s.land[city].rice<30)type=10;
  q.lastIssue=t;
  const route=G.route(s,city);if(!route)return;
- const reward=col?18:10+s.rank*2,dist=route.time;
+ const reward=col?18:10+s.rank*2+(role?5+role.id%5*2:0),dist=route.time;
  const [min,max]=limits[type],span=dist+Math.min(max,min+Math.floor(s.rank/2)+(type===1||type===12?0:1));
  const due=t+span;
  q.order={issuer:lord,type,city,text:text||duties[type][2],fid:s.fid,start:t,startDue:due-dist-1,due,
   column:col?.uid||0,story:col?.story||null,stage:0,reward,supply:0,other:other||null,person:names[0]||null,travel:dist};
+ if(role){
+  q.order.job61=role.id;q.order.text=job[3];
+  if(role.id===11&&!other)q.order.text='협상에 앞서 도시 질서와 사절단의 안전을 확보하라';
+  if(role.id===13&&!names.length)q.order.text='지역 인재의 추천서를 심사하고 후보를 발굴하라'
+ }
  if(col)say(s,'긴급 군령 · '+city+' '+duties[type][0]);
 }
 function alertArmy(s,col){
@@ -188,7 +236,7 @@ function court(s,arg,r){
   return G.free51(s,G.context(s,'정청','자원 신청'));
  }
  if(!o||o.fid!==s.fid||s.war)return err('현재 집행할 군령이 없습니다.');
- const [name,key]=duties[o.type],city=s.land[o.city],t=s.nations[s.fid];
+ const [name,,key]=jobs61[o.job61]||[duties[o.type][0],null,duties[o.type][1]],city=s.land[o.city],t=s.nations[s.fid];
  const c=G.context(s,name,'명령 수락');
  if(['work','yes'].includes(arg)&&G.plan53(s).slack<0)return err('기한 연장이나 다른 대응을 선택하세요.');
  if(arg==='no'){q.order=null;q.declined=o.column;c.choice='거부';sanction(s,c)}
@@ -197,7 +245,7 @@ function court(s,arg,r){
  else if(arg==='alt'&&!o.alt){
   o.alt=true;c.choice='대안 건의';
   if(o.column){o.text='선봉 대신 보급로를 엄호하라';o.reward+=3}
-  else{o.type=o.type===10?3:10;o.text=duties[o.type][2]}
+  else{if(o.job61!=null){delete o.job61;o.reward=10+s.rank*2}o.type=o.type===10?3:10;o.text=duties[o.type][2]}
  }else if(arg==='yes'&&!o.stage){
   o.stage=1;c.notes.push(o.city+' · '+o.text);
  }else if(arg==='work'&&o.stage){
@@ -219,6 +267,7 @@ function court(s,arg,r){
    c.fx={merit:o.reward,loy:3,fame:3};q.rest53=Math.max(ticks(s)+3+Math.floor(r()*3),o.due);q.ordersWon++;
    c.notes.push('자유 활동 '+(q.rest53-ticks(s)-1)*10+'일 · 긴급 소집 제외');
    if(o.due>ticks(s)+1){s.favor=clamp(s.favor+2);c.notes.push('조기 완수 · 신임 +2')}
+   if(o.job61!=null&&G.H.post(s)?.id===o.job61)jobEffect(s,o,c);
    if(o.type===2)G.gain(s,'pol',10,c);
    q.failures=Math.max(0,q.failures-1);
    if(G.people[o.issuer])G.bond(s,o.issuer,3,4);

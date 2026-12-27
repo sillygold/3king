@@ -31,6 +31,10 @@ H.queue=s=>{
  if(h.visit&&(!H.visitor(s)||h.visitUntil<now))delete h.visit;
  if(h.invite&&(h.invite!==s.fid||h.inviteUntil<now)){delete h.invite;delete h.meetNow}
  h.waiting=h.waiting.filter(q=>H.pending(s,q));
+ if(s.path==='army'&&now-(h.lastMilitary??h.start)>=18&&now>=(h.nextSortieNotice||0)){
+  const a=G.sortie61(s);
+  if(a&&!a.reason){H.notify(s,'군영 · 자원 작전 모집 · '+a.site+' '+G.ops55[a.id][0]);h.nextSortieNotice=now+18}
+ }
  if(h.pending){if(H.pending(s))return;delete h.pending}
  if(h.next>now&&gap<9)return;
  h.next=now+2;
@@ -52,7 +56,8 @@ H.queue=s=>{
   if(h.waiting.some(q=>q.id===e.id))continue;
   const p=H.eligible(s,e,cache);if(!p)continue;
   const priority=e.stage>0?95:e.group===7?90:e.condition==='rank'?86:e.group===4||e.condition==='rival'?80:e.arc>=0?gap>=18?100:65:0;
-  const w=priority+e.min/4+((now*19+valid.length*13+s.stats[G.K[e.k]])%23)+(e.k===4&&h.badge>=16?10:0)-(p.n&&p.n===h.recent?25:0);
+  const specialty=s.path==='civil'?3:s.path==='strategist'?1:-1;
+  const w=priority+(gap>=9&&e.k===specialty?45:0)+e.min/4+((now*19+valid.length*13+s.stats[G.K[e.k]])%23)+(e.k===4&&h.badge>=16?10:0)-(p.n&&p.n===h.recent?25:0);
   valid.push([p,w])
  }
  valid.sort((a,b)=>b[1]-a[1]);

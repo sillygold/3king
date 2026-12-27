@@ -27,7 +27,32 @@ G.operation56=w=>{
  const i=w.op55.id,t=types[i];
  return w.rules56?{risk:risk[i],merit:merit[i],limit:limits[i],aim:brief[i]||t[2]}:{risk:'',merit:t[3],limit:t[1],aim:t[2]}
 };
-G.pickOp55=(s,w,r)=>{
+// A voluntary sortie never annexes a neighbouring town, nor overrides a mobilisation.
+const patrols={
+ liuyu:[0,5],luZ:[5,9],biao:[0,1],zhang:[9,10],teng:[3,1],sui:[1,3],
+ kong:[2,0],tao:[4,1],yang:[5,4],duG:[0,9]
+};
+G.sortie61=s=>{
+ const q=s.realm,h=G.H.init(s),now=G.ticks(s);
+ if(!patrols[s.fid]||!G.exists(s,s.fid)||!s.nations[s.fid]?.total||!G.ruler(s))return;
+ const front=G.empire(s,s.fid).flatMap(n=>G.cities[n].links);
+ const candidates=[...new Set(front.concat(front.flatMap(n=>G.cities[n].links)))];
+ const site=candidates.find(k=>{
+  const f=s.land[k].owner;
+  return f&&s.nations[f]?.total&&s.fid!==f&&!G.ally(s,f)&&!G.atWar(s,k)&&G.route(s,k)
+ });
+ if(!site)return;
+ const recent=q.ops55||[],region=G.cities[site].region;
+ const id=[...patrols[s.fid],0,4,5,1,9].find(i=>i!==recent[0]?.id&&!recent.some(x=>x.id===i&&now-x.at<12)&&
+  (i!==2||G.leader(s,s.fid,G.home(s,s.fid))));
+ if(id==null)return;
+ const rule=G.operation56({op55:{id},rules56:1});
+ const reason=!G.H.safe(s)?'진행 중인 상황부터 마치세요':q.order?.column||q.order?.story||q.order?.urgent?'긴급 명령 우선':
+  h.sortieDue>now?(h.sortieDue-now)*10+'일 뒤 재신청':s.stats.hp<30?'건강 회복 필요':'';
+ return {site,id,region,...rule,key:id+'|'+site+'|'+s.land[site].owner,reason,
+  days:(5+Math.max(1,G.route(s,site).time)+Math.ceil(rule.limit/4))*10}
+};
+G.pickOp55=(s,w,r,requested)=>{
  const region=G.cities[w.site].region,q=s.realm,h=q.ops55||[],last=h.find(v=>v.region===region);
  const choices=types.map((_,i)=>i).filter(i=>i!==last?.id&&i!==h[0]?.id&&
  !h.some(v=>v.id===i&&G.ticks(s)-v.at<6)&&
@@ -37,7 +62,7 @@ G.pickOp55=(s,w,r)=>{
  const follow=last&&last.enemy===w.enemy?(last.won?[3,6,7,8]:[0,2,4,5]):[];
  const bag=[...choices,...[...(zones[region]||[0,10]),...follow,11].filter(i=>choices.includes(i))];
  if(!bag.length)return;
- const id=G.pick(bag,r);
+ const id=requested?.id??G.pick(bag,r);
  w.op55={id,region,label:types[id][0],occupy:id===6};
  w.terrain=id===6?'공성전':id===9?'매복전':river.includes(region)?'수전':w.defending?'수성전':'야전';
  if(['하북','서량','북방'].includes(region))w.enemyType='기병';

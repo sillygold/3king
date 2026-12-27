@@ -40,7 +40,7 @@ function enlistFront(s,w,col,r=Math.random){
  if(w.general==='조조'||w.general==='곽가')w.scout+=4;
  w.heroics=0;w.damage=0;w.rescued=[];w.prisoners=[];w.injured=[];w.dead=[];w.auto=false;w.pause='';
 }
-function startFront(s,id,r){
+function startFront(s,id,r,request){
  const q=s.realm,o=q.order,h=G.campaigns[id],me=s.fid;
  if(s.war||F[me].free||s.trip||!G.exists(s,me)||s.captive)return err('먼저 여정을 마치고 소속을 확인하세요.');
  if(!['border','raid'].includes(id)&&!h||id==='raid'&&s.rank<3)return err('교위 이상의 지휘권이 필요합니다.');
@@ -52,7 +52,8 @@ function startFront(s,id,r){
   [atk,def,site]=G.fronts[id];
   if(!G.exists(s,atk)||!G.exists(s,def)||s.land[site].owner!==def)return err('거점의 주인이 바뀌어 전역이 취소되었습니다.');
  }
- if(!col&&!h){
+ if(request){site=request.site;def=s.land[site].owner;atk=me}
+ else if(!col&&!h){
   const ls=empire(s,me),targets=ls.flatMap(n=>G.cities[n].links.filter(k=>s.land[k].owner&&s.land[k].owner!==me&&!G.ally(s,s.land[k].owner)&&!G.atWar(s,k)));
   site=pick(targets.length?targets:G.towns.filter(n=>s.land[n].owner&&s.land[n].owner!==me&&!G.ally(s,s.land[n].owner)&&!G.atWar(s,n)),r);
   if(!site)return err('교전할 이웃 세력이 없습니다.');
@@ -83,7 +84,7 @@ function startFront(s,id,r){
   w.scout+=intel;
   if(intel)c.notes.push('유주 사전 정찰 · 작전 정보 +'+intel)
  }
- if(id==='border'&&!w.story)G.pickOp55(s,w,r);
+ if(id==='border'&&!w.story)G.pickOp55(s,w,r,request);
  if(w.op55)c.notes.push(w.op55.label+' · '+G.operation56(w).risk+' · '+G.operation56(w).aim);
  if(G.battleNames54[w.story])w.name=G.battleNames54[w.story];
  if(w.story){
@@ -91,6 +92,13 @@ function startFront(s,id,r){
  }
  if(!col){q.stats.wars++;G.say(s,w.name+' · '+F[atk].name+' 진군')}
  if(col&&(s.quest||s.contract))c.notes.push('소집 중 의뢰 기한 정지');
+ const hero=G.H.init(s);
+ hero.lastMilitary=ticks(s);
+ if(request){
+  hero.sortieDue=ticks(s)+18;hero.lastSortie={at:ticks(s),site,id:request.id};
+  w.voluntary61=true;
+  if(q.order){w.savedOrder61=q.order;w.bonus=0}
+ }
  q.order=null;s.wars++;s.showCard=false;
  if(!s.unit.size)s.unit.morale=Math.max(65,s.unit.morale);
  c.notes.push('집결 · '+site+' 방면, '+(w.objective||(defending?'진지를 지킨다':'적진을 돌파한다')));
@@ -581,6 +589,11 @@ function settle(s,w,c,r){
   G.conquer(s,w.site,atk.fid,atk.size);
   G.dock(s,def);
  }else{G.dock(s,atk);G.dock(s,def)}
+ if(w.savedOrder61&&!q.order&&s.fid===w.savedOrder61.fid){
+  q.order=w.savedOrder61;
+  const delta=ticks(s)-w.started+1+(G.route(s,q.order.city)?.time||0);
+  q.order.due+=delta;q.order.startDue+=delta;delete w.savedOrder61
+ }
  if(w.ordered&&won)q.ordersWon++;
  const saveLu=w.id==='h_lu'&&s.fid==='lu'&&!won&&w.rescue&&!s.captive&&G.alive(s,'여포');
  if(saveLu){
@@ -641,6 +654,11 @@ function settle(s,w,c,r){
  return log;
 }
 function front(s,op,arg,r){
+ if(op==='startwar'&&String(arg).startsWith('vol|')){
+  const p=G.sortie61(s);
+  if(!p||p.reason||arg!=='vol|'+p.key)return err(p?.reason||'전선이 바뀌었습니다. 군영에서 다시 확인하세요.');
+  return startFront(s,'border',r,p)
+ }
  if(op==='startwar')return startFront(s,arg,r);
  const w=s.war,u=s.unit;
  if(!w)return err('진행 중인 전역이 없습니다.');

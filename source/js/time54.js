@@ -77,7 +77,7 @@ function single(s,plan,left,r){
  }
  const o=q.order,d=G.plan53(s);
  if(o&&(groups[k]||d.slack<=0)){
-  if(only||!groups[k]&&a.delegate===false||!(groups[k]||groups.jobs).includes(o.type)||o.story)return err('군주 명령 확인 · '+G.duties[o.type][0]);
+  if(only||!groups[k]&&a.delegate===false||!(groups[k]||groups.jobs).includes(o.type)||o.story)return err('군주 명령 확인 · '+G.orderName61(o));
   if(!o.stage){const take=G.court(s,'yes',r);if(take.error)return take}
   if(s.city!==o.city){
    const to=s.trip?.path||G.route(s,o.city)?.path.slice(1);

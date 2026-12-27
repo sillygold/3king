@@ -27,7 +27,7 @@ function hub(s){
  const f=F[s.fid],e=G.current(s),p=s.quest,q=G.quests[p?.id],w=s.war,goal=G.goals[s.goal],news=s.news[0],chief=G.ruler(s);
  const o=s.realm.order,focus=G.required(s)||!o&&!w&&e.group==='돌발',watch=w&&w.stage===4,face=focus?e.speaker:o?o.issuer:watch?(w.officer&&G.alive(s,w.officer)&&G.house(s,w.officer)===w.enemy&&!s.npcs[w.officer]?.prisoner?w.officer:'적 선봉'):p?.patron||chief||closer(s)[0]||'전령';
  const status=G.ranks(s)[s.rank+1],missing=status&&G.criteria(s).find(([,v,n])=>v<n);
- const headline=focus?e.tag:w?w.op55?.label||w.name:o?o.city+' · '+G.duties[o.type][0]:s.contract?s.contract.city+' · '+G.work41[s.contract.i][0]:q?q.title:'새 의뢰가 도착했습니다';
+ const headline=focus?e.tag:w?w.op55?.label||w.name:o?o.city+' · '+G.orderName61(o):s.contract?s.contract.city+' · '+G.work41[s.contract.i][0]:q?q.title:'새 의뢰가 도착했습니다';
  const blurb=focus?e.text:w?(w.stage===4?w.terrain+' · 우리 부대 '+s.unit.size+'명 / 적 선봉 '+w.foes+'명':G.operations[w.stage]+' · '+(G.campaigns[w.id]?.[3]||'국경을 넘어온 부대를 막아내자.')):o?esc(o.text)+' · 공적 '+o.reward+' · '+(o.column?'진격 중':'1순'):s.contract?G.work41[s.contract.i][4]:q?[q.intro,q.crisis,'길을 막아선 상대와 승부하거나 우회하자.','의뢰인에게 돌아가 포상을 받자.',q.epilogue?.[0]][p.step]:'의뢰를 골라 장비와 기술을 얻고, 더 어려운 도전에 나서자.';
  const link=G.tripPlan(s);
  const destiny=G.unlocked(s)?'run:claim':'goals';
@@ -115,6 +115,10 @@ G.hubPages=({dialog,get,save,render,outcome,select,back,ready,toast,sound})=>{
   if(w?.stage===4)return G.openBoard();
   if(F[s.fid].free)return dialog('출정 조건','먼저 세력에서 주군을 선택하세요.',back+btn('faction','세력'));
   if(!w)return dialog('출정 · 전역 선택',`<p>${u.size?'지휘 병력 '+u.size+'명':'본대에 배속되어 임무를 수행합니다.'} · 현재 군량 ${u.food}</p>`+
+   (()=>{
+    const a=G.sortie61(s);if(!a)return '';
+    return '<section class="box"><h3>자원 작전 · '+a.site+' 방면 '+G.ops55[a.id][0]+'</h3><p>창작 국경 작전 · '+a.aim+'<br>약 '+a.days+'일 · '+a.risk+' · 성공 시 전공 가산 +'+a.merit+' (합산 상한 25)<br>통솔·무력 · 일반 병사 이상 · 직속 '+u.size+'명</p>'+(a.reason?esc(a.reason):command('startwar:vol|'+a.key,'작전 신청 · 집결','primary'))+'</section>'
+   })()+
    G.upcoming(s).map(id=>`<section class="box"><h3>${G.campaigns[id][0]}</h3><p>${G.campaigns[id][3]}</p>${command('startwar:'+id,'역사 전역 참전','primary')}</section>`).join('')+
    command('startwar:border','변경의 불길 · 일반 참전','primary')+(s.rank>=3?command('startwar:raid','산성 탈환 · 독립 작전'):'<p>산성 탈환 · 3차 승진 필요</p>')+'<p>작전 결정권은 5차 승진 시 열립니다. 소속과 시대가 맞으면 역사 전역에도 참여할 수 있습니다.</p>');
   const field=w.stage===4;

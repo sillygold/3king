@@ -54,7 +54,7 @@
   if(w.id==='h_zan'&&ram)margin-=dir*.105;
   if(w.id==='h_zan'&&w.defending&&intact&&x.near&&x.ratio>=p.min){
    // The protected tower can keep the garrison supplied when the sappers are out.
-   margin+=ram?.045:.095;
+   margin+=ram?.075:.12;
   }
   // The south bank fire line is only useful as long as troops actually hold it.
   if(p.point==='ridge'&&at(a,g.point56))margin+=.08;
