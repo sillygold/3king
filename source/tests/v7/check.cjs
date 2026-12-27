@@ -103,3 +103,19 @@ for(let i=0;i<9;i++){
  A(s.cup7.done);A(!L.startCup(s,i))
 }
 console.log('PASS 9 tournaments and cooldown');
+const service=seed();
+doIt(service,'split',0,344);
+const start=L.sum(service.legion.units,'xp');
+function advance(v,n){
+ v.turn+=Math.floor((v.phase+n)/3);
+ v.phase=(v.phase+n)%3;
+ L.after(v,{notes:[]},n);
+}
+advance(service,8);
+const resumed=store(service);
+advance(resumed,0);
+A.equal(L.sum(resumed.legion.units,'xp'),start);
+advance(resumed,1);A.equal(L.sum(resumed.legion.units,'xp'),start+32);
+resumed.unit.food=0;advance(resumed,9);A.equal(L.sum(resumed.legion.units,'xp'),start+32);
+A.equal(resumed.legion.service,0);store(resumed);
+console.log('PASS garrison pool, split, zero time, reload and no rations');

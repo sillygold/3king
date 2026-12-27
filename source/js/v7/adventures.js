@@ -12,7 +12,7 @@ L.mission=(s,p)=>p?.id===0?0:p?.k===1?(G.H.council(s)?5:2):p?.k===3||s.path==='c
 L.jobEffect=(s,i,c)=>{
  const u=L.sync(s).units.find(x=>x.size);
  if(i===0)s.favor=C(s.favor+5);
- if(i===1&&u)L.earn(s,u,30,'선봉 발탁',c);
+ if(u)L.earn(s,u,i===1?30:18,i===1?'선봉 발탁':'군령 지원',c);
  if(i===2)s.realm.intel=T(s)+30;
  if(i===3){const f=L.work(s);f.craft=Math.min(5,f.craft+1)}
  if(i===5){

@@ -57,7 +57,7 @@ L.valid=s=>{
   if(!Array.isArray(w.legion7)||!w.grid||!w.legion7.every(r=>a.some(x=>x.id===r.id)&&w.grid.units[r.slot]&&!w.grid.units[r.slot].side&&nat(r.size,10000)&&nat(r.kills)))return false;
   if(w.grid.units.some(x=>x.det7&&(!Array.isArray(x.det7.traits)||!a.some(t=>t.id===x.det7.id&&t.spec===x.det7.spec&&t.name===x.det7.name&&t.flag===x.det7.flag))))return false
  }
- return nat(m.serial)&&nat(m.rev)&&nat(m.preset,7)&&Array.isArray(a)&&a.length<=8&&new Set(a.map(x=>x.id)).size===a.length&&
+ return nat(m.service??0,8)&&nat(m.serial)&&nat(m.rev)&&nat(m.preset,7)&&Array.isArray(a)&&a.length<=8&&new Set(a.map(x=>x.id)).size===a.length&&
  a.every(x=>nat(x.id,m.serial)&&x.id&&L.clean(x.name,14)&&nat(x.size,10000)&&nat(x.xp)&&nat(x.wars)&&nat(x.wins,x.wars)&&nat(x.merit)&&nat(x.trust,100)&&nat(x.skill,100)&&
  (x.spec===null||nat(x.spec,23)&&m.known.includes(x.spec))&&nat(x.role,9)&&nat(x.flag,5)&&[...G.troops,...G.specials.map(t=>t[0])].includes(x.base)&&
  (['직접','간부'].includes(x.lead)||Object.hasOwn(G.people,x.lead))&&Array.isArray(x.history)&&x.history.every(h=>typeof h==='string')&&typeof x.title==='string'&&Array.isArray(x.traits)&&x.traits.length<=3&&x.traits.every(t=>nat(t,11))&&x.marks&&typeof x.marks==='object')&&
@@ -70,6 +70,19 @@ L.after=(s,c,n)=>{
   if(!s.war&&n){
    for(const u of m.units)if(u.size&&T(s)-u.since>=9&&T(s)-(u.bondAt??u.since)>=9&&s.unit.food>=30){
     u.bondAt=T(s);u.trust=G.clamp(u.trust+1)
+   }
+  }
+  if(n&&!s.war&&!s.captive&&!s.end&&G.cap(s)&&s.unit.size&&s.unit.food>=20&&s.unit.morale>=20){
+   // One shared service award. Splitting or merging cannot multiply the pool.
+   m.service=(m.service||0)+n;
+   while(m.service>=9){
+    m.service-=9;
+    let total=s.unit.size,pool=32;
+    for(const u of m.units)if(u.size){
+     const gain=Math.round(pool*u.size/total);
+     L.earn(s,u,gain,'90일 주둔 근무',c);
+     pool-=gain;total-=u.size
+    }
    }
   }
   if(n&&!s.war&&!s.captive){
