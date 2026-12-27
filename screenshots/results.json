@@ -1,0 +1,1220 @@
+{
+ "logs": [
+  {
+   "width": 360,
+   "height": 560,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 560,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 640,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 360,
+   "height": 800,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 600,
+   "height": 800,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 800,
+   "height": 600,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1280,
+   "height": 720,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "home",
+   "title": "난세의 명장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "martial",
+   "title": "기술 수첩 · 무장",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "advisor",
+   "title": "기술 수첩 · 책사",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "book",
+   "title": "기술 수첩 · 지휘관",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "titles",
+   "title": "대표 위명",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "office",
+   "title": "군주의 특별 발탁",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "meeting",
+   "title": "군사 회의",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "ranks",
+   "title": "천하 명장 순위",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "rival",
+   "title": "답 없는 묘수",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "story",
+   "title": "백성의 영웅",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "skills",
+   "title": "영웅 기술 · 1턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "auto",
+   "title": "20일 활동 결과",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "training",
+   "title": "개인 수련",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "fight",
+   "title": "하비의 수문 · 교전 2/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  },
+  {
+   "width": 1920,
+   "height": 1080,
+   "id": "horizontal",
+   "title": "하비의 수문 · 교전 1/11턴",
+   "clip": false,
+   "missing": false,
+   "tiny": []
+  }
+ ],
+ "errors": []
+}
