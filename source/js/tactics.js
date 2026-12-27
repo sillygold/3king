@@ -407,6 +407,16 @@ function storyTurn(s,w,c,r){
   const ram=alive(w,w.defending?1:0).find(v=>v.ram53&&v.morale&&v.food&&dist(g,v.pos,g.point56)<=2);
   if(ram)g.wall=clamp(g.wall-10);
  }
+ if(!w.defending&&G.profile56(w)&&['h_yellow','h_gate'].includes(w.id)){
+  const guns=alive(w,0).find(v=>v.ram53&&v.food&&v.morale&&dist(g,v.pos,g.point56)<=3);
+  if(guns&&w.round<=6){
+   const fire=w.id==='h_yellow'?23:15;
+   g.wall=clamp(g.wall-fire);
+   const front=alive(w,1).filter(v=>dist(g,v.pos,g.point56)<=2);
+   for(const v of front){v.guard=false;v.fatigue=clamp(v.fatigue+fire);v.morale=clamp(v.morale-(w.id==='h_yellow'?7:4))}
+   if(!g.siege61){g.siege61=true;log('story','공성대의 엄호 사격 · 관문 수비대 피로 누적')}
+  }
+ }
  if(w.rules56&&w.op55?.id===5&&w.round===4){
   const chief=g.units[w.op55.actor];
   if(chief.size&&chief.morale){
@@ -437,7 +447,8 @@ function storyTurn(s,w,c,r){
    w.supply55=good?'적 보급로 차단':'아군 군량 소실';
    if(good)w.strategic55=true;
   }
-  const sheltered=firebreak&&!good;
+  const dispersed=g.effect==='산불'&&!defending&&(me.form===5||w.scout>=10&&G.effective(s,'int')>=60);
+  const sheltered=(firebreak||dispersed)&&!good;
   for(const v of alive(w,target)){
    v.morale=clamp(v.morale-(sheltered?4:13));
    if(g.effect==='오소')v.food=clamp(v.food-(good?52:43));else hit(s,v,Math.floor(v.size*(sheltered?.04:.12)));
@@ -450,7 +461,7 @@ function storyTurn(s,w,c,r){
   }
   if(g.effect==='화공')g.tiles[(g.n>>1)*g.n]=3;
   if(good){w.heroics+=7;if(w.defending&&siege(w))g.wall=clamp(g.wall+16)}
-  log('story',names[g.effect]+' · '+(sheltered?'고지에 모인 두 부대가 불길을 막아 피해 경감':good?'선제 대응으로 적군 타격':'대응이 늦어 아군 피해'));
+  log('story',names[g.effect]+' · '+(sheltered?dispersed?'산개·정찰로 불길 회피':'고지에 모인 두 부대가 불길을 막아 피해 경감':good?'선제 대응으로 적군 타격':'대응이 늦어 아군 피해'));
  }
  if(w.id==='h_zan'&&w.defending&&!alive(w,1).some(v=>v.ram53)&&!w.tunnel55){
   w.tunnel55=true;w.strategic55=true;w.heroics+=4;log('story','굴착대 격퇴 · 땅굴을 봉쇄했다')

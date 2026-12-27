@@ -52,6 +52,10 @@
   let margin=x.score-y.score+dir*(intact?p.wall*Math.min(1,g.wall/60):p.wall?-.09:0);
   if(p.point==='store')margin+=w.supply55==='적 보급로 차단'?.075:-.075;
   if(w.id==='h_zan'&&ram)margin-=dir*.105;
+  if(w.id==='h_zan'&&w.defending&&intact&&x.near&&x.ratio>=p.min){
+   // The protected tower can keep the garrison supplied when the sappers are out.
+   margin+=ram?.045:.095;
+  }
   // The south bank fire line is only useful as long as troops actually hold it.
   if(p.point==='ridge'&&at(a,g.point56))margin+=.08;
   if(p.point==='river')margin+=(a.some(v=>G.branch53(v)===6)-b.some(v=>G.branch53(v)===6))*.045;
