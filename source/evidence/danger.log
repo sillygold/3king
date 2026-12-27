@@ -1,2 +1,2 @@
-{"aggressive":false,"n":100,"alive":100,"duels":0,"captured":1455,"ends":{},"turns":36873,"loot":1172}
-{"aggressive":true,"n":100,"alive":48,"duels":1454,"captured":766,"ends":{"dead_wit":21,"dead_hp":15,"captivity":15,"loyal":1},"turns":23114,"loot":1488}
+{"aggressive":false,"n":100,"alive":100,"duels":0,"captured":1397,"ends":{},"turns":36791,"loot":2058}
+{"aggressive":true,"n":100,"alive":59,"duels":1538,"captured":808,"ends":{"dead_hp":13,"dead_wit":14,"captivity":14},"turns":25604,"loot":2253}
