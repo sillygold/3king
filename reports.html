@@ -1,120 +1,1564 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>천하통일 · V1.0 Web Final · V0.9.3 개발 보고서</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>영웅 성장 밸런스 · V1.0.1 개발 보고서</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.78 system-ui,sans-serif;color:#253932;background:#f7f4eb;word-break:keep-all;overflow-wrap:anywhere}header{color:#faf8ef;background:#153d36;padding:38px max(5vw,calc(50vw - 540px));border-bottom:4px solid #cda65f}header b{letter-spacing:.16em;color:#f0cd87;font-size:.86em}header h1{margin:10px 0;font:700 clamp(26px,5vw,44px)/1.3 serif}main{max-width:1140px;padding:22px;margin:auto}a{color:#176355;text-underline-offset:4px}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:6px}nav a,.back,header a{display:flex;align-items:center;min-height:46px;padding:9px 12px;background:#fffefa;text-decoration:none;border-radius:5px;line-height:1.45}header a{display:inline-flex;margin:10px 8px 0 0}nav a:hover,header a:hover{background:#fbdea1}article{border-top:1px solid #b6a680;margin:38px 0;scroll-margin-top:12px}article h1{font:700 1.75em/1.3 serif}article h2{font-size:1.18rem;margin:26px 0 8px;color:#815425}article p{margin:9px 0}li{margin:5px 0}ul,ol{padding-left:24px}.tbl,pre{max-width:100%;overflow:auto;background:#fffefa;margin:14px 0;border-radius:5px}table{width:100%;border-collapse:collapse;font-size:.91em;line-height:1.6}td,th{border-bottom:1px solid #ddd7c9;padding:9px 12px;text-align:left;min-width:78px;max-width:430px;white-space:nowrap}th{background:#225449;color:#fffdf5}tr:nth-child(even){background:#f3f3e9}pre{padding:18px}.back{width:fit-content;font-size:.9rem}small{color:#695e48}summary{cursor:pointer}@media(max-width:520px){main{padding:16px}body{font-size:15px}}@media print{header a,.back,nav{display:none}article{page-break-before:always}.tbl{overflow:visible}td,th{white-space:normal;min-width:0;font-size:9px;padding:3px}}
-</style></head><body><header id="top"><b>삼국지 생존기　/　V0.9.3</b><h1>천하통일 · V1.0 Web Final</h1>개발·검증 기록과 이식 안내<br>
-<a href="https://sillygold.github.io/3king/SamgukjiSurvival-v0.9.3-reports.zip" download>보고서 ZIP ↓</a><a href="https://sillygold.github.io/3king/SamgukjiSurvival-v0.9.3-source-lite.zip" download>V0.9.3 소스 ↓</a><a href="https://sillygold.github.io/3king/">게임 열기 ↗</a><a href="SamgukjiSurvival-v1.0-WebFinal-source.zip">최종 소스 ↓</a><a href="SamgukjiSurvival-v1.0-UnityMigration.zip">Unity 자료 ↓</a><a href="SamgukjiSurvival-v0.9.3-screenshots.zip">실행 화면 ↓</a></header><main><nav><a href="#r1">01　천하통일 · 웹 최종 개발 보고</a><a href="#r2">02　실행·저장·빌드 안내</a><a href="#r3">03　변경 기록</a><a href="#r4">04　알려진 한계와 미검증 항목</a><a href="#r5">05　최종 검사와 재현 방법</a><a href="#r6">06　실제 행동으로 성장한 36명의 결과</a><a href="#r7">07　왕위, 통일 조건과 최종 협상</a><a href="#r8">08　다중 전선과 도시 발전</a><a href="#r9">09　동맹군의 출진과 귀환</a><a href="#r10">10　위임 전투 및 기존 전투 회귀</a><a href="#r11">11　중요 안건함과 자동 생활</a><a href="#r12">12　엔딩 및 인생 기록</a><a href="#r13">13　통일 후의 자유 생활과 국가 계승</a><a href="#r14">14　저장 이전 및 복구</a><a href="#r15">15　모바일 화면과 무작위 조작</a><a href="#r16">16　V0.9.3 제작 기록</a><a href="#r17">17　최종 에셋 확인</a><a href="#r18">18　Unity 2D 이식 가이드</a></nav><p>넓은 표는 좌우로 밀어 볼 수 있습니다. 검증 자료에는 결말이 포함됩니다.</p><article id="r1"><small>01　FINAL-DEVELOPMENT-REPORT.md</small><h1 id="s1-천하통일--웹-최종-개발-보고">천하통일 · 웹 최종 개발 보고</h1>
-<p><strong>V1.0 Web Final</strong>　2026-12-28 UTC 빌드. 원본은 sillygold/3king의 V0.9.2 커밋 <code>7dfb8c182fd1c8c9510ebcb61a751c05f519b8cc</code>이다. 소스와 규칙 0.9.3, 웹 배포판 1.0이다. 아래 체크는 93절의 필수 경로가 작동한 범위를 뜻한다. 세부 확장 기능과 표본 제약은 별도로 공개한다.</p>
+</style></head><body><header id="top"><b>삼국지 생존기　/　V1.0.1</b><h1>영웅 성장 밸런스</h1>개발·검증 기록과 이식 안내<br>
+<a href="https://sillygold.github.io/3king/SamgukjiSurvival-v1.0.1-reports.zip" download>보고서 ZIP ↓</a><a href="https://sillygold.github.io/3king/">게임 열기 ↗</a><a href="SamgukjiSurvival-v1.0.1-WebFinal-source.zip">최종 소스 ↓</a><a href="SamgukjiSurvival-v1.0.1-UnityMigration.zip">Unity 자료 ↓</a></header><main><nav><a href="#r1">01　영웅 성장 밸런스 · V1.0.1</a><a href="#r2">02　성장 시뮬레이션 · V1.0.1</a><a href="#r3">03　V1.0 저장과 성장 방식 변경</a><a href="#r4">04　V1.0.1 회귀 검사</a><a href="#r5">05　변경 기록</a><a href="#r6">06　실행·저장·빌드 안내</a><a href="#r7">07　Unity 2D 이식 가이드</a><a href="#r8">08　V0.9.3 제작 기록</a><a href="#r9">09　최종 에셋 확인</a></nav><p>넓은 표는 좌우로 밀어 볼 수 있습니다. 수치 표는 장비를 제외한 기본 능력치입니다.</p><article id="r1"><small>01　GROWTH-BALANCE-REPORT.md</small><h1 id="s1-영웅-성장-밸런스--v101">영웅 성장 밸런스 · V1.0.1</h1>
+<p>새 인물의 추천 방식은 <strong>영웅 성장</strong>이다. 지력 60으로 출발한 16세 인물이 조조군에서 실제 행동을 선택한 비교에서 일반 수련의 평균은 20세에 86.00 → 69.86, 25세에 97.31 → 79.53이었다. 집중 수련은 20세 75.31, 25세 87.69였다. 수치는 장비를 뺀 기본 지력이다.</p>
+<h2 id="s1-무엇을-조정했나">무엇을 조정했나</h2>
+<p>영웅과 초고속은 같은 행동에서 같은 경험치를 받는다. 영웅은 표의 요구량만 다르다. 80을 넘으면 지도와 전공의 고정 보상 가치가 커진다. 90에서 한 단계에 710, 95에서 1,400, 98부터 2,450이 든다. 나이별 상한은 없다. 목표는 평균적인 성장 속도이며 개인별 보장 범위는 아니다.</p>
 <div class="tbl" tabindex="0"><table>
 <thead>
 <tr class="header">
-<th>필수 항목</th>
-<th>판정</th>
-<th>evidence 파일 또는 검사 기록</th>
+<th>현재 기본치</th>
+<th>V1.0 쾌속 = 초고속</th>
+<th>초기 제안</th>
+<th>영웅 확정</th>
+<th>확정 배율</th>
+<th>현실·구 일반</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>병사 성장과 건국</td>
-<td>테스트 통과</td>
-<td>natural93</td>
+<td>1–29</td>
+<td>15</td>
+<td>15</td>
+<td>15</td>
+<td>1.00</td>
+<td>20</td>
 </tr>
 <tr class="even">
-<td>위임 점령</td>
-<td>테스트 통과</td>
-<td>edges92, routes93, joint93</td>
+<td>30–39</td>
+<td>20</td>
+<td>20</td>
+<td>20</td>
+<td>1.00</td>
+<td>30</td>
 </tr>
 <tr class="odd">
-<td>통일 조건</td>
-<td>테스트 통과</td>
-<td>end93</td>
+<td>40–49</td>
+<td>30</td>
+<td>30</td>
+<td>30</td>
+<td>1.00</td>
+<td>50</td>
 </tr>
 <tr class="even">
-<td>엔딩 기록</td>
-<td>테스트 통과</td>
-<td>end93, tales93, browserFinal</td>
+<td>50–59</td>
+<td>45</td>
+<td>54</td>
+<td>54</td>
+<td>1.20</td>
+<td>80</td>
 </tr>
 <tr class="odd">
-<td>자유 진행</td>
-<td>테스트 통과</td>
-<td>peace93, browserFinal</td>
+<td>60–69</td>
+<td>65</td>
+<td>98</td>
+<td>195</td>
+<td>3.00</td>
+<td>130</td>
 </tr>
 <tr class="even">
-<td>계승</td>
-<td>테스트 통과</td>
-<td>check92, end93, browserFinal</td>
+<td>70–79</td>
+<td>90</td>
+<td>162</td>
+<td>350</td>
+<td>3.89</td>
+<td>300</td>
 </tr>
 <tr class="odd">
-<td>안건함</td>
-<td>테스트 통과</td>
-<td>agenda93, edges92, auto93</td>
+<td>80–84</td>
+<td>130</td>
+<td>299</td>
+<td>470</td>
+<td>3.62</td>
+<td>650</td>
 </tr>
 <tr class="even">
-<td>저장 검증</td>
-<td>테스트 통과</td>
-<td>safety93, browserFinal, lives93</td>
+<td>85–89</td>
+<td>180</td>
+<td>504</td>
+<td>570</td>
+<td>3.17</td>
+<td>650</td>
 </tr>
 <tr class="odd">
-<td>자산 검증</td>
-<td>테스트 통과</td>
-<td>world93, front93, joint93</td>
+<td>90–94</td>
+<td>300</td>
+<td>1050</td>
+<td>710</td>
+<td>2.37</td>
+<td>1300</td>
 </tr>
 <tr class="even">
-<td>성장 보존</td>
-<td>테스트 통과</td>
-<td>growth93, v092-growth</td>
+<td>95–97</td>
+<td>500</td>
+<td>2250</td>
+<td>1400</td>
+<td>2.80</td>
+<td>2500</td>
 </tr>
 <tr class="odd">
-<td>주요 회귀</td>
-<td>테스트 통과</td>
-<td>suite93, layout93, combat92, base, ops8, fuzz93</td>
-</tr>
-<tr class="even">
-<td>분리 빌드</td>
-<td>테스트 통과</td>
-<td>build.py</td>
-</tr>
-<tr class="odd">
-<td>이식 자료</td>
-<td>테스트 통과</td>
-<td>schema93, unity93</td>
-</tr>
-<tr class="even">
-<td>한계 문서화</td>
-<td>테스트 통과</td>
-<td>KNOWN-ISSUES.md</td>
+<td>98–99</td>
+<td>800</td>
+<td>4800</td>
+<td>2450</td>
+<td>3.06</td>
+<td>2500</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="s1-판본-식별">판본 식별</h2>
+<p>초기 제안은 정수 반올림했다. 기존 수련 모형에서 20세 평균이 일반 74.39, 집중 82.89까지 올라갔다. 60–84 구간을 더 늦추고, 90 이후에는 초기안의 과도한 누적 부담을 덜어 40세에도 전설적인 영웅이 될 수 있도록 했다. 80대에서 실제 소모량은 계속 증가한다. 희귀 지도와 전쟁 보상은 보존했다.</p>
+<h2 id="s1-경험치-계산">경험치 계산</h2>
 <ul>
-<li>V0.9.3 SHA-256　<code>d79d77c80c7171615fed6603e2a539b09af9c1753ca1a7c1b882ed51b3443e0c</code></li>
-<li>Web Final SHA-256　<code>2ed05ce1c1a7ad12d6b4b51302452d32b86eedf632377516bb0e77665594c701</code></li>
+<li><code>data/growth.js</code>의 <code>gain</code>과 <code>need</code>가 기준이다. 기본치 100이면 추가 경험치는 없고, 상승할 때 현재 구간 비용을 차감한 뒤 잔여분을 다음 구간으로 넘긴다. 100 도달 시 잔량은 0이다. 장비를 포함한 실전치는 100을 넘을 수 있다.</li>
+<li>영웅·초고속 수련의 기초 경험치는 13–24의 균등 정수에 70 미만 1.9, 70–79는 2, 80 이상 2.15를 곱한다. 방법 계수는 직접 1, 자동 혼자 0.9, 수련장 1.5다. 반복 수련 감점과 잠재력 초과 감점은 없다.</li>
+<li>다른 행동의 기초량은 <code>min(130, 입력값 × 계수)</code>다. 역사 1.6, 지도 1.8, 나머지는 입력 15 이상 1.55, 미만 1.15다. 전투와 사건 원래의 입력값은 바꾸지 않았다.</li>
+<li>수령량은 <code>max(1, round(기초량 × 방법 × 재능 × (1 + 보너스/100) × 연령))</code>이다. 기존 연령 계수는 30세 미만 1.1, 30–49세 1, 50–59세 0.95, 60세부터 무력 0.8과 기타 0.9다. 연령 계수는 상승을 봉쇄하지 않는다. 보너스에는 능력별 특성, 공통 특성, 고아 출신, 지력 서적, 지도 학습이 적용된다.</li>
+<li>현실과 구 일반은 V1.0의 <code>scale</code>, <code>tier52</code>, <code>ageRate</code>, 잠재력과 연속 수련 보정을 그대로 쓴다. <code>rate53</code>은 각각 0.75와 1이다. 자세한 분기는 이식 자료의 GameRules/Web/data/growth.js에서 확인할 수 있다.</li>
+<li><code>js/legend54.js</code>는 영웅·초고속 특별 지도의 기본치 직접 상승 보상을 2–5로 유지한다. 적용 직전 90 이상이면 +1이며 100을 넘지 않는다. 사건 ID 횟수와 선택 토큰으로 같은 보상 재사용을 막는다. 일반 사건이나 지도의 모든 선택에 이 보상이 붙지는 않는다.</li>
+<li>역사 장수, 가신, 자녀의 독립적인 경험치 및 교육식을 유지했다. 진급, 기술, 전용 장비, 관직의 해금 조건도 그대로다.</li>
 </ul>
-<h2 id="s1-기능별-범위">기능별 범위</h2>
+<h2 id="s1-결과를-읽을-때">결과를 읽을 때</h2>
+<p>통제된 혼합 일정은 일반과 집중 각각 8개 연령의 평균·중앙값이 목표에 들었다. 실제 세계 행동에서는 집중 수련의 23·28·30세 평균이 상단을 각각 0.47, 0.86, 0.33 넘었다. 구형 모형처럼 수련 외 경험치가 적으면 일반 성장도 더 느리다. 연령 제한이나 추가 획득량 감점은 적용하지 않았다. 자세한 분포와 일정은 GROWTH-SIMULATION-REPORT.md에 있다.</p>
+<a class="back" href="#top">↑ 목차</a></article><article id="r2"><small>02　GROWTH-SIMULATION-REPORT.md</small><h1 id="s2-성장-시뮬레이션--v101">성장 시뮬레이션 · V1.0.1</h1>
+<h2 id="s2-실제-게임-행동으로-비교한-지력">실제 게임 행동으로 비교한 지력</h2>
+<p>장비 효과를 제외했다. 194년 조조군, 16세 지력 60, 잠재력 75, 농민, 자립심, 평범한 재능으로 맞춘 뒤 실제 게임의 시간과 상태를 진행했다. V1.0 기본 쾌속과 V1.0.1 기본 영웅 각각 일반 36명, 집중 36명이다. 동일 시드와 행동 규칙을 사용했다. 결과에 따라 다음 행동이 달라질 수 있다.</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>나이</th>
+<th>수련</th>
+<th>목표</th>
+<th>V1.0 평균</th>
+<th>V1.0.1 평균</th>
+<th>중앙값</th>
+<th>최소</th>
+<th>최대</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>18</td>
+<td>일반</td>
+<td>64–67</td>
+<td>75.06</td>
+<td>64.83</td>
+<td>65</td>
+<td>64</td>
+<td>66</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>집중</td>
+<td>68–72</td>
+<td>83.25</td>
+<td>68.92</td>
+<td>69</td>
+<td>67</td>
+<td>70</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>일반</td>
+<td>68–72</td>
+<td>86.00</td>
+<td>69.86</td>
+<td>70</td>
+<td>69</td>
+<td>71</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>집중</td>
+<td>73–76</td>
+<td>93.42</td>
+<td>75.31</td>
+<td>75</td>
+<td>73</td>
+<td>77</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>일반</td>
+<td>74–78</td>
+<td>94.33</td>
+<td>75.72</td>
+<td>76</td>
+<td>74</td>
+<td>78</td>
+</tr>
+<tr class="even">
+<td>23</td>
+<td>집중</td>
+<td>79–83</td>
+<td>99.42</td>
+<td>83.47</td>
+<td>83</td>
+<td>81</td>
+<td>86</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>일반</td>
+<td>78–82</td>
+<td>97.31</td>
+<td>79.53</td>
+<td>80</td>
+<td>77</td>
+<td>82</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>집중</td>
+<td>84–88</td>
+<td>100.00</td>
+<td>87.69</td>
+<td>87.5</td>
+<td>85</td>
+<td>90</td>
+</tr>
+<tr class="odd">
+<td>28</td>
+<td>일반</td>
+<td>83–87</td>
+<td>99.81</td>
+<td>84.11</td>
+<td>84</td>
+<td>82</td>
+<td>86</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>집중</td>
+<td>89–92</td>
+<td>100.00</td>
+<td>92.86</td>
+<td>93</td>
+<td>91</td>
+<td>95</td>
+</tr>
+<tr class="odd">
+<td>30</td>
+<td>일반</td>
+<td>86–90</td>
+<td>100.00</td>
+<td>86.72</td>
+<td>87</td>
+<td>84</td>
+<td>89</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>집중</td>
+<td>92–95</td>
+<td>100.00</td>
+<td>95.33</td>
+<td>95</td>
+<td>94</td>
+<td>97</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>일반</td>
+<td>91–94</td>
+<td>100.00</td>
+<td>91.86</td>
+<td>92</td>
+<td>90</td>
+<td>94</td>
+</tr>
+<tr class="even">
+<td>35</td>
+<td>집중</td>
+<td>96–99</td>
+<td>100.00</td>
+<td>98.36</td>
+<td>98</td>
+<td>97</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>40</td>
+<td>일반</td>
+<td>94–97</td>
+<td>100.00</td>
+<td>95.33</td>
+<td>95</td>
+<td>94</td>
+<td>97</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>집중</td>
+<td>98–100</td>
+<td>100.00</td>
+<td>99.89</td>
+<td>100</td>
+<td>99</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p>일반은 수련 비중 15–25%, 집중은 40–60%를 균등 배정하고 누적 수련 횟수가 계획보다 적으면 지력을 수련했다. 필수 사건과 회복, 생활비 확보, 의뢰를 우선하고 남는 시간은 일·탐험·휴식에 사용했다. 수련 중 25% 확률로 수련장을 이용했다. 최대치 이후에는 수련을 멈춘다. 40세까지 실제 경과 시간 중 수련 비중은 V1.0 일반 9.50%, 집중 14.61%, V1.0.1 일반 20.05%, 집중 44.89%였다. 특정 플레이 방식을 재현한 결과다. 모든 출신이나 재능에 대한 추정치는 아니다.</p>
+<h2 id="s2-경험치-모형에서의-연령별-분포">경험치 모형에서의 연령별 분포</h2>
+<p>기존 <code>growth55.cjs</code>는 구 성장 방식 3종, 초기치 6종, 재능 2종, 활동 6종, 시드 36종으로 구성된 7,776경로다. 두 버전에서 같은 결과를 확인했다. 이 검사의 원래 연령과 분위수는 그대로 보존했다.</p>
+<p>새 검사는 별도로 영웅·초고속·현실·구 일반 4종 × 6유형 × 9일정 × 36시드 = 7,776경로다. 16세, 기본치 60, 평범한 재능, 농민, 잠재력 75, 초기 경험치 0에서 시작한다. 10일씩 864회 진행하고 매년 36번째 처리 후의 값을 쓴다. 난수는 55400–55435를 시작값으로 쓰는 32비트 선형 합동식이다. 중앙값은 정렬 후 가운데 두 값의 평균이다.</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>나이</th>
+<th>수련</th>
+<th>목표</th>
+<th>평균</th>
+<th>중앙값</th>
+<th>최소</th>
+<th>최대</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>18</td>
+<td>일반</td>
+<td>64–67</td>
+<td>65.31</td>
+<td>65</td>
+<td>64</td>
+<td>67</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>집중</td>
+<td>68–72</td>
+<td>69.08</td>
+<td>69</td>
+<td>67</td>
+<td>70</td>
+</tr>
+<tr class="odd">
+<td>20</td>
+<td>일반</td>
+<td>68–72</td>
+<td>70.58</td>
+<td>71</td>
+<td>68</td>
+<td>72</td>
+</tr>
+<tr class="even">
+<td>20</td>
+<td>집중</td>
+<td>73–76</td>
+<td>74.81</td>
+<td>75</td>
+<td>73</td>
+<td>76</td>
+</tr>
+<tr class="odd">
+<td>23</td>
+<td>일반</td>
+<td>74–78</td>
+<td>76.17</td>
+<td>76</td>
+<td>74</td>
+<td>78</td>
+</tr>
+<tr class="even">
+<td>23</td>
+<td>집중</td>
+<td>79–83</td>
+<td>82.64</td>
+<td>83</td>
+<td>80</td>
+<td>85</td>
+</tr>
+<tr class="odd">
+<td>25</td>
+<td>일반</td>
+<td>78–82</td>
+<td>79.78</td>
+<td>80</td>
+<td>77</td>
+<td>82</td>
+</tr>
+<tr class="even">
+<td>25</td>
+<td>집중</td>
+<td>84–88</td>
+<td>86.86</td>
+<td>87</td>
+<td>84</td>
+<td>89</td>
+</tr>
+<tr class="odd">
+<td>28</td>
+<td>일반</td>
+<td>83–87</td>
+<td>84.14</td>
+<td>84</td>
+<td>82</td>
+<td>86</td>
+</tr>
+<tr class="even">
+<td>28</td>
+<td>집중</td>
+<td>89–92</td>
+<td>91.83</td>
+<td>92</td>
+<td>89</td>
+<td>94</td>
+</tr>
+<tr class="odd">
+<td>30</td>
+<td>일반</td>
+<td>86–90</td>
+<td>86.75</td>
+<td>87</td>
+<td>85</td>
+<td>89</td>
+</tr>
+<tr class="even">
+<td>30</td>
+<td>집중</td>
+<td>92–95</td>
+<td>94.53</td>
+<td>95</td>
+<td>92</td>
+<td>96</td>
+</tr>
+<tr class="odd">
+<td>35</td>
+<td>일반</td>
+<td>91–94</td>
+<td>91.47</td>
+<td>91.5</td>
+<td>90</td>
+<td>94</td>
+</tr>
+<tr class="even">
+<td>35</td>
+<td>집중</td>
+<td>96–99</td>
+<td>97.97</td>
+<td>98</td>
+<td>97</td>
+<td>99</td>
+</tr>
+<tr class="odd">
+<td>40</td>
+<td>일반</td>
+<td>94–97</td>
+<td>95.08</td>
+<td>95</td>
+<td>93</td>
+<td>96</td>
+</tr>
+<tr class="even">
+<td>40</td>
+<td>집중</td>
+<td>98–100</td>
+<td>99.67</td>
+<td>100</td>
+<td>99</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
 <ul>
-<li><strong>구현 완료 및 테스트 통과</strong>　단일 오프라인 실행, 보류와 긴급 정지, 승인 경로별 군단 이동, 위임 점령, 접경 원군과 귀환, 통일 조건, 즉위 및 자유 생활, 자녀 계승 경로, 이전 저장 복구와 보관함, 정적 JSON 생성.</li>
-<li><strong>부분 구현</strong>　기존 모듈별 안건 처리 방식, 도독의 제한된 후속 작전, 동맹 지원의 작전 유형, 장수 은퇴와 왕조 보관. 60개 단편은 별도 ID와 선택 효과를 가지며 10편은 각 3단계다. 일부 후속 선택과 표현은 공유한다.</li>
-<li><strong>추가 수정 필요</strong>　일부 장수의 기존 정지 설정과 생존 전술의 낮은 공격 승률. 대규모 회귀 수치와 실제 게임 경로는 FINAL-TEST-REPORT와 NATURAL-LIFE-PROGRESSION-REPORT에 구분했다.</li>
-<li><strong>미구현 및 미검증</strong>　위임 전투의 실시간 관전, 무제한 왕조 보관, 모든 인생 5,000명의 검증, 폴드8 실기기 및 Unity 실행. 권리 확인은 파일과 제작 기록을 대상으로 했다. 법률 의견은 포함하지 않는다.</li>
+<li>일반·집중은 같은 수련 비중과 수련장 비율을 쓴다. 24번째 수련에 성실 특성을 부여한다. 이동·휴식으로 전체의 25%를 비우고, 수련을 제외한 남은 시간에 25% 확률로 군령 경험치 22, 25% 확률로 생업 9–17을 주력 능력치에 입력한다. 나머지는 주력치 보상이 없다. 자동은 혼자 수련할 때만 효율 90%다.</li>
+<li>전쟁 일정은 같은 일반 수련과 이동·휴식 이외에 33% 확률로 30–54 사이의 6 단위 보상, 그 외 12를 입력한다. 역사 보정 확률은 8%다. 임의 전투의 실제 승률을 예측하지 않는다.</li>
+<li>특별 사건과 명장 지도 일정은 1년 후부터 3년 간격으로 해당 능력에 맞는 일회성 카드의 성공을 가정한다. 서로 다른 ID만 사용한다. 그 외 활동의 절반은 사건 12·20 또는 지도 13–24다. 이 모형은 보상의 가치를 비교한다. 방문 확률이나 실제 자격을 추정하지 않는다.</li>
+<li>기존 일반·집중은 <code>growth55</code>의 틈틈이·집중 일정처럼 수련 외 시간의 21%만 8–20의 부수 경험치를 주고 별도 특성을 부여하지 않는다. 일반 25세 평균 75.36로 목표보다 낮다. 초기 배율 검토도 이 조건으로 했다.</li>
+<li>무장·책사·지휘관·문관·인덕은 각각 무력·지력·통솔·정치·매력 하나에 집중한다. 동일 재능과 동일 입력을 쓰면 같은 결과가 나올 수 있다. 만능은 경험치를 받는 활동마다 다섯 능력을 순환한다. 이때만 인물별 다섯 기본치의 평균을 쓰므로 단일 주력치 목표와 직접 비교하지 않는다.</li>
 </ul>
-<p>게임은 외부 통신 없이 실행된다. JS 규칙과 데이터, 실행 예제, 검사 원자료는 소스 ZIP에 수록했다. 에셋과 잔여 범위는 FINAL-ASSET-AUDIT 및 KNOWN-ISSUES를 참고한다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r2"><small>02　README.md</small><h1 id="s2-삼국지-생존기--난세의-인생--천하통일">삼국지 생존기 · 난세의 인생 — 천하통일</h1>
-<p><a href="https://sillygold.github.io/3king/">웹에서 시작</a> · <a href="https://sillygold.github.io/3king/reports.html">개발 보고서</a> · <a href="KNOWN-ISSUES.md">현재 알려진 한계</a></p>
-<p>군령과 수련으로 공적을 쌓고 가신을 모아 태수와 도독에 도전하세요. 재야에서 시작해 나라를 세울 수도 있습니다. 본진의 <strong>안건함</strong>에서 목표와 미룬 이야기를 확인하고 <strong>시간 진행</strong>에서 정지 조건을 선택합니다. 군주는 안건함의 전선 지도에서 군단별 목표를 승인하고 <strong>통일 진행</strong>에서 남은 도시와 세력을 확인할 수 있습니다. 통일 이후에도 계속 플레이할 수 있습니다.</p>
-<h2 id="s2-저장과-실행">저장과 실행</h2>
-<p><code>SamgukjiSurvival-v1.0-WebFinal.html</code> 한 파일로 실행할 수 있습니다. 브라우저에 따라 file 주소의 저장이 제한됩니다. 온라인판과 로컬 파일의 저장 공간은 다릅니다. 옮기기 전에는 저장 관리에서 내보내고 다른 위치의 빈 슬롯에 가져오세요. 브라우저 데이터 삭제와 시크릿 창 종료 시 로컬 기록이 사라질 수 있습니다. 플레이에 외부 서버와 계정이 필요하지 않습니다.</p>
-<h2 id="s2-빌드">빌드</h2>
-<p>소스 압축파일을 풀고 루트에서 Python 3와 Node.js로 아래 순서대로 실행합니다.</p>
-<div class="sourceCode" id="s2-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="s2-cb1-1"><a href="#s2-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> build.py</span>
-<span id="s2-cb1-2"><a href="#s2-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/v93/gates.py</span>
-<span id="s2-cb1-3"><a href="#s2-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> build.py <span class="at">--web-final</span></span></code></pre></div>
-<p>첫 명령은 V0.9.3과 <code>dist/index.html</code>을 만듭니다. 마지막 명령은 보관된 증거와 후보 해시가 일치해야 최종 파일을 만듭니다. 저장된 검사 판정은 신규 시뮬레이션을 대신하지 않습니다. 소스 변경 후에는 해당 검사를 다시 실행해야 합니다. 템플릿은 <code>index.html</code>, 규칙은 <code>js/</code>, 콘텐츠는 <code>data/</code>, 화면은 <code>css/</code>에 있습니다.</p>
-<p><code>tests/v93/</code>의 Node 검사 파일은 루트에서 실행합니다. 웹 화면 검사에는 playwright-core와 Chromium이 필요하며 CHROME으로 실행 파일을 정합니다. 자료 내보내기는 <code>mkdir -p logs</code>, <code>node tests/v93/export.cjs</code>, <code>python tests/v93/migrate.py</code>, <code>python tests/v93/schema.py</code> 순서입니다. 스키마 검사는 jsonschema를 사용합니다. 보관된 결과로 보고서를 다시 만들 때는 <code>python tests/v93/report.py</code>와 Pandoc을 사용하는 <code>python tests/v93/reader.py</code>를 실행합니다. <code>python release.py</code>는 소스와 문서, 존재하는 이식 폴더 및 캡처를 묶습니다.</p>
-<p>웹판 이후 개발 기준은 V1.0 Web Final이며 데이터와 저장 호환 기준은 0.9.3입니다. C# 이식 순서와 한계는 UNITY-MIGRATION-GUIDE.md를 참고하세요.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r3"><small>03　CHANGELOG.md</small><h1 id="s3-변경-기록">변경 기록</h1>
-<h2 id="s3-2026-12-28--v10-web-final">2026-12-28 · V1.0 Web Final</h2>
+<p>원자료는 <code>evidence/career100.json</code>, <code>career101.json</code>, <code>growth100.json</code>, <code>growth101.json</code>, <code>pilot101.json</code>, <code>paths101.json</code>과 <code>sim101.json</code>이다. 마지막 두 파일은 id로 결합할 수 있다.</p>
+<h3 id="s2-동일한-구형-일정의-단계별-평균">동일한 구형 일정의 단계별 평균</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>경로</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V1.0 일반</td>
+<td>71.97</td>
+<td>81.39</td>
+<td>89.81</td>
+<td>93.14</td>
+<td>96.56</td>
+<td>98.11</td>
+<td>99.89</td>
+<td>100.00</td>
+</tr>
+<tr class="even">
+<td>V1.0 집중</td>
+<td>81.33</td>
+<td>91.58</td>
+<td>97.94</td>
+<td>99.78</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>100.00</td>
+</tr>
+<tr class="odd">
+<td>초기 배율 일반</td>
+<td>68.25</td>
+<td>74.39</td>
+<td>81.50</td>
+<td>84.36</td>
+<td>87.42</td>
+<td>89.19</td>
+<td>91.61</td>
+<td>93.58</td>
+</tr>
+<tr class="even">
+<td>초기 배율 집중</td>
+<td>74.44</td>
+<td>82.89</td>
+<td>89.00</td>
+<td>91.22</td>
+<td>93.86</td>
+<td>95.11</td>
+<td>97.11</td>
+<td>98.22</td>
+</tr>
+<tr class="odd">
+<td>확정 일반</td>
+<td>63.89</td>
+<td>68.39</td>
+<td>72.81</td>
+<td>75.36</td>
+<td>79.19</td>
+<td>81.44</td>
+<td>85.75</td>
+<td>89.47</td>
+</tr>
+<tr class="even">
+<td>확정 집중</td>
+<td>68.36</td>
+<td>74.06</td>
+<td>81.19</td>
+<td>85.17</td>
+<td>90.03</td>
+<td>92.72</td>
+<td>96.81</td>
+<td>98.78</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2-혼합-일정의-모드별-평균">혼합 일정의 모드별 평균</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>경로</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>영웅 일반</td>
+<td>65.31</td>
+<td>70.58</td>
+<td>76.17</td>
+<td>79.78</td>
+<td>84.14</td>
+<td>86.75</td>
+<td>91.47</td>
+<td>95.08</td>
+</tr>
+<tr class="even">
+<td>영웅 집중</td>
+<td>69.08</td>
+<td>74.81</td>
+<td>82.64</td>
+<td>86.86</td>
+<td>91.83</td>
+<td>94.53</td>
+<td>97.97</td>
+<td>99.67</td>
+</tr>
+<tr class="odd">
+<td>초고속 일반</td>
+<td>75.00</td>
+<td>85.64</td>
+<td>93.86</td>
+<td>96.94</td>
+<td>99.61</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>100.00</td>
+</tr>
+<tr class="even">
+<td>초고속 집중</td>
+<td>82.47</td>
+<td>92.64</td>
+<td>98.94</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>100.00</td>
+<td>100.00</td>
+</tr>
+<tr class="odd">
+<td>구 일반 일반</td>
+<td>66.25</td>
+<td>71.22</td>
+<td>74.31</td>
+<td>76.11</td>
+<td>77.97</td>
+<td>79.19</td>
+<td>80.14</td>
+<td>81.03</td>
+</tr>
+<tr class="even">
+<td>구 일반 집중</td>
+<td>68.97</td>
+<td>73.69</td>
+<td>77.78</td>
+<td>79.86</td>
+<td>81.11</td>
+<td>81.81</td>
+<td>83.08</td>
+<td>84.39</td>
+</tr>
+<tr class="odd">
+<td>현실 일반</td>
+<td>64.53</td>
+<td>69.58</td>
+<td>72.28</td>
+<td>73.94</td>
+<td>75.53</td>
+<td>76.47</td>
+<td>78.03</td>
+<td>79.47</td>
+</tr>
+<tr class="even">
+<td>현실 집중</td>
+<td>66.53</td>
+<td>71.64</td>
+<td>75.28</td>
+<td>77.25</td>
+<td>79.33</td>
+<td>80.17</td>
+<td>81.08</td>
+<td>82.00</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2-영웅-성장-6유형-상세">영웅 성장 6유형 상세</h2>
+<p>각 칸은 <strong>평균 / 중앙값 / 최소–최대</strong> 순서다. 모든 칸의 표본은 36명이다. 전체 모드별 세부 분포는 Unity의 growth-simulation.json에도 수록했다.</p>
+<h3 id="s2-무장형">무장형</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>일정</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>일반</td>
+<td>65.31 / 65 / 64–67</td>
+<td>70.58 / 71 / 68–72</td>
+<td>76.17 / 76 / 74–78</td>
+<td>79.78 / 80 / 77–82</td>
+<td>84.14 / 84 / 82–86</td>
+<td>86.75 / 87 / 85–89</td>
+<td>91.47 / 91.5 / 90–94</td>
+<td>95.08 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>집중</td>
+<td>69.08 / 69 / 67–70</td>
+<td>74.81 / 75 / 73–76</td>
+<td>82.64 / 83 / 80–85</td>
+<td>86.86 / 87 / 84–89</td>
+<td>91.83 / 92 / 89–94</td>
+<td>94.53 / 95 / 92–96</td>
+<td>97.97 / 98 / 97–99</td>
+<td>99.67 / 100 / 99–100</td>
+</tr>
+<tr class="odd">
+<td>자동 일반</td>
+<td>65.19 / 65 / 64–66</td>
+<td>70.44 / 70 / 68–72</td>
+<td>75.75 / 76 / 74–78</td>
+<td>79.36 / 79 / 77–81</td>
+<td>83.69 / 84 / 82–86</td>
+<td>86.03 / 86 / 84–88</td>
+<td>91.06 / 91 / 89–93</td>
+<td>94.64 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>자동 집중</td>
+<td>68.47 / 68.5 / 67–70</td>
+<td>74.17 / 74 / 73–76</td>
+<td>81.75 / 82 / 80–84</td>
+<td>85.89 / 86 / 83–88</td>
+<td>90.81 / 91 / 88–93</td>
+<td>93.61 / 94 / 91–95</td>
+<td>97.25 / 97 / 96–98</td>
+<td>99.22 / 99 / 98–100</td>
+</tr>
+<tr class="odd">
+<td>전쟁</td>
+<td>69.36 / 70 / 67–70</td>
+<td>75.22 / 75 / 74–77</td>
+<td>83.33 / 83 / 82–85</td>
+<td>87.36 / 87 / 86–89</td>
+<td>92.44 / 92 / 91–95</td>
+<td>95.17 / 95 / 94–96</td>
+<td>98.17 / 98 / 98–99</td>
+<td>100.00 / 100 / 100–100</td>
+</tr>
+<tr class="even">
+<td>특별 사건</td>
+<td>65.78 / 66 / 64–67</td>
+<td>70.50 / 71 / 69–71</td>
+<td>77.86 / 78 / 75–80</td>
+<td>83.33 / 83 / 81–85</td>
+<td>87.75 / 88 / 86–90</td>
+<td>90.61 / 91 / 88–93</td>
+<td>94.89 / 95 / 93–97</td>
+<td>98.44 / 98 / 97–100</td>
+</tr>
+<tr class="odd">
+<td>명장 지도</td>
+<td>69.78 / 70 / 68–71</td>
+<td>73.81 / 74 / 72–75</td>
+<td>82.86 / 83 / 80–85</td>
+<td>89.22 / 89 / 86–92</td>
+<td>93.78 / 94 / 91–95</td>
+<td>95.19 / 95 / 93–97</td>
+<td>97.67 / 98 / 96–99</td>
+<td>99.03 / 99 / 98–100</td>
+</tr>
+<tr class="even">
+<td>기존 일반</td>
+<td>63.89 / 64 / 63–65</td>
+<td>68.39 / 69 / 66–70</td>
+<td>72.81 / 73 / 71–75</td>
+<td>75.36 / 75 / 73–78</td>
+<td>79.19 / 79.5 / 76–83</td>
+<td>81.44 / 82 / 78–85</td>
+<td>85.75 / 86 / 82–89</td>
+<td>89.47 / 90 / 86–92</td>
+</tr>
+<tr class="odd">
+<td>기존 집중</td>
+<td>68.36 / 68.5 / 66–70</td>
+<td>74.06 / 74 / 72–76</td>
+<td>81.19 / 81 / 78–84</td>
+<td>85.17 / 85 / 82–88</td>
+<td>90.03 / 90 / 87–93</td>
+<td>92.72 / 93 / 90–95</td>
+<td>96.81 / 97 / 95–99</td>
+<td>98.78 / 99 / 97–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2-책사형">책사형</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>일정</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>일반</td>
+<td>65.31 / 65 / 64–67</td>
+<td>70.58 / 71 / 68–72</td>
+<td>76.17 / 76 / 74–78</td>
+<td>79.78 / 80 / 77–82</td>
+<td>84.14 / 84 / 82–86</td>
+<td>86.75 / 87 / 85–89</td>
+<td>91.47 / 91.5 / 90–94</td>
+<td>95.08 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>집중</td>
+<td>69.08 / 69 / 67–70</td>
+<td>74.81 / 75 / 73–76</td>
+<td>82.64 / 83 / 80–85</td>
+<td>86.86 / 87 / 84–89</td>
+<td>91.83 / 92 / 89–94</td>
+<td>94.53 / 95 / 92–96</td>
+<td>97.97 / 98 / 97–99</td>
+<td>99.67 / 100 / 99–100</td>
+</tr>
+<tr class="odd">
+<td>자동 일반</td>
+<td>65.19 / 65 / 64–66</td>
+<td>70.44 / 70 / 68–72</td>
+<td>75.75 / 76 / 74–78</td>
+<td>79.36 / 79 / 77–81</td>
+<td>83.69 / 84 / 82–86</td>
+<td>86.03 / 86 / 84–88</td>
+<td>91.06 / 91 / 89–93</td>
+<td>94.64 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>자동 집중</td>
+<td>68.47 / 68.5 / 67–70</td>
+<td>74.17 / 74 / 73–76</td>
+<td>81.75 / 82 / 80–84</td>
+<td>85.89 / 86 / 83–88</td>
+<td>90.81 / 91 / 88–93</td>
+<td>93.61 / 94 / 91–95</td>
+<td>97.25 / 97 / 96–98</td>
+<td>99.22 / 99 / 98–100</td>
+</tr>
+<tr class="odd">
+<td>전쟁</td>
+<td>69.36 / 70 / 67–70</td>
+<td>75.22 / 75 / 74–77</td>
+<td>83.33 / 83 / 82–85</td>
+<td>87.36 / 87 / 86–89</td>
+<td>92.44 / 92 / 91–95</td>
+<td>95.17 / 95 / 94–96</td>
+<td>98.17 / 98 / 98–99</td>
+<td>100.00 / 100 / 100–100</td>
+</tr>
+<tr class="even">
+<td>특별 사건</td>
+<td>67.78 / 68 / 66–69</td>
+<td>71.67 / 72 / 70–73</td>
+<td>78.94 / 79 / 77–80</td>
+<td>83.92 / 84 / 81–86</td>
+<td>89.53 / 89 / 87–92</td>
+<td>92.53 / 92 / 90–95</td>
+<td>96.28 / 96 / 95–98</td>
+<td>97.72 / 98 / 96–99</td>
+</tr>
+<tr class="odd">
+<td>명장 지도</td>
+<td>69.78 / 70 / 68–71</td>
+<td>73.81 / 74 / 72–75</td>
+<td>82.86 / 83 / 80–85</td>
+<td>89.22 / 89 / 86–92</td>
+<td>93.78 / 94 / 91–95</td>
+<td>96.03 / 96 / 94–98</td>
+<td>98.89 / 99 / 98–100</td>
+<td>99.86 / 100 / 99–100</td>
+</tr>
+<tr class="even">
+<td>기존 일반</td>
+<td>63.89 / 64 / 63–65</td>
+<td>68.39 / 69 / 66–70</td>
+<td>72.81 / 73 / 71–75</td>
+<td>75.36 / 75 / 73–78</td>
+<td>79.19 / 79.5 / 76–83</td>
+<td>81.44 / 82 / 78–85</td>
+<td>85.75 / 86 / 82–89</td>
+<td>89.47 / 90 / 86–92</td>
+</tr>
+<tr class="odd">
+<td>기존 집중</td>
+<td>68.36 / 68.5 / 66–70</td>
+<td>74.06 / 74 / 72–76</td>
+<td>81.19 / 81 / 78–84</td>
+<td>85.17 / 85 / 82–88</td>
+<td>90.03 / 90 / 87–93</td>
+<td>92.72 / 93 / 90–95</td>
+<td>96.81 / 97 / 95–99</td>
+<td>98.78 / 99 / 97–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2-지휘관형">지휘관형</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>일정</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>일반</td>
+<td>65.31 / 65 / 64–67</td>
+<td>70.58 / 71 / 68–72</td>
+<td>76.17 / 76 / 74–78</td>
+<td>79.78 / 80 / 77–82</td>
+<td>84.14 / 84 / 82–86</td>
+<td>86.75 / 87 / 85–89</td>
+<td>91.47 / 91.5 / 90–94</td>
+<td>95.08 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>집중</td>
+<td>69.08 / 69 / 67–70</td>
+<td>74.81 / 75 / 73–76</td>
+<td>82.64 / 83 / 80–85</td>
+<td>86.86 / 87 / 84–89</td>
+<td>91.83 / 92 / 89–94</td>
+<td>94.53 / 95 / 92–96</td>
+<td>97.97 / 98 / 97–99</td>
+<td>99.67 / 100 / 99–100</td>
+</tr>
+<tr class="odd">
+<td>자동 일반</td>
+<td>65.19 / 65 / 64–66</td>
+<td>70.44 / 70 / 68–72</td>
+<td>75.75 / 76 / 74–78</td>
+<td>79.36 / 79 / 77–81</td>
+<td>83.69 / 84 / 82–86</td>
+<td>86.03 / 86 / 84–88</td>
+<td>91.06 / 91 / 89–93</td>
+<td>94.64 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>자동 집중</td>
+<td>68.47 / 68.5 / 67–70</td>
+<td>74.17 / 74 / 73–76</td>
+<td>81.75 / 82 / 80–84</td>
+<td>85.89 / 86 / 83–88</td>
+<td>90.81 / 91 / 88–93</td>
+<td>93.61 / 94 / 91–95</td>
+<td>97.25 / 97 / 96–98</td>
+<td>99.22 / 99 / 98–100</td>
+</tr>
+<tr class="odd">
+<td>전쟁</td>
+<td>69.36 / 70 / 67–70</td>
+<td>75.22 / 75 / 74–77</td>
+<td>83.33 / 83 / 82–85</td>
+<td>87.36 / 87 / 86–89</td>
+<td>92.44 / 92 / 91–95</td>
+<td>95.17 / 95 / 94–96</td>
+<td>98.17 / 98 / 98–99</td>
+<td>100.00 / 100 / 100–100</td>
+</tr>
+<tr class="even">
+<td>특별 사건</td>
+<td>67.39 / 67 / 66–69</td>
+<td>71.36 / 71 / 70–72</td>
+<td>78.78 / 79 / 77–81</td>
+<td>83.78 / 84 / 81–86</td>
+<td>89.42 / 89 / 86–92</td>
+<td>92.58 / 92 / 90–95</td>
+<td>96.11 / 96 / 95–98</td>
+<td>98.42 / 98 / 97–100</td>
+</tr>
+<tr class="odd">
+<td>명장 지도</td>
+<td>69.78 / 70 / 68–71</td>
+<td>73.81 / 74 / 72–75</td>
+<td>82.86 / 83 / 80–85</td>
+<td>89.22 / 89 / 86–92</td>
+<td>93.78 / 94 / 91–95</td>
+<td>96.03 / 96 / 94–98</td>
+<td>98.89 / 99 / 98–100</td>
+<td>99.86 / 100 / 99–100</td>
+</tr>
+<tr class="even">
+<td>기존 일반</td>
+<td>63.89 / 64 / 63–65</td>
+<td>68.39 / 69 / 66–70</td>
+<td>72.81 / 73 / 71–75</td>
+<td>75.36 / 75 / 73–78</td>
+<td>79.19 / 79.5 / 76–83</td>
+<td>81.44 / 82 / 78–85</td>
+<td>85.75 / 86 / 82–89</td>
+<td>89.47 / 90 / 86–92</td>
+</tr>
+<tr class="odd">
+<td>기존 집중</td>
+<td>68.36 / 68.5 / 66–70</td>
+<td>74.06 / 74 / 72–76</td>
+<td>81.19 / 81 / 78–84</td>
+<td>85.17 / 85 / 82–88</td>
+<td>90.03 / 90 / 87–93</td>
+<td>92.72 / 93 / 90–95</td>
+<td>96.81 / 97 / 95–99</td>
+<td>98.78 / 99 / 97–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2-문관형">문관형</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>일정</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>일반</td>
+<td>65.31 / 65 / 64–67</td>
+<td>70.58 / 71 / 68–72</td>
+<td>76.17 / 76 / 74–78</td>
+<td>79.78 / 80 / 77–82</td>
+<td>84.14 / 84 / 82–86</td>
+<td>86.75 / 87 / 85–89</td>
+<td>91.47 / 91.5 / 90–94</td>
+<td>95.08 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>집중</td>
+<td>69.08 / 69 / 67–70</td>
+<td>74.81 / 75 / 73–76</td>
+<td>82.64 / 83 / 80–85</td>
+<td>86.86 / 87 / 84–89</td>
+<td>91.83 / 92 / 89–94</td>
+<td>94.53 / 95 / 92–96</td>
+<td>97.97 / 98 / 97–99</td>
+<td>99.67 / 100 / 99–100</td>
+</tr>
+<tr class="odd">
+<td>자동 일반</td>
+<td>65.19 / 65 / 64–66</td>
+<td>70.44 / 70 / 68–72</td>
+<td>75.75 / 76 / 74–78</td>
+<td>79.36 / 79 / 77–81</td>
+<td>83.69 / 84 / 82–86</td>
+<td>86.03 / 86 / 84–88</td>
+<td>91.06 / 91 / 89–93</td>
+<td>94.64 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>자동 집중</td>
+<td>68.47 / 68.5 / 67–70</td>
+<td>74.17 / 74 / 73–76</td>
+<td>81.75 / 82 / 80–84</td>
+<td>85.89 / 86 / 83–88</td>
+<td>90.81 / 91 / 88–93</td>
+<td>93.61 / 94 / 91–95</td>
+<td>97.25 / 97 / 96–98</td>
+<td>99.22 / 99 / 98–100</td>
+</tr>
+<tr class="odd">
+<td>전쟁</td>
+<td>69.36 / 70 / 67–70</td>
+<td>75.22 / 75 / 74–77</td>
+<td>83.33 / 83 / 82–85</td>
+<td>87.36 / 87 / 86–89</td>
+<td>92.44 / 92 / 91–95</td>
+<td>95.17 / 95 / 94–96</td>
+<td>98.17 / 98 / 98–99</td>
+<td>100.00 / 100 / 100–100</td>
+</tr>
+<tr class="even">
+<td>특별 사건</td>
+<td>67.39 / 67 / 66–69</td>
+<td>71.36 / 71 / 70–72</td>
+<td>78.78 / 79 / 77–81</td>
+<td>83.78 / 84 / 81–86</td>
+<td>89.42 / 89 / 86–92</td>
+<td>92.58 / 92 / 90–95</td>
+<td>95.53 / 96 / 94–97</td>
+<td>97.39 / 97.5 / 96–98</td>
+</tr>
+<tr class="odd">
+<td>명장 지도</td>
+<td>69.78 / 70 / 68–71</td>
+<td>73.81 / 74 / 72–75</td>
+<td>82.86 / 83 / 80–85</td>
+<td>89.22 / 89 / 86–92</td>
+<td>92.58 / 93 / 90–95</td>
+<td>94.36 / 95 / 92–96</td>
+<td>97.08 / 97 / 95–98</td>
+<td>98.67 / 99 / 97–100</td>
+</tr>
+<tr class="even">
+<td>기존 일반</td>
+<td>63.89 / 64 / 63–65</td>
+<td>68.39 / 69 / 66–70</td>
+<td>72.81 / 73 / 71–75</td>
+<td>75.36 / 75 / 73–78</td>
+<td>79.19 / 79.5 / 76–83</td>
+<td>81.44 / 82 / 78–85</td>
+<td>85.75 / 86 / 82–89</td>
+<td>89.47 / 90 / 86–92</td>
+</tr>
+<tr class="odd">
+<td>기존 집중</td>
+<td>68.36 / 68.5 / 66–70</td>
+<td>74.06 / 74 / 72–76</td>
+<td>81.19 / 81 / 78–84</td>
+<td>85.17 / 85 / 82–88</td>
+<td>90.03 / 90 / 87–93</td>
+<td>92.72 / 93 / 90–95</td>
+<td>96.81 / 97 / 95–99</td>
+<td>98.78 / 99 / 97–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2-인덕형">인덕형</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>일정</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>일반</td>
+<td>65.31 / 65 / 64–67</td>
+<td>70.58 / 71 / 68–72</td>
+<td>76.17 / 76 / 74–78</td>
+<td>79.78 / 80 / 77–82</td>
+<td>84.14 / 84 / 82–86</td>
+<td>86.75 / 87 / 85–89</td>
+<td>91.47 / 91.5 / 90–94</td>
+<td>95.08 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>집중</td>
+<td>69.08 / 69 / 67–70</td>
+<td>74.81 / 75 / 73–76</td>
+<td>82.64 / 83 / 80–85</td>
+<td>86.86 / 87 / 84–89</td>
+<td>91.83 / 92 / 89–94</td>
+<td>94.53 / 95 / 92–96</td>
+<td>97.97 / 98 / 97–99</td>
+<td>99.67 / 100 / 99–100</td>
+</tr>
+<tr class="odd">
+<td>자동 일반</td>
+<td>65.19 / 65 / 64–66</td>
+<td>70.44 / 70 / 68–72</td>
+<td>75.75 / 76 / 74–78</td>
+<td>79.36 / 79 / 77–81</td>
+<td>83.69 / 84 / 82–86</td>
+<td>86.03 / 86 / 84–88</td>
+<td>91.06 / 91 / 89–93</td>
+<td>94.64 / 95 / 93–96</td>
+</tr>
+<tr class="even">
+<td>자동 집중</td>
+<td>68.47 / 68.5 / 67–70</td>
+<td>74.17 / 74 / 73–76</td>
+<td>81.75 / 82 / 80–84</td>
+<td>85.89 / 86 / 83–88</td>
+<td>90.81 / 91 / 88–93</td>
+<td>93.61 / 94 / 91–95</td>
+<td>97.25 / 97 / 96–98</td>
+<td>99.22 / 99 / 98–100</td>
+</tr>
+<tr class="odd">
+<td>전쟁</td>
+<td>69.36 / 70 / 67–70</td>
+<td>75.22 / 75 / 74–77</td>
+<td>83.33 / 83 / 82–85</td>
+<td>87.36 / 87 / 86–89</td>
+<td>92.44 / 92 / 91–95</td>
+<td>95.17 / 95 / 94–96</td>
+<td>98.17 / 98 / 98–99</td>
+<td>100.00 / 100 / 100–100</td>
+</tr>
+<tr class="even">
+<td>특별 사건</td>
+<td>67.39 / 67 / 66–69</td>
+<td>71.36 / 71 / 70–72</td>
+<td>76.25 / 76 / 74–78</td>
+<td>79.39 / 79.5 / 77–81</td>
+<td>83.36 / 83 / 81–86</td>
+<td>85.67 / 86 / 83–88</td>
+<td>90.19 / 90 / 87–92</td>
+<td>93.86 / 94 / 91–96</td>
+</tr>
+<tr class="odd">
+<td>명장 지도</td>
+<td>69.78 / 70 / 68–71</td>
+<td>73.81 / 74 / 72–75</td>
+<td>80.06 / 80 / 78–82</td>
+<td>83.33 / 83 / 81–85</td>
+<td>87.72 / 88 / 85–90</td>
+<td>90.06 / 90 / 88–92</td>
+<td>94.58 / 95 / 92–96</td>
+<td>97.31 / 97 / 96–98</td>
+</tr>
+<tr class="even">
+<td>기존 일반</td>
+<td>63.89 / 64 / 63–65</td>
+<td>68.39 / 69 / 66–70</td>
+<td>72.81 / 73 / 71–75</td>
+<td>75.36 / 75 / 73–78</td>
+<td>79.19 / 79.5 / 76–83</td>
+<td>81.44 / 82 / 78–85</td>
+<td>85.75 / 86 / 82–89</td>
+<td>89.47 / 90 / 86–92</td>
+</tr>
+<tr class="odd">
+<td>기존 집중</td>
+<td>68.36 / 68.5 / 66–70</td>
+<td>74.06 / 74 / 72–76</td>
+<td>81.19 / 81 / 78–84</td>
+<td>85.17 / 85 / 82–88</td>
+<td>90.03 / 90 / 87–93</td>
+<td>92.72 / 93 / 90–95</td>
+<td>96.81 / 97 / 95–99</td>
+<td>98.78 / 99 / 97–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="s2-만능형">만능형</h3>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>일정</th>
+<th>18</th>
+<th>20</th>
+<th>23</th>
+<th>25</th>
+<th>28</th>
+<th>30</th>
+<th>35</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>일반</td>
+<td>60.76 / 60.8 / 60.2–61</td>
+<td>61.94 / 62 / 61.2–62.4</td>
+<td>63.85 / 63.8 / 63.2–64.6</td>
+<td>65.18 / 65.1 / 64.2–66</td>
+<td>67.13 / 67.1 / 66.2–68.4</td>
+<td>68.42 / 68.4 / 67.2–69.6</td>
+<td>70.58 / 70.6 / 70–71.4</td>
+<td>72.29 / 72.2 / 71.2–73.2</td>
+</tr>
+<tr class="even">
+<td>집중</td>
+<td>61.42 / 61.4 / 61–62</td>
+<td>63.34 / 63.4 / 62.8–64</td>
+<td>66.33 / 66.3 / 65.2–67.2</td>
+<td>68.32 / 68.4 / 67.2–69.4</td>
+<td>70.53 / 70.4 / 69.6–71.2</td>
+<td>71.71 / 71.8 / 70.6–72.6</td>
+<td>74.32 / 74.4 / 73.2–75.6</td>
+<td>76.96 / 77 / 75.4–78.6</td>
+</tr>
+<tr class="odd">
+<td>자동 일반</td>
+<td>60.68 / 60.6 / 60.2–61</td>
+<td>61.87 / 62 / 61–62.2</td>
+<td>63.69 / 63.7 / 63.2–64.2</td>
+<td>64.99 / 65 / 64–65.8</td>
+<td>66.88 / 67 / 66–67.8</td>
+<td>68.13 / 68.2 / 67–69.2</td>
+<td>70.32 / 70.2 / 69.8–71</td>
+<td>71.95 / 72 / 71–73</td>
+</tr>
+<tr class="even">
+<td>자동 집중</td>
+<td>61.28 / 61.2 / 60.8–62</td>
+<td>63.10 / 63.1 / 62.6–63.8</td>
+<td>65.91 / 65.9 / 65–66.8</td>
+<td>67.78 / 67.8 / 66.4–68.8</td>
+<td>70.14 / 70.2 / 69.2–71</td>
+<td>71.22 / 71.2 / 70.2–72.2</td>
+<td>73.71 / 73.7 / 72.6–75</td>
+<td>76.19 / 76.2 / 74.8–77.6</td>
+</tr>
+<tr class="odd">
+<td>전쟁</td>
+<td>61.45 / 61.5 / 61–62</td>
+<td>63.51 / 63.6 / 63–64.2</td>
+<td>66.82 / 66.8 / 66.2–67.6</td>
+<td>68.96 / 69 / 68–69.8</td>
+<td>71.07 / 71.1 / 70.4–72</td>
+<td>72.35 / 72.3 / 71.6–73.2</td>
+<td>75.13 / 75 / 74.4–76</td>
+<td>77.91 / 77.8 / 77.2–78.8</td>
+</tr>
+<tr class="even">
+<td>특별 사건</td>
+<td>61.09 / 61.2 / 60.4–61.6</td>
+<td>62.12 / 62.1 / 61.6–62.6</td>
+<td>64.24 / 64.2 / 63.6–65.2</td>
+<td>65.91 / 66 / 65–67</td>
+<td>68.03 / 68 / 67–69</td>
+<td>69.42 / 69.5 / 68.2–70.6</td>
+<td>71.72 / 71.8 / 70.6–72.8</td>
+<td>74.18 / 74.2 / 72.8–75.2</td>
+</tr>
+<tr class="odd">
+<td>명장 지도</td>
+<td>61.72 / 61.6 / 61.4–62</td>
+<td>62.91 / 63 / 62.4–63.4</td>
+<td>65.95 / 65.9 / 65.2–67.2</td>
+<td>68.04 / 68 / 67–69</td>
+<td>70.50 / 70.6 / 69.4–71.8</td>
+<td>72.19 / 72.2 / 70.6–73.4</td>
+<td>74.89 / 75 / 73.4–76</td>
+<td>78.09 / 78.2 / 76.2–79.4</td>
+</tr>
+<tr class="even">
+<td>기존 일반</td>
+<td>60.31 / 60.2 / 60–60.8</td>
+<td>61.28 / 61.2 / 60.8–62</td>
+<td>62.66 / 62.8 / 62–63.6</td>
+<td>63.59 / 63.6 / 62.6–64.6</td>
+<td>64.93 / 64.9 / 63.8–66.2</td>
+<td>65.84 / 65.8 / 64.4–67.4</td>
+<td>67.88 / 67.8 / 66.2–69.6</td>
+<td>69.66 / 69.8 / 67.8–70.8</td>
+</tr>
+<tr class="odd">
+<td>기존 집중</td>
+<td>61.21 / 61.2 / 61–61.8</td>
+<td>63.04 / 63 / 62.4–63.8</td>
+<td>65.71 / 65.8 / 64.6–66.8</td>
+<td>67.45 / 67.4 / 66–69.2</td>
+<td>69.78 / 69.8 / 68.2–71</td>
+<td>70.89 / 70.9 / 69.6–72.2</td>
+<td>73.25 / 73.2 / 71.6–75.2</td>
+<td>75.58 / 75.7 / 73.6–77.8</td>
+</tr>
+</tbody>
+</table></div>
+<a class="back" href="#top">↑ 목차</a></article><article id="r3"><small>03　SAVE-MIGRATION-REPORT.md</small><h1 id="s3-v10-저장과-성장-방식-변경">V1.0 저장과 성장 방식 변경</h1>
+<h2 id="s3-이용-방법">이용 방법</h2>
+<p>기존 슬롯을 이어서 연다. 본진의 <strong>설정 → 성장 방식</strong>에서 영웅 성장을 직접 선택하면 그 인물의 진행률을 환산해 저장한다. 취향에 따라 초고속이나 현실로 변경할 수 있다. V1.0 일반 성장으로 플레이하던 인물은 구 일반으로도 돌아갈 수 있다. 저장 공간이 부족해 기록할 수 없으면 설정 변경을 취소한다.</p>
+<p>새 게임의 추천값은 hero다. 타이틀 설정에서 지정한 기존 초고속·현실 선호는 유지된다. 저장 슬롯의 pace는 새 게임 설정과 별개다. 이전 슬롯의 fast는 V1.0 쾌속, real은 현실, normal은 구 일반이다. V1.0에서 pace가 생략된 슬롯은 기존처럼 fast로 해석한다. 0.5.3 이전의 구형 경험치 눈금은 종전 전환 절차를 거친다.</p>
+<h2 id="s3-반올림과-중복-방지">반올림과 중복 방지</h2>
+<p>현재 기존 요구량과 새 요구량이 다른지 능력별로 확인한다. 요구량이 같으면 변환이 필요 없다. 진척률 a/b를 새 눈금으로 옮길 때 <code>min(새 요구량 − 1, floor(a × 새 요구량 / b + 0.5))</code>를 쓴다. 정수 표시에서 최대 1 EXP 미만의 오차가 생긴다. 모드 변경만으로 다음 단계에 오르지 않는다. 기본치 100은 그대로다.</p>
+<p><code>state.fractions54[k]</code>에는 [기본치, 원래 경험치, 원래 요구량, 표시 경험치]를 기록한다. 기본치, 표시량과 환산 검증이 모두 맞을 때만 재사용한다. 다음 실제 경험치를 얻거나 직접 상승 보상·가문 계승이 발생하면 해당 기준을 지운다. <code>normal101</code>은 이전 일반 모드로 돌아갈 수 있는 선택 필드다. 저장 버전은 60을 유지하며 dataVersion은 1.0.1이다. V1.0이 기록한 0.9.3, 0.9.2와 기존 버전 변환도 지원한다.</p>
+<h2 id="s3-확인-결과">확인 결과</h2>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>기존 pace</th>
+<th>기본 지력</th>
+<th>실전</th>
+<th>기존 EXP</th>
+<th>영웅 EXP</th>
+<th>왕복 EXP</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>fast</td>
+<td>85</td>
+<td>91</td>
+<td>90</td>
+<td>285</td>
+<td>90</td>
+</tr>
+<tr class="even">
+<td>normal</td>
+<td>85</td>
+<td>91</td>
+<td>325</td>
+<td>285</td>
+<td>325</td>
+</tr>
+<tr class="odd">
+<td>real</td>
+<td>85</td>
+<td>91</td>
+<td>325</td>
+<td>285</td>
+<td>325</td>
+</tr>
+<tr class="even">
+<td>implicit</td>
+<td>85</td>
+<td>91</td>
+<td>90</td>
+<td>285</td>
+<td>90</td>
+</tr>
+</tbody>
+</table></div>
+<p>실제 V1.0 HTML에서 20세 지력 85, 오자병법 +2로 실전 91, 가신·도독·건국·출정 상태를 구성했다. 기존 상태 전체와 복원한 상태를 비교했다. 변경 후 새로 불러와 원래 방식으로 되돌리고 원정을 진행했다. 네 경우 모두 50%를 보존했다. 별도 가문·전선·통일 표본에서 저장 실패 취소와 복구, 가족 관계, 보유 자산과 능력치도 확인했다.</p>
+<p>1–100 전 구간과 네 모드에서 0, 절반, 상한 직전의 서로 다른 시작 경험치를 골라 11,920회 왕복했다. 획득 직후 1,192건을 추가 대조했다. 지력 99의 마지막 1 EXP에서 100으로 성장한 후 잔량 0, 장비 포함 105을 확인했다. 지도 선택 후 저장 복구와 같은 토큰의 재사용도 차단됐다.</p>
+<p>이전 버전에서 새 저장을 읽는 역호환은 보장하지 않는다. 기기나 브라우저, 파일 실행 경로를 바꾸기 전에 기존 슬롯을 파일로 내보내는 편이 안전하다. 실제 사용자 기기 저장은 열람하거나 수정하지 않았다.</p>
+<a class="back" href="#top">↑ 목차</a></article><article id="r4"><small>04　REGRESSION-REPORT.md</small><h1 id="s4-v101-회귀-검사">V1.0.1 회귀 검사</h1>
+<h2 id="s4-동일-입력-비교">동일 입력 비교</h2>
+<p><code>tests/fixtures/v100.html</code>은 기존 GitHub Pages 원본이다. 각 HTML의 인라인 규칙 53개를 Node.js로 읽어 같은 시드와 행동을 사용했다. 아래 세 쌍의 JSON을 바이트 단위로 대조했다. 성장은 기존 검사에서 출력하는 연령별 통계, 전투는 각 시도의 기록값을 비교했다.</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>대상</th>
+<th>버전별 수</th>
+<th>결과</th>
+<th>evidence 파일</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>기존 성장</td>
+<td>7,776</td>
+<td>일치</td>
+<td>growth100.json · growth101.json</td>
+</tr>
+<tr class="even">
+<td>역사 전투</td>
+<td>3,840</td>
+<td>일치</td>
+<td>battle100.json · battle101.json</td>
+</tr>
+<tr class="odd">
+<td>일반 작전</td>
+<td>1,440</td>
+<td>일치</td>
+<td>ops100.json · ops101.json</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>역사 전투는 8종 × 공수 2개 × 4성향 × 60판이다. 일반 작전은 12종 × 120판이다. 같은 초기 능력치에서 결과가 일치했다. 성장 차이로 다른 능력치로 참전하면 결과도 달라질 수 있다.</li>
+<li>영웅·초고속의 수령량과 V1.0 각 모드의 경험치를 100단계 × 4모드 × 5연령 × 6종 입력으로 대조했다. 수령량 12,000건이 같았다. 신규 영웅은 V1.0 쾌속에 대응시켰다. 성장 구간 돌파 판정은 각 방식 자체의 요구량을 쓴다.</li>
+<li>NPC 능력표 316건과 여포·관우·조운·제갈량·사마의의 개별 훈련 각 100회 결과를 대조했다. 가신 월별 훈련과 자녀의 18년 교육은 같은 초기 상태에서 4개 모드가 V1.0과 일치했다.</li>
+<li>여포의 특별 지도로 무력 80에서 82로 오른 직후 저장 복구, 같은 카드의 재실행과 토큰 재사용 차단을 확인했다. 장수 생존과 사망 판정 코드는 유지했다. danger의 120개월 위험 행동 검사에서 조심스러운 경로는 100명 모두 진행을 유지했다. 공격적인 경로는 100명 중 41명이 계속 플레이했고 42명은 사망, 17명은 포로 결말을 맞았다. 별도 의사 결정 규칙을 쓴 결과이므로 영웅 모드의 개인별 사망 확률로 해석하지 않는다.</li>
+</ul>
+<h2 id="s4-실제-행동으로-확인한-진입-시점">실제 행동으로 확인한 진입 시점</h2>
+<p>194년 조조군 24명, 공융군 6명, 재야 상인 6명으로 시작했다. 양쪽 기본 설정으로 동일한 36개 시드를 실행했다. 초기 능력치·재산·관직을 올려 주지 않았다. 한 경로에서 의사 결정 함수를 최대 1,200회 실행했다. 시간 단위는 1년 36순이다. 표는 관측한 인원과 그 인원의 <strong>시작 후 경과 연수 중앙값</strong>이다. 세력과 경로에 따라 건너뛰는 단계가 있다.</p>
+<div class="tbl" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>진입 항목</th>
+<th>V1.0 쾌속</th>
+<th>V1.0.1 영웅</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>첫 군사 계급 상승</td>
+<td>36명 · 0.42년</td>
+<td>36명 · 0.42년</td>
+</tr>
+<tr class="even">
+<td>첫 기술 조건</td>
+<td>36명 · 0.33년</td>
+<td>36명 · 0.49년</td>
+</tr>
+<tr class="odd">
+<td>특별 보직 신청 가능</td>
+<td>31명 · 2.47년</td>
+<td>24명 · 4.96년</td>
+</tr>
+<tr class="even">
+<td>특수 병종 접근</td>
+<td>35명 · 0.67년</td>
+<td>36명 · 0.82년</td>
+</tr>
+<tr class="odd">
+<td>정예병 이상 관측</td>
+<td>26명 · 2.75년</td>
+<td>26명 · 2.78년</td>
+</tr>
+<tr class="even">
+<td>전용 장비 제작 가능</td>
+<td>36명 · 5.26년</td>
+<td>34명 · 12.56년</td>
+</tr>
+<tr class="odd">
+<td>가신 합류</td>
+<td>36명 · 0.58년</td>
+<td>36명 · 0.61년</td>
+</tr>
+<tr class="even">
+<td>태수 임명</td>
+<td>27명 · 5.33년</td>
+<td>21명 · 8.92년</td>
+</tr>
+<tr class="odd">
+<td>도독 임명</td>
+<td>21명 · 6.11년</td>
+<td>5명 · 11.50년</td>
+</tr>
+<tr class="even">
+<td>독립·건국</td>
+<td>31명 · 5.83년</td>
+<td>26명 · 11.32년</td>
+</tr>
+</tbody>
+</table></div>
+<p>기술과 직책은 신청 또는 해금 조건을 확인한 시점이고, 태수·도독 및 건국은 실행된 시점이다. 병종은 군영이 있는 상태로 첫 전환 가능 여부를 확인했다. 정예병은 건국 전 임명 루틴이 관찰한 수다. 다른 조건을 거치지 않는 재야 경로도 집계에 포함했다. 시작부터 해금된 경우는 0년이다.</p>
+<p>1,200회 안에 V1.0은 건국 31명, 통일 8명, V1.0.1은 건국 26명, 통일 0명이다. <strong>진입과 통일이 늦어지는 경로가 있다.</strong> 같은 V1.0.1 시드 36개를 처음부터 2,400회 한도로 재실행했을 때 건국 36명, 통일 17명이었다. 별도 신규 인원으로 더하지 않았다. 이 결과는 특정 자동 선택 규칙에 의존하며 모든 플레이어가 이 시간 안에 통일한다는 뜻은 아니다. <code>natural100.json</code>, <code>natural101.json</code>, <code>extended101.json</code>에 개별 경로와 미달 조건을 담았다.</p>
+<h2 id="s4-주요-콘텐츠와-시스템">주요 콘텐츠와 시스템</h2>
+<ul>
+<li>기본 5능력 85, 군사 계급 인덱스 4, 공적 350, 명성 80, 신임 90, 전쟁 승리 3회, 재산 500과 분야별 전공을 갖춘 조조군 표본에서 특별 보직 11종 신청 가능, 1종 임명, 병종 24종 전환 자격, 전용 무기 제작과 장착, 가신 합류, 허창 태수와 도독, 도독 거병 및 복구를 나누어 확인했다. 실제 성장 검사와 구별한 조건 검사다.</li>
+<li>전용 제작은 주력 85·명성 15·공적 30·65냥 이상 및 안전한 상태 등이 필요하다. 태수의 기본 능력 기준은 정치 또는 통솔 75, 도독은 지력 또는 통솔 85다. 전공에 따른 태수 공적 완화와 도독 경험 대체 조건은 남아 있다. 상위 일부 기술과 대도독에는 여전히 높은 조건이 있다.</li>
+<li>영웅 기술 60종 중 전술 38종과 정책 22종의 실행·재사용·복구를 확인했다. 별도 38종 전술의 잘못된 대상과 7개 지역 선택도 검사했다. 병종 24종, 부대 분할·재편·손실 정산, 장비 80종과 강화 400단계, 전용 장비 제작, 개인 장비 보존도 통과했다.</li>
+<li>자동 진행 3,400회에서 경과 10일마다 저장하고 불러온 21,787회 모두 시간과 행정·국가 상태가 일치했다. 안건 50건과 저장 안전 검사 8건도 통과했다.</li>
+<li>임명·수송·도시 작전, 건국 6경로, 국가 관직 15종을 확인했다. 통일 직전 상태로 만든 별도 시나리오 100건에서 통일과 복구 후 재처리 차단을 검사했다. 다중 전선도 100건 진행했다. 이 수는 자연 성장 성공 인원과 분리했다.</li>
+<li>오프라인 Chromium 156.0.8078.79에서 360×560, 412×915, 915×412로 새 게임 기본값과 과거 3모드의 변경·새로고침·복귀를 확인했다. 별도로 통일·엔딩·계승을 클릭해 확인했다. 폴드8 실기기, 다른 모바일 브라우저 및 실제 Unity 실행은 미검증이다.</li>
+</ul>
+<h2 id="s4-검사-도구의-호환-수정">검사 도구의 호환 수정</h2>
+<ul>
+<li>before5의 선택적 V0.4.1 소스 재생성이 전역 SG를 바꾸는 현상을 두 HTML에서 재현했다. 현재 엔진을 필요한 시점에 불러오도록 고친 뒤 기존 전투 저장, 전투 진행, 재저장 검사를 모두 통과했다.</li>
+<li>V0.5.6 저장에 V0.8부터 추가되는 개별 장비 armory8 때문에 구 검사에서 변경으로 판단했다. 이 항목은 V1.0의 동일 변환 결과와 비교하고, 원래 상태 전체의 일치 검사도 유지했다. <code>tests/hero/test.cjs --quick</code>을 다시 통과했다.</li>
+<li>이번 버전에서 다시 실행한 검사는 <code>evidence/regression101.json</code>과 본문에 명시한 범위다. V1.0의 장기 인생 5,000명 전체와 기존 전 기기 검사를 재실행하지 않았다.</li>
+</ul>
+<h2 id="s4-기준-파일">기준 파일</h2>
+<ul>
+<li>기존 V1.0 SHA-256 <code>2ed05ce1c1a7ad12d6b4b51302452d32b86eedf632377516bb0e77665594c701</code></li>
+<li>V1.0.1 SHA-256 <code>e6740887fa8170293550ff613b503639a8003c8492364fa90af6510f59ea2afb</code></li>
+<li>데이터 버전 1.0.1, 저장 형식 60, 웹 소스 1.0.1, 2026-12-28 UTC</li>
+</ul>
+<a class="back" href="#top">↑ 목차</a></article><article id="r5"><small>05　CHANGELOG.md</small><h1 id="s5-변경-기록">변경 기록</h1>
+<h2 id="s5-2026-12-28--v101-영웅-성장-밸런스">2026-12-28 · V1.0.1 영웅 성장 밸런스</h2>
+<ul>
+<li>새 인물의 추천 성장 방식은 영웅 성장이다. 50부터 다음 단계에 필요한 경험치를 조정했다. 나이별 상한은 없다.</li>
+<li>V1.0 쾌속은 초고속으로 표시한다. 현실 및 구버전 일반 성장의 계산을 보존했다.</li>
+<li>진행 중 설정에서 방식을 바꾸면 현재 능력치와 성장 진척률을 보존하고 즉시 슬롯에 저장한다.</li>
+<li>플레이어의 경험치 획득과 수련 효율, NPC와 가족의 성장, 전투 및 생존 판정을 유지했다.</li>
+<li>연령별 통계와 성장 모드 표, 왕복 이전 및 획득 벡터를 Unity 참고 자료에 추가했다.</li>
+</ul>
+<h2 id="s5-2026-12-28--v10-web-final">2026-12-28 · V1.0 Web Final</h2>
 <p>V0.9.3 후보의 필수 검사 14개를 검토한 뒤 배포 표기를 확정했다. 단일 HTML에서 판본 표기만 바뀌었다. 최종 파일로 화면·조작·통일 후 재시작·계승과 장기 인생 일부를 다시 검사했다.</p>
-<h2 id="s3-v093--천하통일">V0.9.3 · 천하통일</h2>
+<h2 id="s5-v093--천하통일">V0.9.3 · 천하통일</h2>
 <ul>
 <li>보류 가능한 선택과 즉시 대응을 구분하고 180일, 360일 자동 생활을 추가했다.</li>
 <li>군단별 경로, 접경 원군, 전황 정산, 도시 특화와 시설 자동 계획을 연결했다.</li>
@@ -122,1548 +1566,77 @@
 <li>60개 독립 사건과 10편의 연속 이야기를 넣고 통일 전후 보관과 날짜별 복사 기능을 추가했다.</li>
 <li>이식 자료를 22개에서 37개 JSON으로 확장했다. 성장과 일반 작전 결과를 이전 판본과 비교했다.</li>
 </ul>
-<h2 id="s3-기반-버전">기반 버전</h2>
+<h2 id="s5-기반-버전">기반 버전</h2>
 <p>V0.9.2 독립·건국과 국가 운영, V0.9.1 태수·도독, V0.8 가족·가신, V0.7 정예 부대·장비, V0.6.1 분리 빌드·영웅 시스템을 계승한다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r4"><small>04　KNOWN-ISSUES.md</small><h1 id="s4-알려진-한계와-미검증-항목">알려진 한계와 미검증 항목</h1>
-<ul>
-<li><strong>추가 수정 필요</strong>　생존 전술은 병력 보존을 우선한다. 하비와 역경의 공격에서 승리가 드물다. 전체 전투에 승률 보정을 넣지 않았다. 자연 성장 시험의 통일 사례는 외교 중심이었다. 자연 성장만으로 무력 통일에 걸리는 시간은 아직 확인하지 못했다.</li>
-<li><strong>설정에 따른 차이</strong>　기존 중요 사건 정지를 유지한 고능력 장수·지방관 조건에서는 90일 완료가 900건 중 0건이다. 긴급 소집 외에도 서로 다른 이야기 제안이 중단 이유다. 자동 진행에서 ‘긴급 사건만 정지’를 직접 선택할 수 있다. 군주의 미설정 기본값에만 이 권장값을 사용한다.</li>
-<li><strong>부분 구현</strong>　보류한 안건은 현재 조건에서 다시 검사한다. 기존 모듈의 고유 만료 규칙과 별도 기한 없는 상시 안건이 함께 있다. 모든 안건에 공통인 거절·상세·위임 기능이나 영구적인 만료 이력은 없다. 다음 중요 사건까지의 기존 탐색 상한은 180일이다.</li>
-<li><strong>부분 구현</strong>　전선은 군단별 인접 경로와 명시적으로 승인된 명령에 한정한다. 도독이 자유롭게 추가 전쟁을 시작하지 않는다. 동맹 파병은 접경 지원과 공동 공격이며 기존 보급 지원도 유지한다. 모든 지원 형태의 별도 AI, 독립 외교에 따른 점령지 분할, 전술 턴의 실시간 관전과 먼 전장으로의 직접 지휘 전환은 구현하지 않았다. 위임 결과는 세계 전력 계산이다.</li>
-<li><strong>부분 구현</strong>　전 왕조 보관은 12개까지다. 한 번에 한 나라를 플레이한다. 옛 나라는 NPC로 남거나 멸망 기록으로 남는다. 일부 구형 메뉴에서는 저장된 국호 대신 전 왕조 번호가 표시될 수 있다. 독자적인 국가 계승과 가문 주인공 변경은 조건이 다르다. 자녀로 플레이하려면 기존 가문과 성인 후계 조건이 필요하다.</li>
-<li><strong>부분 구현</strong>　장수 은퇴는 결말을 기록하고 계속 플레이하는 방식이다. 통일 연대기와 달성 기록은 기존 저장에 없는 과거를 복원하지 않는다. 신설 이야기 중 일부는 공통 선택 방식과 수도·국가 효과를 공유한다. 황제 자칭, 통일 후 가상 침공과 반란은 추가하지 않았다.</li>
-<li><strong>저장 관리</strong>　정기본은 슬롯별 90일 간격 최대 5개다. 통일 직전은 마지막 영토 확보와 정산을 끝내고 즉위를 확인하기 직전이다. 통일 쌍은 슬롯마다 최신 1쌍이다. 브라우저 저장소 정리, 시크릿 창 종료 또는 도메인 변경으로 복구가 불가능할 수 있다. 중요한 기록은 파일로도 내보내야 한다.</li>
-<li><strong>미검증</strong>　장기 인생 5,000명 전수, 저사양 스마트폰 장시간 성능, 실제 폴드8, 모든 임무·가족·전투 조합, 완전한 메모리 누수 부재, Unity C# 로딩과 그래픽 실행, 상업 출시 법률 심사는 완료하지 않았다. 30년 세계와 통일 후 20년 검사는 세계 시간 중심이며 모든 인물의 전 생애를 직접 플레이한 표본과 구분한다.</li>
-<li><strong>후속 점검</strong>　정적 JSON 스키마는 원본에서 추론한 구조다. 콜백과 조건은 함께 제공하는 JS, 동적 관계는 저장 검증기를 참고한다. 장수별 외형 키는 제작 참고용으로 남겨 두었다.</li>
-</ul>
-<a class="back" href="#top">↑ 목차</a></article><article id="r5"><small>05　FINAL-TEST-REPORT.md</small><h1 id="s5-최종-검사와-재현-방법">최종 검사와 재현 방법</h1>
-<p>V0.9.3 개발 중 측정한 시뮬레이션과 최종 후보의 검사를 구분한다. Web Final은 표기 문구를 원복해 후보와 바이트 일치를 대조했다. 최종 HTML로 Chromium 화면 144건, 무작위 동작 5,000회, 오프라인 통일·재시작·계승, 아래 인생 표본을 별도 실행했다. 다른 표는 V0.9.3 개발 및 후보 검사다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>검사</th>
-<th>실행 범위</th>
-<th>증거 또는 결과</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>기존 회귀</td>
-<td>16묶음</td>
-<td>release-logs.json · suite93</td>
-</tr>
-<tr class="even">
-<td>성장</td>
-<td>7,776경로</td>
-<td>growth93와 v092-growth 동일</td>
-</tr>
-<tr class="odd">
-<td>역사 전투</td>
-<td>3,840판</td>
-<td>base와 base-v092 비교</td>
-</tr>
-<tr class="even">
-<td>일반 작전</td>
-<td>1,440판</td>
-<td>ops8와 ops8-v092 일치</td>
-</tr>
-<tr class="odd">
-<td>위임 전투</td>
-<td>2,048판</td>
-<td>combat92와 combat-v092 비교</td>
-</tr>
-<tr class="even">
-<td>안건·자동 진행</td>
-<td>50 + 3,400 + 비교 1,200</td>
-<td>agenda93, auto93, paired93</td>
-</tr>
-<tr class="odd">
-<td>자연 성장</td>
-<td>36명</td>
-<td>natural93</td>
-</tr>
-<tr class="even">
-<td>통일·계승</td>
-<td>100개 세계</td>
-<td>end93</td>
-</tr>
-<tr class="odd">
-<td>전선·협공·연속 명령</td>
-<td>100 + 100 + 30</td>
-<td>front93, joint93, routes93</td>
-</tr>
-<tr class="even">
-<td>장기 세계</td>
-<td>100개 × 30년</td>
-<td>world93</td>
-</tr>
-<tr class="odd">
-<td>통일 이후</td>
-<td>100개 × 20년</td>
-<td>peace93</td>
-</tr>
-<tr class="even">
-<td>서사</td>
-<td>60 × 2 + 10 × 4</td>
-<td>tales93</td>
-</tr>
-<tr class="odd">
-<td>저장과 긴급 조건</td>
-<td>8묶음</td>
-<td>safety93</td>
-</tr>
-<tr class="even">
-<td>이식 자료</td>
-<td>37종 JSON</td>
-<td>unity93, schema93</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="s5-장기-인생">장기 인생</h2>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>판본</th>
-<th>정상</th>
-<th>게임 내 사망·종료</th>
-<th>오류</th>
-<th>시간 초과</th>
-<th>미실행</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>V0.9.3 후보</td>
-<td>80</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>4920</td>
-</tr>
-<tr class="even">
-<td>V1.0 최종</td>
-<td>200</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>4800</td>
-</tr>
-</tbody>
-</table></div>
-<p>후보 행은 분리 소스에서 실행했다. 최종 행은 배포 HTML의 스크립트 53개를 직접 불러왔다. 첫 80명의 시드는 중복된다. 합산하지 않는다. 정상은 기존 lives 검사 종료점에 도달한 경우다. 각 인원의 seed, 나이, tick, 종료는 evidence/webfinal.json과 lives93.json에서 확인한다. 5,000명 전수 검사는 <strong>미완료</strong>다. Linux에서 다음 명령으로 8그룹 각 625명까지 분할 실행할 수 있다. 같은 폴더의 성공한 JSON을 건너뛰고 빌드 해시가 다르면 중단한다.</p>
-<div class="sourceCode" id="s5-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="s5-cb1-1"><a href="#s5-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">BUILD</span><span class="op">=</span>SamgukjiSurvival-v1.0-WebFinal.html <span class="va">LIFE_DIR</span><span class="op">=</span>logs/webhtml <span class="va">COUNT</span><span class="op">=</span>625 <span class="fu">bash</span> tests/v93/life.sh</span></code></pre></div>
-<h2 id="s5-장기-세계">장기 세계</h2>
-<p>세계 처리 1,080회씩 100개 중 50개는 대외전 조건을 추가했다. 매월 예비 병력과 자원 음수, 군단 ID, 세력과 도시 참조를 검사했다. 30년 후 군주 유지 100개, 최소 예비병 0명, 시설 등급 합 증가 100개였다. 시설 자동 계획을 켜고 초기 농지 계획도 시도했으므로 자동 기능 단독의 효과량을 뜻하지 않는다. 저장 상태 JSON 크기는 평균 42,172 → 91,484바이트였다. 통일 이후 720회씩 100개는 별도 표본이다. 가족 및 건강 등 전체 생활 루프가 아닌 세계 처리기를 반복했다. 마지막 Node 힙 관측값은 23.3~145.9MiB다. GC를 고정하지 않아 메모리 누수 판정에 사용할 수 없다.</p>
-<h2 id="s5-해석">해석</h2>
-<p>기존 16개 묶음은 core, before5, contracts53, v7-check, v7-conservation, v7-field-rules, auto190, v8-events, v8-check, v8-long, auto194, household, battle, objectives, youth, danger다. 성장 비교는 216개 조건에서 각 36단계 출력을 대조했다. 해당 경로 밖의 모든 NPC·생존 조합에 대한 동등성 증명은 아니다. 주요 결과는 tests/v93/gates.py가 evidence에서 집계한다. 재실행 시 원자료를 덮어쓰므로 다른 경로에 압축을 풀어 사용할 것을 권장한다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r6"><small>06　NATURAL-LIFE-PROGRESSION-REPORT.md</small><h1 id="s6-실제-행동으로-성장한-36명의-결과">실제 행동으로 성장한 36명의 결과</h1>
-<p>194년 시작, 최초 난수 50101 + 215534 × 번호. <code>tests/v93/natural.cjs</code>에서 G.create로 생성한 뒤 수련, 교류, 생업, 군령, 작전, 신청 및 협상 함수를 직접 호출했다. 능력치·재산·병력·관직을 덮어쓰지 않았다. 가신 상태를 초기화하고 의사결정마다 전투·강제 선택·회복·활동 순으로 처리했다. 상한은 1인당 1,200회 판단이다. 이 수치는 화면 클릭이나 서로 다른 날짜의 수와 다르다. 소속 장수 경로에서 우선 수련 하나를 정한 후 통솔과 매력 등을 함께 키웠다. 별도 만능형 단일 집단을 두지 않았다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>출발 또는 우선 수련</th>
-<th>인원</th>
-<th>첫 가신</th>
-<th>정예 확인</th>
-<th>태수</th>
-<th>도독</th>
-<th>건국</th>
-<th>통일</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>전체</td>
-<td>36</td>
-<td>36</td>
-<td>26</td>
-<td>27</td>
-<td>21</td>
-<td>31</td>
-<td>8</td>
-</tr>
-<tr class="even">
-<td>조조</td>
-<td>24</td>
-<td>24</td>
-<td>20</td>
-<td>21</td>
-<td>16</td>
-<td>20</td>
-<td>6</td>
-</tr>
-<tr class="odd">
-<td>재야</td>
-<td>6</td>
-<td>6</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>6</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>공융</td>
-<td>6</td>
-<td>6</td>
-<td>6</td>
-<td>6</td>
-<td>5</td>
-<td>5</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>무력</td>
-<td>8</td>
-<td>8</td>
-<td>5</td>
-<td>4</td>
-<td>4</td>
-<td>6</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>통솔</td>
-<td>7</td>
-<td>7</td>
-<td>5</td>
-<td>6</td>
-<td>5</td>
-<td>7</td>
-<td>2</td>
-</tr>
-<tr class="odd">
-<td>지력</td>
-<td>7</td>
-<td>7</td>
-<td>5</td>
-<td>6</td>
-<td>4</td>
-<td>6</td>
-<td>2</td>
-</tr>
-<tr class="even">
-<td>정치</td>
-<td>7</td>
-<td>7</td>
-<td>5</td>
-<td>6</td>
-<td>3</td>
-<td>6</td>
-<td>1</td>
-</tr>
-<tr class="odd">
-<td>매력</td>
-<td>7</td>
-<td>7</td>
-<td>6</td>
-<td>5</td>
-<td>5</td>
-<td>6</td>
-<td>2</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>건국 31/36, 통일 8/36(22.2%)</strong>. 통일 8건은 모두 외교 경로였다. 이 중 5건은 가신과 정예·태수·도독 모두 확인했다. 통일 나이는 44~53세, 시작 이후 평균 29.8년, 평균 판단 횟수 1091회였다. 호의와 병력 우위를 고려하여 귀순·합병부터 제안하는 절차다. 무력 경로의 자연 통일 성공률은 따로 산출하지 않았다. 실패에는 미편입 도시, 남은 세력과 정산 중인 사절·군단이 포함된다. 대기 안건이 계속 보이는 횟수는 실제 중단 횟수와 구분했다.</p>
-<p>아래 연수는 월 단위 turn을 12로 나눴다. 태수·도독·건국 열은 세계의 10일 단위 시점이다. 최고 영토는 관찰한 최대치이며 빈칸은 확인하지 못한 단계다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>번호</th>
-<th>출발</th>
-<th>우선</th>
-<th>나이</th>
-<th>년</th>
-<th>판단</th>
-<th>태수</th>
-<th>도독</th>
-<th>건국</th>
-<th>최대 도시</th>
-<th>결과 또는 남아 있는 조건</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>0</td>
-<td>재야</td>
-<td>무력</td>
-<td>49</td>
-<td>33.8</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td>156</td>
-<td>35</td>
-<td>미확보 도시 37곳, 독립 세력 4개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>1</td>
-<td>조조</td>
-<td>지력</td>
-<td>51</td>
-<td>32.3</td>
-<td>1193</td>
-<td>281</td>
-<td>304</td>
-<td>304</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-<tr class="odd">
-<td>2</td>
-<td>조조</td>
-<td>통솔</td>
-<td>53</td>
-<td>32.5</td>
-<td>1200</td>
-<td>214</td>
-<td>220</td>
-<td>220</td>
-<td>56</td>
-<td>미확보 도시 16곳, 독립 세력 1개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>3</td>
-<td>조조</td>
-<td>정치</td>
-<td>48</td>
-<td>33.4</td>
-<td>1200</td>
-<td>283</td>
-<td></td>
-<td>384</td>
-<td>32</td>
-<td>미확보 도시 40곳, 독립 세력 4개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>4</td>
-<td>조조</td>
-<td>매력</td>
-<td>49</td>
-<td>32.7</td>
-<td>1200</td>
-<td>130</td>
-<td>160</td>
-<td>160</td>
-<td>57</td>
-<td>미확보 도시 15곳, 독립 세력 1개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>5</td>
-<td>공융</td>
-<td>무력</td>
-<td>52</td>
-<td>32.8</td>
-<td>1200</td>
-<td>207</td>
-<td>245</td>
-<td>245</td>
-<td>1</td>
-<td>미확보 도시 71곳, 독립 세력 10개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>6</td>
-<td>재야</td>
-<td>지력</td>
-<td>55</td>
-<td>33.2</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td>133</td>
-<td>2</td>
-<td>미확보 도시 70곳, 독립 세력 8개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>7</td>
-<td>조조</td>
-<td>통솔</td>
-<td>48</td>
-<td>32.3</td>
-<td>1200</td>
-<td>101</td>
-<td></td>
-<td>202</td>
-<td>2</td>
-<td>미확보 도시 70곳, 독립 세력 8개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>8</td>
-<td>조조</td>
-<td>정치</td>
-<td>50</td>
-<td>31.8</td>
-<td>1200</td>
-<td>348</td>
-<td>353</td>
-<td>366</td>
-<td>57</td>
-<td>미확보 도시 15곳, 독립 세력 1개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>9</td>
-<td>조조</td>
-<td>매력</td>
-<td>53</td>
-<td>32.2</td>
-<td>1200</td>
-<td>191</td>
-<td>197</td>
-<td>197</td>
-<td>52</td>
-<td>미확보 도시 20곳, 독립 세력 2개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>10</td>
-<td>조조</td>
-<td>무력</td>
-<td>47</td>
-<td>32.7</td>
-<td>1200</td>
-<td>118</td>
-<td>143</td>
-<td>143</td>
-<td>2</td>
-<td>미확보 도시 70곳, 독립 세력 8개</td>
-</tr>
-<tr class="even">
-<td>11</td>
-<td>공융</td>
-<td>지력</td>
-<td>47</td>
-<td>30.4</td>
-<td>1200</td>
-<td>98</td>
-<td></td>
-<td></td>
-<td></td>
-<td>확보할 거점 필요, 관할권 필요, 민심과 장수 지지 부족</td>
-</tr>
-<tr class="odd">
-<td>12</td>
-<td>재야</td>
-<td>통솔</td>
-<td>53</td>
-<td>33.2</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td>171</td>
-<td>36</td>
-<td>미확보 도시 36곳, 독립 세력 4개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>13</td>
-<td>조조</td>
-<td>정치</td>
-<td>54</td>
-<td>32.5</td>
-<td>1200</td>
-<td>64</td>
-<td></td>
-<td>165</td>
-<td>1</td>
-<td>미확보 도시 71곳, 독립 세력 9개</td>
-</tr>
-<tr class="odd">
-<td>14</td>
-<td>조조</td>
-<td>매력</td>
-<td>48</td>
-<td>32.6</td>
-<td>1200</td>
-<td>269</td>
-<td>283</td>
-<td>283</td>
-<td>47</td>
-<td>미확보 도시 25곳, 독립 세력 2개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>15</td>
-<td>조조</td>
-<td>무력</td>
-<td>48</td>
-<td>29.8</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>확보할 거점 필요, 관할권 필요, 민심과 장수 지지 부족</td>
-</tr>
-<tr class="odd">
-<td>16</td>
-<td>조조</td>
-<td>지력</td>
-<td>53</td>
-<td>32.8</td>
-<td>1200</td>
-<td>142</td>
-<td>160</td>
-<td>160</td>
-<td>1</td>
-<td>미확보 도시 71곳, 독립 세력 8개</td>
-</tr>
-<tr class="even">
-<td>17</td>
-<td>공융</td>
-<td>통솔</td>
-<td>47</td>
-<td>32.8</td>
-<td>1200</td>
-<td>111</td>
-<td>132</td>
-<td>132</td>
-<td>1</td>
-<td>미확보 도시 71곳, 독립 세력 8개</td>
-</tr>
-<tr class="odd">
-<td>18</td>
-<td>재야</td>
-<td>정치</td>
-<td>50</td>
-<td>33.2</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td>158</td>
-<td>47</td>
-<td>미확보 도시 25곳, 독립 세력 2개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>19</td>
-<td>조조</td>
-<td>매력</td>
-<td>45</td>
-<td>25.2</td>
-<td>922</td>
-<td>229</td>
-<td>262</td>
-<td>262</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-<tr class="odd">
-<td>20</td>
-<td>조조</td>
-<td>무력</td>
-<td>54</td>
-<td>32.1</td>
-<td>1200</td>
-<td>228</td>
-<td>238</td>
-<td>238</td>
-<td>45</td>
-<td>미확보 도시 27곳, 독립 세력 4개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>21</td>
-<td>조조</td>
-<td>지력</td>
-<td>47</td>
-<td>31.9</td>
-<td>1200</td>
-<td>268</td>
-<td></td>
-<td>369</td>
-<td>34</td>
-<td>미확보 도시 38곳, 독립 세력 5개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>22</td>
-<td>조조</td>
-<td>통솔</td>
-<td>46</td>
-<td>27.9</td>
-<td>1027</td>
-<td>240</td>
-<td>255</td>
-<td>255</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-<tr class="even">
-<td>23</td>
-<td>공융</td>
-<td>정치</td>
-<td>53</td>
-<td>32.7</td>
-<td>1200</td>
-<td>83</td>
-<td>155</td>
-<td>155</td>
-<td>47</td>
-<td>미확보 도시 25곳, 독립 세력 4개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>24</td>
-<td>재야</td>
-<td>매력</td>
-<td>44</td>
-<td>29.8</td>
-<td>1071</td>
-<td></td>
-<td></td>
-<td>160</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-<tr class="even">
-<td>25</td>
-<td>조조</td>
-<td>무력</td>
-<td>48</td>
-<td>31.3</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>확보할 거점 필요, 관할권 필요, 민심과 장수 지지 부족</td>
-</tr>
-<tr class="odd">
-<td>26</td>
-<td>조조</td>
-<td>지력</td>
-<td>51</td>
-<td>31.8</td>
-<td>1165</td>
-<td>99</td>
-<td>122</td>
-<td>122</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-<tr class="even">
-<td>27</td>
-<td>조조</td>
-<td>통솔</td>
-<td>53</td>
-<td>31.0</td>
-<td>1138</td>
-<td>456</td>
-<td>466</td>
-<td>466</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-<tr class="odd">
-<td>28</td>
-<td>조조</td>
-<td>정치</td>
-<td>48</td>
-<td>32.2</td>
-<td>1200</td>
-<td>191</td>
-<td></td>
-<td></td>
-<td></td>
-<td>확보할 거점 필요, 관할권 필요, 민심과 장수 지지 부족</td>
-</tr>
-<tr class="even">
-<td>29</td>
-<td>공융</td>
-<td>매력</td>
-<td>51</td>
-<td>32.2</td>
-<td>1200</td>
-<td>220</td>
-<td>225</td>
-<td>225</td>
-<td>53</td>
-<td>미확보 도시 19곳, 독립 세력 3개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>30</td>
-<td>재야</td>
-<td>무력</td>
-<td>54</td>
-<td>33.7</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td>206</td>
-<td>9</td>
-<td>미확보 도시 63곳, 독립 세력 7개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>31</td>
-<td>조조</td>
-<td>지력</td>
-<td>48</td>
-<td>33.0</td>
-<td>1200</td>
-<td>168</td>
-<td>210</td>
-<td>210</td>
-<td>28</td>
-<td>미확보 도시 44곳, 독립 세력 4개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="odd">
-<td>32</td>
-<td>조조</td>
-<td>통솔</td>
-<td>49</td>
-<td>32.6</td>
-<td>1200</td>
-<td>192</td>
-<td>201</td>
-<td>327</td>
-<td>50</td>
-<td>미확보 도시 22곳, 독립 세력 2개, 이동·교섭·전선 정산</td>
-</tr>
-<tr class="even">
-<td>33</td>
-<td>조조</td>
-<td>정치</td>
-<td>50</td>
-<td>30.2</td>
-<td>1109</td>
-<td>186</td>
-<td>217</td>
-<td>356</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-<tr class="odd">
-<td>34</td>
-<td>조조</td>
-<td>매력</td>
-<td>51</td>
-<td>29.0</td>
-<td>1200</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>확보할 거점 필요, 관할권 필요, 민심과 장수 지지 부족</td>
-</tr>
-<tr class="even">
-<td>35</td>
-<td>공융</td>
-<td>무력</td>
-<td>46</td>
-<td>30.6</td>
-<td>1106</td>
-<td>194</td>
-<td>225</td>
-<td>225</td>
-<td>72</td>
-<td>외교 통일</td>
-</tr>
-</tbody>
-</table></div>
-<p>원자료는 evidence/natural93.json이다. initial과 마지막 능력, 시작 및 최종 소속, 상태 유효성, 지연 안건 관측 횟수가 있다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r7"><small>07　UNIFICATION-REPORT.md</small><h1 id="s7-왕위-통일-조건과-최종-협상">왕위, 통일 조건과 최종 협상</h1>
-<p>거점 10곳, 국가 위신 20, 병력 1만, 소속 장수 2명, 치안과 민심 모두 50 이상인 도시 5곳과 공신 추대 회의가 칭왕 조건이다. 1~8자 왕호와 수도, 날짜, 공신 및 목표를 보존한다. 칭왕과 통일은 별개다.</p>
-<p>통일 진행은 현재 시나리오에서 land가 있는 도시마다 소유자를 확인한다. 기준 시나리오는 72곳이다. 군주와 수도가 유효하고 모든 대상 도시가 자국령이며 다른 독립 세력이 없어야 한다. 진행 중인 이동, 전투, 외교, 원군, 수송, 잔여 세력, 필수 선택도 정리해야 한다. 마지막 상대와의 군사 회의는 한 번 기록한다. 비어 있는 인접 무주지에는 국고 40을 이전한다. 도시 없는 잔여군은 전력 우위, 정치·매력·위신, 자금 및 이동 조건을 충족해 귀순시켜야 한다. 동맹만으로는 완료할 수 없다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>경로</th>
-<th>통과</th>
-<th>실행 조건</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>무력 통일</td>
-<td>25</td>
-<td>완의 마지막 주둔군을 공성으로 점령</td>
-</tr>
-<tr class="even">
-<td>외교 통일</td>
-<td>25</td>
-<td>최종 합병 사절의 귀환과 편입</td>
-</tr>
-<tr class="odd">
-<td>혼합 통일</td>
-<td>25</td>
-<td>선행 점령 이력 한 건을 설정한 뒤 합병</td>
-</tr>
-<tr class="even">
-<td>기존 왕조 계승</td>
-<td>25</td>
-<td>군주 계승 방식의 국가로 편입 완료</td>
-</tr>
-</tbody>
-</table></div>
-<p>100개는 71개 도시를 이미 확보한 검증용 세계다. 외교 분기의 난수 입력을 0으로 고정해 성사 뒤 절차를 확인했다. 성공 확률 측정에는 사용하지 않는다. 남은 동맹국, 진군 중, 사절 이동 중, 즉위 직후 재호출의 잘못된 통일 승인은 관측되지 않았다. 칭왕 기록 25건, 통일 뒤 성인 후계자로 전환 12건이었다. tests/v93/setup.cjs 및 final.cjs, evidence/end93.json을 참조한다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r8"><small>08　MULTI-FRONT-WAR-REPORT.md</small><h1 id="s8-다중-전선과-도시-발전">다중 전선과 도시 발전</h1>
-<p>전선 지도에서 보유 군단별로 이름·경로·성향·재보급과 도독 지휘를 지정한다. 승인 경로는 연결 도시 최대 12곳이며 동시에 12개 명령까지 기록한다. 실제 이동은 기존 군단 수송과 공격 명령을 거친다. 이미 출정했거나 한 군단에 두 명령이 있는 경우를 거부한다. 도독 교체, 관할 이탈, 보급 부족, 사기 30 미만, 잔존 병력 부족, 도로 단절, 전투 실패와 교전권 상실 시 재검토한다. 후속 명령 취소와 진행 중인 전투의 전략적 철수는 별개다.</p>
-<h2 id="s8-허창의-두-군단">허창의 두 군단</h2>
-<p>공성군 2,600명은 완으로, 주력 1,800명은 진류로 보냈다. 동맹군은 서쪽 전선 지원을 맡았다. 두 세트는 상대 병력과 협정 변경 조건이 다르다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>조건</th>
-<th>세계</th>
-<th>두 곳 점령</th>
-<th>한 곳 점령</th>
-<th>점령 없음</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>기본 배치, 협정 변경 포함</td>
-<td>100</td>
-<td>0</td>
-<td>0</td>
-<td>100</td>
-</tr>
-<tr class="even">
-<td>주둔군 600~2,000명</td>
-<td>100</td>
-<td>69</td>
-<td>28</td>
-<td>3</td>
-</tr>
-</tbody>
-</table></div>
-<p>기본 배치는 완 6,801명, 진류 7,563명으로 양쪽 모두 열세였다. 전력 차이를 무시하는 승리 보정은 넣지 않았다. 16순 동안 각 세력 병력 장부와 유효성, 귀환과 재로드를 확인했다. 추가 시험은 조정한 주둔군 차이를 세력 총병력에 반영하고 32순씩 정산했다.</p>
-<p>연속 명령 30개 세계는 완·신야·양양 주둔군을 각 140명으로 설정했다. 허창에서 신야로 바로 건너뛰는 시도를 거부했다. 허창 → 완 → 신야 승인 후 10건을 중도 취소했고 해당 10건의 신야 공격은 없었다. 나머지 20건 중 11건이 신야까지 진출했다. 세 차례 재로드와 50순 추적을 실시했다. 원자료는 front93, joint93, routes93이다.</p>
-<h2 id="s8-특화와-위임">특화와 위임</h2>
-<p>농업·상업·군사·기병·수군·공성·인재·방어·수도를 구분한다. 자동 시설은 선택 사항이다. 도시별 특화와 위기, 군량 300 미만, 시설 등급, 재상·태수·수도 유무, 국가 시설 예산과 시재 보유액을 검사한다. 필요 차액만 국가에서 이전하고 건설 실패 시 되돌린다. 주요 시설의 목표 등급을 인구 규모로 구분한다. 자동화의 범위는 승인 경로와 기존 내정·복구 방침까지다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r9"><small>09　ALLIANCE-ARMY-REPORT.md</small><h1 id="s9-동맹군의-출진과-귀환">동맹군의 출진과 귀환</h1>
-<p>공동의 적, 전쟁·휴전 상태, 관계 점수, 동맹군 수도의 위협, 접경 출발지, 군량, 도착 가능 시점을 확인한다. 같은 동맹이 중복 출동하지 못한다. 출발지 주둔군과 해당 국가 군량을 차감하고 작전 ID로 전장에 연결한다. 도착한 부대만 공격 또는 방어 전력에 기여하고 생존자는 본국으로 귀환한다. 플레이어 소유로 바뀌지 않는다.</p>
-<p>기본 시험 100회에서 이각군 장안성동 파병은 처음 1,344명이었다. 실제 협공 기록 58건, 전투 합류 전 중단 42건이었다. 4회 중 1회는 동맹을 종료하고 6회 중 1회는 교전 상태를 해제하는 두 조건이 일부 겹쳤다. 재저장 후 원군 목록이 비워질 때까지 확인했다. 추가 joint93 100건에서는 출발 직후 총병력 불변과 출발지 차감, 군량 감소가 파견량과 같은지 확인하고 32순간 4세력의 병력 항목 합계를 대조했다.</p>
-<p>접경 군사 지원과 기존 외교 보급이 대상이다. 독자적인 장거리 동맹 AI와 다자간 영토 분배, 모든 방어전 조합은 미검증이다. 원군 손실과 군량은 front93 및 joint93의 전선 기록에서 확인할 수 있다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r10"><small>10　DELEGATED-BATTLE-REPORT.md</small><h1 id="s10-위임-전투-및-기존-전투-회귀">위임 전투 및 기존 전투 회귀</h1>
-<h2 id="s10-군단-2048판">군단 2,048판</h2>
-<p>장수 및 부대 조건별 공격 128판, 수비 128판이다. 기준 2,400명, 공격은 완 주둔군 1,000~3,300명, 수비는 허창 주둔 300명과 침공군 3,000~6,100명이다. 지휘자 능력은 기존 값에 부족분만 더해 목표 수준을 맞췄다. 공격 성향을 순환하고 손실 제한은 40을 사용했다. V0.9.2는 공격 810/1,024 · 수비 520/1,024, 이번 검사는 <strong>공격 818/1,024 · 수비 522/1,024</strong>였다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>조건</th>
-<th>이전 공 승</th>
-<th>이전 수 승</th>
-<th>공 승</th>
-<th>수 승</th>
-<th>평균 손실</th>
-<th>평균 군량</th>
-<th>철수</th>
-<th>점령</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>55 기준</td>
-<td>94</td>
-<td>39</td>
-<td>96</td>
-<td>39</td>
-<td>488.4</td>
-<td>38.9</td>
-<td>3</td>
-<td>96</td>
-</tr>
-<tr class="even">
-<td>95 기준</td>
-<td>127</td>
-<td>92</td>
-<td>127</td>
-<td>92</td>
-<td>335.4</td>
-<td>40.2</td>
-<td>0</td>
-<td>127</td>
-</tr>
-<tr class="odd">
-<td>정예 경험 810</td>
-<td>128</td>
-<td>106</td>
-<td>128</td>
-<td>106</td>
-<td>308.6</td>
-<td>40.5</td>
-<td>0</td>
-<td>128</td>
-</tr>
-<tr class="even">
-<td>천명신궁</td>
-<td>127</td>
-<td>92</td>
-<td>128</td>
-<td>94</td>
-<td>330.5</td>
-<td>40.2</td>
-<td>0</td>
-<td>128</td>
-</tr>
-<tr class="odd">
-<td>가신 기본</td>
-<td>67</td>
-<td>25</td>
-<td>69</td>
-<td>25</td>
-<td>540.3</td>
-<td>38.6</td>
-<td>16</td>
-<td>69</td>
-</tr>
-<tr class="even">
-<td>하후돈</td>
-<td>110</td>
-<td>52</td>
-<td>110</td>
-<td>52</td>
-<td>443.1</td>
-<td>39.2</td>
-<td>0</td>
-<td>110</td>
-</tr>
-<tr class="odd">
-<td>조인 1,200 협공</td>
-<td>128</td>
-<td>112</td>
-<td>128</td>
-<td>112</td>
-<td>392.9</td>
-<td>61.4</td>
-<td>0</td>
-<td>128</td>
-</tr>
-<tr class="even">
-<td>850명</td>
-<td>29</td>
-<td>2</td>
-<td>32</td>
-<td>2</td>
-<td>259.9</td>
-<td>14.0</td>
-<td>45</td>
-<td>32</td>
-</tr>
-</tbody>
-</table></div>
-<p>수치는 tests/v92/battle.cjs와 evidence/combat92.json, combat-v092.json에 대응한다. 조인 군단은 공격 명령에서 협공한다. 타국 연합군 지원은 별도의 front93과 joint93 시험에 포함된다. 생존을 포함한 전체 공격과 방어의 손실·군량 평균은 조건별 256판 기준이다.</p>
-<p>세계 전력 계산은 지휘관의 유효 능력, 적성, 공적, 보유 기술과 장비, 군단 병력·훈련도·사기·경험을 쓴다. 장비 보정 합계는 15% 이내다. 공격은 지형과 병종, 군량, 공성과 협공 효과를 적용하고 실제 도착한 원군을 합산한다. 위임 보고의 기술과 장비는 전력 보정이다. 전술 턴에서의 개별 발동이나 타격 영상을 생성하지 않는다. edges92의 같은 전력 3,735 대 668에서 거점 작전은 전략적 성공으로 끝났고 도시 공격에서만 점령했다.</p>
-<h2 id="s10-역사-전투-3840판">역사 전투 3,840판</h2>
-<p>직급 4, 직속 1,000명, 사기·군량 100, 훈련도 70, 시드별 생성 능력치. 각 성향 분모는 60, 각 진영 합계는 240이다. 이전과 같은 난수 입력을 사용했다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>전투</th>
-<th>진영</th>
-<th>이전 승</th>
-<th>현재 승</th>
-<th>공격</th>
-<th>균형</th>
-<th>방어</th>
-<th>생존</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>광종</td>
-<td>공</td>
-<td>129</td>
-<td>129</td>
-<td>39</td>
-<td>40</td>
-<td>41</td>
-<td>9</td>
-</tr>
-<tr class="even">
-<td>광종</td>
-<td>수</td>
-<td>127</td>
-<td>127</td>
-<td>33</td>
-<td>34</td>
-<td>34</td>
-<td>26</td>
-</tr>
-<tr class="odd">
-<td>호로관</td>
-<td>공</td>
-<td>132</td>
-<td>132</td>
-<td>29</td>
-<td>49</td>
-<td>45</td>
-<td>9</td>
-</tr>
-<tr class="even">
-<td>호로관</td>
-<td>수</td>
-<td>181</td>
-<td>181</td>
-<td>50</td>
-<td>47</td>
-<td>45</td>
-<td>39</td>
-</tr>
-<tr class="odd">
-<td>하비</td>
-<td>공</td>
-<td>110</td>
-<td>110</td>
-<td>31</td>
-<td>38</td>
-<td>40</td>
-<td>1</td>
-</tr>
-<tr class="even">
-<td>하비</td>
-<td>수</td>
-<td>140</td>
-<td>140</td>
-<td>50</td>
-<td>37</td>
-<td>32</td>
-<td>21</td>
-</tr>
-<tr class="odd">
-<td>역경</td>
-<td>공</td>
-<td>138</td>
-<td>139</td>
-<td>37</td>
-<td>53</td>
-<td>46</td>
-<td>3</td>
-</tr>
-<tr class="even">
-<td>역경</td>
-<td>수</td>
-<td>110</td>
-<td>110</td>
-<td>29</td>
-<td>30</td>
-<td>22</td>
-<td>29</td>
-</tr>
-<tr class="odd">
-<td>관도</td>
-<td>공</td>
-<td>99</td>
-<td>99</td>
-<td>31</td>
-<td>27</td>
-<td>28</td>
-<td>13</td>
-</tr>
-<tr class="even">
-<td>관도</td>
-<td>수</td>
-<td>118</td>
-<td>118</td>
-<td>28</td>
-<td>33</td>
-<td>36</td>
-<td>21</td>
-</tr>
-<tr class="odd">
-<td>적벽</td>
-<td>공</td>
-<td>146</td>
-<td>146</td>
-<td>41</td>
-<td>43</td>
-<td>46</td>
-<td>16</td>
-</tr>
-<tr class="even">
-<td>적벽</td>
-<td>수</td>
-<td>142</td>
-<td>142</td>
-<td>35</td>
-<td>36</td>
-<td>42</td>
-<td>29</td>
-</tr>
-<tr class="odd">
-<td>이릉</td>
-<td>공</td>
-<td>149</td>
-<td>149</td>
-<td>45</td>
-<td>44</td>
-<td>49</td>
-<td>11</td>
-</tr>
-<tr class="even">
-<td>이릉</td>
-<td>수</td>
-<td>115</td>
-<td>115</td>
-<td>37</td>
-<td>33</td>
-<td>37</td>
-<td>8</td>
-</tr>
-<tr class="odd">
-<td>오장원</td>
-<td>공</td>
-<td>155</td>
-<td>155</td>
-<td>45</td>
-<td>44</td>
-<td>44</td>
-<td>22</td>
-</tr>
-<tr class="even">
-<td>오장원</td>
-<td>수</td>
-<td>140</td>
-<td>140</td>
-<td>42</td>
-<td>45</td>
-<td>32</td>
-<td>21</td>
-</tr>
-</tbody>
-</table></div>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>생존 공격</th>
-<th>판본</th>
-<th>승</th>
-<th>전략 성과</th>
-<th>철수</th>
-<th>5턴 내 철수</th>
-<th>잔존병 합계</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>하비</td>
-<td>0.9.2</td>
-<td>1</td>
-<td>32</td>
-<td>52</td>
-<td>10</td>
-<td>26933</td>
-</tr>
-<tr class="even">
-<td>하비</td>
-<td>0.9.3</td>
-<td>1</td>
-<td>32</td>
-<td>52</td>
-<td>10</td>
-<td>26933</td>
-</tr>
-<tr class="odd">
-<td>역경</td>
-<td>0.9.2</td>
-<td>2</td>
-<td>18</td>
-<td>56</td>
-<td>4</td>
-<td>22452</td>
-</tr>
-<tr class="even">
-<td>역경</td>
-<td>0.9.3</td>
-<td>3</td>
-<td>18</td>
-<td>54</td>
-<td>4</td>
-<td>21988</td>
-</tr>
-</tbody>
-</table></div>
-<p>조기 철수의 예외 범위를 해당 공성 상황으로 좁혔다. 하비는 변화가 없고 역경은 1승이 늘었으나 잔존병 합계가 줄었다. 생존 공격의 낮은 승률은 추가 검토 대상으로 남긴다. 일반 작전 12종 1,440판의 결과 배열은 이전과 일치한다. 전투 원자료는 base, base-v092, ops8, ops8-v092에 있다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r11"><small>11　AUTO-PROGRESSION-REPORT.md</small><h1 id="s11-중요-안건함과-자동-생활">중요 안건함과 자동 생활</h1>
-<p>미설정 군주는 긴급 사건만, 미설정 장수는 중요 사건에서 정지한다. 기존 저장에 명시된 설정은 유지한다. 개인 사건, 모든 사건 및 다음 사건까지 진행도 선택할 수 있다. 일반 보고와 성장 기록을 읽어도 선택이 남는다. 새로 보류한 생활 사건은 원칙적으로 54순까지 보관하며 만료 직전에는 긴급으로 승격한다. 일부 기존 초청은 별도 기한을 쓴다. 장소, 출현 자격, 보류 기한을 다시 확인한다. 사용자가 거절한 보류 사건에는 108순 재표시 제한을 둔다.</p>
-<h2 id="s11-3400회-시뮬레이션">3,400회 시뮬레이션</h2>
-<p>tests/v93/auto.cjs에서 동일한 10일 처리기를 호출한다. 최초 3,240회는 기존 조건에 맞춘 비교군이고 1년 160회는 긴급만 정지하는 추가 시나리오다. days가 목표와 일치하면 마지막 날 사건이 있어도 기간 완료로 셌다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>기간</th>
-<th>시도</th>
-<th>완료</th>
-<th>완료율</th>
-<th>중앙 일수</th>
-<th>저장·재로드</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>10일</td>
-<td>540</td>
-<td>540</td>
-<td>100.0%</td>
-<td>10.0</td>
-<td>540</td>
-</tr>
-<tr class="even">
-<td>30일</td>
-<td>540</td>
-<td>540</td>
-<td>100.0%</td>
-<td>30.0</td>
-<td>1620</td>
-</tr>
-<tr class="odd">
-<td>90일</td>
-<td>1620</td>
-<td>720</td>
-<td>44.4%</td>
-<td>40.0</td>
-<td>9446</td>
-</tr>
-<tr class="even">
-<td>180일</td>
-<td>540</td>
-<td>240</td>
-<td>44.4%</td>
-<td>40.0</td>
-<td>5302</td>
-</tr>
-<tr class="odd">
-<td>360일</td>
-<td>160</td>
-<td>118</td>
-<td>73.8%</td>
-<td>360.0</td>
-<td>4878</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="s11-90일-결과">90일 결과</h2>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>조건</th>
-<th>V0.9.2 완료</th>
-<th>V0.9.3 시도</th>
-<th>완료</th>
-<th>완료율</th>
-<th>중앙 일수</th>
-<th>저장·재로드</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>고능력 장수</td>
-<td>0</td>
-<td>180</td>
-<td>0</td>
-<td>0.0%</td>
-<td>30.0</td>
-<td>671</td>
-</tr>
-<tr class="even">
-<td>태수</td>
-<td>0</td>
-<td>180</td>
-<td>0</td>
-<td>0.0%</td>
-<td>40.0</td>
-<td>675</td>
-</tr>
-<tr class="odd">
-<td>도독</td>
-<td>0</td>
-<td>180</td>
-<td>0</td>
-<td>0.0%</td>
-<td>30.0</td>
-<td>540</td>
-</tr>
-<tr class="even">
-<td>가신과 도독</td>
-<td>0</td>
-<td>180</td>
-<td>0</td>
-<td>0.0%</td>
-<td>30.0</td>
-<td>540</td>
-</tr>
-<tr class="odd">
-<td>가족과 도독</td>
-<td>0</td>
-<td>180</td>
-<td>0</td>
-<td>0.0%</td>
-<td>30.0</td>
-<td>540</td>
-</tr>
-<tr class="even">
-<td>신생 군주</td>
-<td>0</td>
-<td>180</td>
-<td>180</td>
-<td>100.0%</td>
-<td>90.0</td>
-<td>1620</td>
-</tr>
-<tr class="odd">
-<td>계승 군주</td>
-<td>0</td>
-<td>180</td>
-<td>180</td>
-<td>100.0%</td>
-<td>90.0</td>
-<td>1620</td>
-</tr>
-<tr class="even">
-<td>전쟁 중 군주</td>
-<td>0</td>
-<td>180</td>
-<td>180</td>
-<td>100.0%</td>
-<td>90.0</td>
-<td>1620</td>
-</tr>
-<tr class="odd">
-<td>원정 위임 군주</td>
-<td>0</td>
-<td>180</td>
-<td>180</td>
-<td>100.0%</td>
-<td>90.0</td>
-<td>1620</td>
-</tr>
-</tbody>
-</table></div>
-<p>고능력 비교군은 V0.9.2의 0/1,620에서 720/1,620으로 변했다. 평시 군주 360/360, 전시와 위임 군주 360/360으로 두 초기 목표를 넘었다. 이 표본에서 미위임 수도 위기는 없었다. 강제로 수도 공격을 발생시킨 별도 safety93 시나리오에서 정지를 확인했다. 기존 설정을 유지한 장수 및 지방관은 0/900으로 추가 개선이 필요하다. 90일 미완료 사유는 긴급 소집 · 소패 540 · 붉은 술의 도전장 123 · 삼군의 합도 120 · 봉화 아래 기수 110 · 하의의 방문 7이다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>1년 시나리오</th>
-<th>시도</th>
-<th>완료</th>
-<th>완료율</th>
-<th>중앙 일수</th>
-<th>저장·재로드</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>통일 후 황제</td>
-<td>40</td>
-<td>40</td>
-<td>100.0%</td>
-<td>360.0</td>
-<td>1440</td>
-</tr>
-<tr class="even">
-<td>두 전선</td>
-<td>40</td>
-<td>38</td>
-<td>95.0%</td>
-<td>360.0</td>
-<td>1438</td>
-</tr>
-<tr class="odd">
-<td>일반 장수</td>
-<td>40</td>
-<td>0</td>
-<td>0.0%</td>
-<td>140.0</td>
-<td>560</td>
-</tr>
-<tr class="even">
-<td>군주</td>
-<td>40</td>
-<td>40</td>
-<td>100.0%</td>
-<td>360.0</td>
-<td>1440</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="s11-별도-일반-장수-비교">별도 일반 장수 비교</h2>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>194년 8세력</th>
-<th>90일 달성 / 300</th>
-<th>중앙 일수</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>V0.9.2</td>
-<td>137</td>
-<td>70.0</td>
-</tr>
-<tr class="even">
-<td>V0.9.3</td>
-<td>137</td>
-<td>70.0</td>
-</tr>
-<tr class="odd">
-<td>가신·자동 위임</td>
-<td>126</td>
-<td>60.0</td>
-</tr>
-<tr class="even">
-<td>추가 가족</td>
-<td>131</td>
-<td>60.0</td>
-</tr>
-</tbody>
-</table></div>
-<p>동일 시드 장수는 두 판본 모두 137회 완료했다. 첫 고능력 표본과 섞지 않았다.</p>
-<p>시간이 실제 증가한 21,786순마다 테스트 저장소에 쓰고 다시 읽었다. 날짜·지방 통치·군주 상태 불일치 0건, 정의한 필수 정지 조건 947회 중 누락 0건, 단순 성장 정지 0건이었다. 같은 작전 재알림 8회 시도 중 중복 0건, 다음 ID는 별도 알림이었다. 보류 50건은 실행·도시 변경·기한 임박·만료·거절·복구·기존 설정을 분리 검사했다. 모든 무작위 사건에 대한 전수 보장은 아니다. 원자료는 auto93, v092-auto, paired93, edges92, agenda93, safety93이다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r12"><small>12　ENDING-REPORT.md</small><h1 id="s12-엔딩-및-인생-기록">엔딩 및 인생 기록</h1>
-<p>통일 시점의 인물, 날짜·나이, 위명·국호, 평가, 가족·가신 이름, 장비와 최대 4개의 대표 군단·직속대를 스냅숏으로 남긴다. 조건을 만족한 업적을 모두 표시한다. 한 왕조 재건과 만능 영웅을 차례로 우선하고 그 외에는 아래 순서의 첫 업적을 대표로 삼는다. 없으면 ‘천하의 황제’를 사용한다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>황제 업적</th>
-<th>기준</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>천하무쌍의 황제</td>
-<td>무력 90 이상과 개인 승전 또는 점령</td>
-</tr>
-<tr class="even">
-<td>신산귀모의 황제</td>
-<td>지력 90 이상과 국가 위신 20 이상</td>
-</tr>
-<tr class="odd">
-<td>전설의 군신</td>
-<td>통솔 90 이상과 점령 또는 군단 승리 기록</td>
-</tr>
-<tr class="even">
-<td>백성의 황제</td>
-<td>정치 85 이상과 민심 75 이상인 도시가 절반 이상</td>
-</tr>
-<tr class="odd">
-<td>인덕의 황제</td>
-<td>매력 85 이상과 합병 또는 귀순</td>
-</tr>
-<tr class="even">
-<td>천하의 만능 영웅</td>
-<td>다섯 기본 능력 모두 90 이상</td>
-</tr>
-<tr class="odd">
-<td>가문의 영광</td>
-<td>배우자와 자녀 기록</td>
-</tr>
-<tr class="even">
-<td>충성스러운 가신단</td>
-<td>가신 3명 이상, 가신 중 공적 10 이상</td>
-</tr>
-<tr class="odd">
-<td>한 왕조의 재건</td>
-<td>한 세력을 군주 계승으로 이음</td>
-</tr>
-<tr class="even">
-<td>새로운 시대의 창시자</td>
-<td>군주 계승 외 건국</td>
-</tr>
-</tbody>
-</table></div>
-<p>장수 연대기에서는 무력·지력·승전·통솔·정치·신임·가신과 매력·가문 명성에 따라 여덟 가지 결말을 고른다. 평화로운 은퇴는 무조건 열려 있으며 전투·포로·필수 선택 중에는 기록할 수 없다. 은퇴 결말은 한 번만 기록한다. 인생 기록은 최대 240개이며 구형 저장본의 누락된 과거 날짜를 지어내지 않는다.</p>
-<p>통일 시험 100건에서 결말과 중복 실행 차단을 확인했다. 18개 조건의 모든 실제 생애 조합은 미검증이다. 신규 단편 여섯 주제 각 10개에 두 선택을 실행하고 10개 연속 이야기의 4개 분기씩을 실행했다. 160경로에서 같은 순 중복 선택 방지, 다시 불러오기, 연속 이야기 중간 장면과 마지막 효과의 차이를 확인했다. tests/v93/content.cjs 및 evidence/tales93.json에 경로별 선택과 효과가 있다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r13"><small>13　POSTGAME-REPORT.md</small><h1 id="s13-통일-후의-자유-생활과-국가-계승">통일 후의 자유 생활과 국가 계승</h1>
-<p>통일이 끝나면 민생·교육·복구와 일반 내정을 권장하고 도시는 치안에 맞춰 복구와 민생 방침을 적용한다. 시간은 계속 흐른다. 개인 수련·장비·교류와 가족 생활 메뉴를 계속 이용할 수 있다. 자동 생성한 외부 위협을 넣지 않았다.</p>
-<p>통일된 세계 100개에서 기존 세계 처리기를 720순씩 실행했다. 매년 72개 도시 보유, 남은 독립국·진군 없음, 전쟁 수 불변, 예비병 음수 없음, 저장 유효성을 검사했다. 마지막 상태 크기는 113,892~121,030바이트다. 검사 원자료는 peace93이다. 이는 세계 모의 시험이며 개별 가족의 모든 행동을 20년씩 검사한 결과는 아니다.</p>
-<p>군주직만 넘기거나 조건을 갖춘 성인 자녀로 주인공을 바꾸는 기존 기능을 이어 쓴다. 자녀 계승 12건에서 국가 재정·병력·시간 유지와 재로드를 확인했다. 브라우저에서도 즉위 후 10일을 보내고 새로고침한 뒤 자녀로 계승했다. 멸망 또는 양위 후 재야로 국가를 떠나려면 군단, 수송, 전쟁 및 교섭을 정리해야 한다. 이전 국가는 독립 ID로 최대 12개까지 보관한다. 재건 시험은 멸망 및 양위 각 1건으로 재건 가능한 거점으로의 위치를 설정한 조건 시험이다. 12대 연속 재건은 미검증이다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r14"><small>14　SAVE-MIGRATION-REPORT.md</small><h1 id="s14-저장-이전-및-복구">저장 이전 및 복구</h1>
-<p>기존 로컬 키와 버전 60을 유지한다. 새 저장에는 dataVersion 0.9.3을 기록한다. 이전 데이터에 front93, final93, 통일 기록과 연대기가 없으면 해당 기능을 이용할 때 초기화한다. V0.9.2에서 생성한 시험 세이브에는 철검 두 개, 장착 상태, 가신, 관할권, 군단, 군주 계승과 원정 중인 상태를 담았다. 원래 필드의 직렬화값을 새 엔진으로 읽은 값과 대조하고 10순 진행 후 전쟁 정산을 확인했다.</p>
-<h2 id="s14-복구-방법">복구 방법</h2>
+<a class="back" href="#top">↑ 목차</a></article><article id="r6"><small>06　README.md</small><h1 id="s6-삼국지-생존기--난세의-인생-v101">삼국지 생존기 · 난세의 인생 V1.0.1</h1>
+<p><a href="https://sillygold.github.io/3king/">GitHub Pages에서 실행</a> · <a href="https://sillygold.github.io/3king/reports.html">이번 성장 검사 보기</a></p>
+<p><code>SamgukjiSurvival-v1.0.1-WebFinal.html</code>을 브라우저로 열면 인터넷 연결 없이 플레이할 수 있다. 새 인물의 추천 방식은 <strong>영웅 성장</strong>이다. V1.0과 같은 속도를 원하면 초고속 성장을 선택한다. 이미 키운 인물은 원래 방식으로 계속 진행한다. <strong>이어하기 → 설정 → 성장 방식</strong>에서 해당 인물의 이후 성장 방식만 바꿀 수 있다.</p>
+<p>같은 브라우저와 사이트에서 기존 슬롯을 연다. 다른 브라우저나 HTML 파일로 옮길 때는 먼저 이전 게임의 저장 파일을 내보낸다. 기기 저장소를 지우면 로컬 기록이 사라질 수 있다. 이번 버전의 저장을 이전 게임에 가져오는 방식은 지원하지 않는다.</p>
+<h2 id="s6-빌드">빌드</h2>
+<p>Python 3.9 이상과 Node.js 22에서 아래 명령을 프로젝트 루트에서 실행한다. <code>index.html</code>은 개발용이고 <code>dist/index.html</code>과 버전명 HTML이 단일 파일 배포본이다. 이전 HTML은 회귀 비교에만 사용한다.</p>
+<div class="sourceCode" id="s6-cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="s6-cb1-1"><a href="#s6-cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> build.py</span>
+<span id="s6-cb1-2"><a href="#s6-cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tests/v101/verify.cjs</span>
+<span id="s6-cb1-3"><a href="#s6-cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tests/v101/simulate.cjs</span></code></pre></div>
+<h2 id="s6-전체-검사-재현">전체 검사 재현</h2>
+<p>긴 검사는 수 분 이상 걸린다. 유효성 검사에는 Python jsonschema, 보고서 변환에는 Pandoc, 브라우저 검사에는 playwright-core와 Chromium이 필요하다. 아래 마지막 두 브라우저 검사는 /usr/bin/chromium을 기준으로 작성했다.</p>
+<div class="sourceCode" id="s6-cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="s6-cb2-1"><a href="#s6-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-e</span></span>
+<span id="s6-cb2-2"><a href="#s6-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs</span>
+<span id="s6-cb2-3"><a href="#s6-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tests/v101/pilot.cjs</span>
+<span id="s6-cb2-4"><a href="#s6-cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> tests/v101/suite.sh <span class="op">&gt;</span>logs/suite101-final</span>
+<span id="s6-cb2-5"><a href="#s6-cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tests/hero/test.cjs <span class="at">--quick</span> <span class="op">&gt;</span>evidence/hero101.json</span>
+<span id="s6-cb2-6"><a href="#s6-cb2-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> v <span class="kw">in</span> tests/fixtures/v100.html dist/index.html</span>
+<span id="s6-cb2-7"><a href="#s6-cb2-7" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>
+<span id="s6-cb2-8"><a href="#s6-cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">BUILD</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$v</span><span class="st">&quot;</span> <span class="ex">node</span> <span class="at">-r</span> ./tests/v101/engine.cjs tests/v101/career.cjs</span>
+<span id="s6-cb2-9"><a href="#s6-cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="va">BUILD</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$v</span><span class="st">&quot;</span> <span class="ex">node</span> <span class="at">-r</span> ./tests/v101/engine.cjs tests/v101/natural.cjs 36</span>
+<span id="s6-cb2-10"><a href="#s6-cb2-10" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
+<span id="s6-cb2-11"><a href="#s6-cb2-11" aria-hidden="true" tabindex="-1"></a><span class="va">BUILD</span><span class="op">=</span>dist/index.html <span class="ex">node</span> <span class="at">-r</span> ./tests/v101/engine.cjs tests/v101/natural.cjs 36 2400</span>
+<span id="s6-cb2-12"><a href="#s6-cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tests/v101/browser.cjs <span class="op">&gt;</span>logs/browser101</span>
+<span id="s6-cb2-13"><a href="#s6-cb2-13" aria-hidden="true" tabindex="-1"></a><span class="va">BUILD</span><span class="op">=</span>dist/index.html <span class="ex">node</span> tests/v93/browser.cjs <span class="op">&gt;&gt;</span>logs/browser101</span>
+<span id="s6-cb2-14"><a href="#s6-cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/v101/capture.py</span></code></pre></div>
+<h2 id="s6-이식-자료와-압축파일-생성">이식 자료와 압축파일 생성</h2>
+<p>검사 원자료는 <code>evidence</code>에 들어 있다. 아래 명령은 동봉한 원자료와 현재 웹 빌드를 사용한다. 변경된 게임을 평가하려면 먼저 전체 검사를 다시 실행한다.</p>
+<div class="sourceCode" id="s6-cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="s6-cb3-1"><a href="#s6-cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> tests/v93/export.cjs</span>
+<span id="s6-cb3-2"><a href="#s6-cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/v101/report.py</span>
+<span id="s6-cb3-3"><a href="#s6-cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/v93/audit.py</span>
+<span id="s6-cb3-4"><a href="#s6-cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/v93/migrate.py</span>
+<span id="s6-cb3-5"><a href="#s6-cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/v93/schema.py</span>
+<span id="s6-cb3-6"><a href="#s6-cb3-6" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> tests/v93/reader.py</span>
+<span id="s6-cb3-7"><a href="#s6-cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> release.py</span></code></pre></div>
+<p><code>data/growth.js</code>는 경험치, <code>js/actions.js</code>는 직접 행동, <code>js/legend54.js</code>는 특별 성장, <code>js/save-manager.js</code>는 슬롯, <code>js/main.js</code>는 설정 전환을 담당한다. <code>tests/v101</code>은 새 검사와 통계, <code>tests/v93</code>은 이전부터 사용하는 통합 검사와 이식 도구다. 새 검사의 파일 이름과 범위는 REGRESSION-REPORT.md에 정리했다. 이전 최종 보고서 및 버전 번호가 붙은 과거 검사 자료는 해당 버전의 기록이다.</p>
+<p>UnityMigration에는 UTF-8 자료, 규칙, 입력별 기대 결과, 웹 기준 구현을 제공한다. 실제 C# 이식과 기기 성능 검사는 후속 단계다.</p>
+<a class="back" href="#top">↑ 목차</a></article><article id="r7"><small>07　UNITY-MIGRATION-GUIDE.md</small><h1 id="s7-unity-2d-이식-가이드">Unity 2D 이식 가이드</h1>
+<p>기준 데이터와 웹 규칙은 1.0.1이다. 이 묶음은 자료, 웹 기준 구현 및 검사 예다. Unity 프로젝트, C# 실행기, 모바일 네이티브 저장 변환기나 스프라이트는 포함하지 않는다.</p>
+<h2 id="s7-가져오는-순서">가져오는 순서</h2>
 <ol type="1">
-<li>진행 중 기록은 10일 처리마다 저장한다. 정기 보관은 슬롯마다 90일 간격 최대 5개다.</li>
-<li>통일 직전은 마지막 영토의 정산을 끝내고 즉위 확인을 하기 전이다. 통일 직후와 별도로 한 쌍을 보관한다.</li>
-<li>보관함에서 필요한 기록을 내보내거나 빈 슬롯에 복사한다. 통일 후 원본을 직접 덮어쓰지 않는다.</li>
-<li>저장 공간이 부족하면 날짜별 보관부터 정리한다. 브라우저의 사이트 데이터 삭제로 모든 로컬 슬롯을 잃을 수 있어 중요한 기록은 기기 파일로 내보내기를 권장한다.</li>
+<li>DATA-MANIFEST.json의 파일 경로, UTF-8 인코딩, 행 수, SHA-256을 대조한다. Schemas의 해당 파일을 읽고 schema와 rows를 확인한다. 서버 없이 StreamingAssets에서 읽을 수 있다. Dictionary와 혼합 배열이 있어 일반 JsonUtility만으로 역직렬화하기 어렵다. 배열 인덱스를 ID로 대체하거나 재정렬하지 않는다.</li>
+<li>장수·세력·지형·경험치 및 순수 계산부터 이식한다. Data/Officers와 CharacterVisuals는 id로 조인한다. Data/Cities/roads는 양방향 도로를 방향별로 담았다. 도시 이름은 실제 도시 ID다. 동적으로 만든 왕조의 표시명은 각 저장 데이터에 있다.</li>
+<li>GameRules/Web/index.html의 스크립트 순서로 공통 의존성을 확인한다. data/growth.js와 js/game-engine.js는 성장과 한 행동의 정산, time54.js는 자동 진행, realm.js는 세계 시간과 이동, faction-engine.js는 세력 활성 조건을 맡는다. 순을 건너뛰거나 같은 달에 두 번 정산하지 않는다.</li>
+<li>전투는 js/war.js, tactics.js, front56.js, objectives55.js, hero 및 v7에서 본다. 대결, 이동, 범위, 실제 피해, 승리, 전공의 순서와 난수 호출 횟수를 맞춘다. 세계 위임 전투는 v9/army.js 및 v92/campaign.js로 별도 계산한다. 전력 보정을 기술 애니메이션의 실제 발동으로 기록하지 않는다.</li>
+<li>v8은 가신·가족·개별 장비, v9는 도시와 군단, v92는 국가와 외교, v93은 안건·전선·왕조·엔딩이다. GameRules/RULES.md, EXACT-JS.md 및 같은 버전 전체 JS에서 수치 처리와 예외를 확인한다. main.js와 각 view는 명령과 표시를 연결한다. C#에서는 화면이 도메인 객체를 직접 변경하지 않게 한다.</li>
+<li>SaveSamples는 실제 게임의 시험 캐릭터 네 상태다. march는 원군 이동 중, found는 건국 후, last는 마지막 상대와 협상 전, ending은 통일 후다. 테스트 재현을 위해 저장 시각만 0으로 정규화했다. 전체 Web 상태를 역직렬화한 뒤 save-manager.js의 검증을 먼저 옮긴다. 병력 수는 소유국의 총계에서 할당하며 군단·동맹군을 다시 합하지 않는다. 안건을 재개하기 전 인물·소속·위치·기한을 재평가한다.</li>
+<li>TestVectors에서 건국 6경로, 성장·도시·전술·통일 비교 입력을 읽는다. 입력의 fixture는 GameRules/Web/tests의 생성 함수다. 전술은 start 이후의 draws 배열을 순서대로 소비하고, 준비 단계는 battles.cjs의 시드를 사용한다. 정수 오버플로는 JS의 하위 32비트를 유지한다. 도시간 이동, 외교, 성장, 전투 테스트를 먼저 맞춘 뒤 10일 단위 저장 전체를 비교한다. 테스트 소스 전체와 구버전 fixture는 웹 소스 ZIP에 있다.</li>
+<li>외형은 대표색 accent와 body, face, hair, beard, hat, helmet, clothing, armor, weapon, mount, expression을 사용한다. priority 1~10은 여포·관우·장비·조운·제갈량·조조·유비·손권·사마의·주유의 시범 제작 순서다. 기본 키는 기존 look51에서 유도했으며 아트 디렉션 참고값이다. 동적 인물은 고유 ID와 출생 시 고정한 외형 시드, 나이 단계와 장비 슬롯을 별도 보관한다. EnvironmentReferences의 행동과 공간은 그래픽 참조다. 애니메이션을 건너뛰어도 정산은 한 번만 한다.</li>
 </ol>
-<h2 id="s14-확인한-오류-경로">확인한 오류 경로</h2>
-<p>tests/v93/safety.cjs의 8개 묶음에서 이전 원정 이전, 중복 원군 차단, 손상본 복구, 잘못된 버전과 중복 군단 거부, 왕위와 즉위 전후 보관, 저장 실패 시 변경 취소, 5개 날짜와 전후 두 사본, 빈 슬롯 복원, 저장소 용량 초과를 확인했다. 용량 제한은 저장소의 쓰기 실패를 모의했다. 별도 Chromium에서 실제 localStorage와 새로고침을 검사했다. 양위·멸망 후 재건과 수도·건강 위기도 포함했다. 기존 구형 저장과 모든 진행 중 전술 전투의 조합을 새로 전수 검사하지는 않았다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r15"><small>15　UI-TEST-REPORT.md</small><h1 id="s15-모바일-화면과-무작위-조작">모바일 화면과 무작위 조작</h1>
-<p>Chromium의 오프라인 렌더러에서 테스트 상태를 주입해 실제 게임 뷰를 열었다. 태블릿과 휴대전화 크기는 CSS 픽셀이다. 캡처는 대사와 전투 결과가 들어 있는 검증용 저장 상태이며 자연 성장한 한 인물의 연속 기록은 아니다.</p>
-<div class="tbl" tabindex="0"><table>
-<thead>
-<tr class="header">
-<th>너비 × 높이</th>
-<th>화면</th>
-<th>44px 미달</th>
-<th>수평 넘침 또는 잘림</th>
-<th>잘못된 값</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>360 × 560</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<td>360 × 640</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>360 × 800</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<td>412 × 915</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>600 × 800</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<td>800 × 600</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>915 × 412</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="even">
-<td>1280 × 720</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-<tr class="odd">
-<td>1920 × 1080</td>
-<td>16</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-</tr>
-</tbody>
-</table></div>
-<p>16종 화면은 중요 안건함, 다중 전선, 전선 지휘, 연합 전황, 도시 특화, 천하 통일, 인생 연대기, 난세의 인생, 군주 정청, 국가 계승, 슬롯 1 · 보관함, 천하 이야기, 시간 진행 · 허창이다. 대상은 열린 대화창의 표시 중인 버튼·입력·선택과 체크박스의 레이블이다. 가로 2px 오차를 허용했다. 대화창의 세로 스크롤은 허용한다. 412px 16장, 800px 4장과 360px 1장을 별도 캡처 ZIP에 수록했다.</p>
-<h2 id="s15-조작-범위">조작 범위</h2>
-<p>허용한 메뉴 중 활성 버튼을 시드로 선택해 50묶음 × 100회, 총 5,000회 실행했다. 서로 다른 동작 키는 62개였다. 360×640과 800×480을 교대로 설정하고 10회 저장 상태 재로드를 포함했다. 대상 메뉴에서 페이지 실행 오류나 다음 선택 불가를 발견하지 못했다. 전투 배속과 모든 파괴적 조작, 기기 뒤로가기, 모든 확대율과 물리적 회전은 이 시험의 범위를 벗어난다. 스크립트 주입 없이 별도로 통일 버튼부터 황제 생활과 계승까지 검사했다. 실제 폴드8 및 저사양 스마트폰은 미검증이다.</p>
-<p>tests/v93/mobile.cjs, browser.cjs, fuzz.cjs와 evidence/layout93.json, fuzz93.json, webfinal.json을 참조한다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r16"><small>16　ASSET-LICENSES.md</small><h1 id="s16-v093-제작-기록">V0.9.3 제작 기록</h1>
+<h2 id="s7-한계와-권리">한계와 권리</h2>
+<p>관찰 스키마는 외부 저장의 의미 검증을 모두 수행하지 않는다. JS 콜백, 전투 AI, 선택 후효과는 원문과 함께 옮겨야 한다. 실제 Unity 로딩과 기기 최적화는 후속 작업이다. Licenses와 웹판 KNOWN-ISSUES를 우선 검토한다. 시각 자료의 키가 실제 역사 복식의 고증이나 상업 사용 권리를 보장하지 않는다.</p>
+<h2 id="s7-v101-성장-규칙">V1.0.1 성장 규칙</h2>
+<ol type="1">
+<li>Data/Skills/growth-modes.json의 defaultForNew가 참인 hero를 새 인물의 기본으로 쓴다. 기존 저장의 pace가 생략됐다면 fast다. normal은 과거 인물 전용으로 남긴다.</li>
+<li>growth.json의 level을 찾고 costColumn이 가리키는 값을 읽는다. other는 구형 판독기용 normal 값이다. level 0은 호환 행이고 100은 상승 종료다. 100의 비용 0을 반복 차감하지 않는다.</li>
+<li>GameRules/GROWTH-BALANCE-REPORT.md, SAVE-MIGRATION-REPORT.md 및 Web/data/growth.js를 함께 사용한다. 양수 반올림은 JS Math.round처럼 floor(x + 0.5)로 처리한다. C#의 기본 중간값 짝수 반올림과 차이가 생길 수 있다.</li>
+<li>TestVectors/growth-vectors.json에서 grow는 지정 능력치 1회의 변화, switch는 경험치를 새로 얻지 않은 모드 왕복이다. int 이외의 필드는 해당 계산에 불필요할 경우 생략했다. 난수는 이미 value에 반영했다. 입력별 expected와 대조한다.</li>
+<li>Data/Skills/growth-simulation.json의 summary는 각 연령의 기본 능력치 통계다. mode와 stat, plan으로 구분한다. 실전 능력치에 사용하면 안 된다. 상세 일정은 GameRules/GROWTH-SIMULATION-REPORT.md와 Web/tests/v101/schedule.cjs를 참고한다. 이전 버전 대조가 필요한 전체 검사와 V1.0 HTML은 소스 ZIP에 있다.</li>
+<li>관찰형 저장 스키마에 없는 선택 필드도 보존한다. state.normal101은 불리언, state.fractions54는 능력치 키별 정수 4개다. 샘플에 값이 없으면 진척률의 기준은 현재 경험치와 요구량이다.</li>
+</ol>
+<a class="back" href="#top">↑ 목차</a></article><article id="r8"><small>08　ASSET-LICENSES.md</small><h1 id="s8-v093-제작-기록">V0.9.3 제작 기록</h1>
 <p>전선도와 인장은 js/v93/view.js 및 css/v93.css의 자체 SVG와 스타일로 생성한다. 기존 게임의 도시 좌표, 회로, SD 캐릭터와 시스템 글꼴을 사용한다. data/v93/stories.js의 한국어 장면은 사용자 설정에서 새로 작성했다. 화면 기록은 오프라인 빌드를 Chromium에서 실행한 결과다. 웹 런타임에 외부 폰트, 이미지 번들 또는 유료 서비스가 추가되지 않았다. FINAL-ASSET-AUDIT.md와 하단 구판 내역을 함께 본다.</p>
-<h1 id="s16-v092--건국과-군주-정청-제작-기록">V0.9.2 · 건국과 군주 정청 제작 기록</h1>
+<h1 id="s8-v092--건국과-군주-정청-제작-기록">V0.9.2 · 건국과 군주 정청 제작 기록</h1>
 <p>이번 버전의 깃발은 js/v92/view.js에서 경로를 조합해 그린 자체 SVG이다. 여덟 외곽, 16색, 20자 문장과 사용자가 정한 글자를 시스템 글꼴로 그린다. 외부 글꼴 파일, 음원, 이미지와 상업용 게임 리소스는 추가하지 않았다. 군주 정청 CSS, 사건과 국가 서사, 수치와 규칙은 이 프로젝트용으로 작성했다.</p>
 <p>기존 SD 초상화와 세계 지도를 재사용한다. 관직·군주·지명 등은 기존 역사 및 문학 자료와 게임용 창작이 혼합되어 있다. 독립 경로와 국가 사건은 가상의 분기이며 역사적 사실을 단정하지 않는다. Unity 외형 문자열은 향후 연결용 키다. 실행 화면은 로컬 Chromium에서 캡처했다. 아래는 이전 버전의 고지다.</p>
-<h1 id="s16-v091--지방-관직과-도시-운영-제작-기록">V0.9.1 · 지방 관직과 도시 운영 제작 기록</h1>
+<h1 id="s8-v091--지방-관직과-도시-운영-제작-기록">V0.9.1 · 지방 관직과 도시 운영 제작 기록</h1>
 <p>도시 관청 배경은 이번 버전에서 직접 작성한 인라인 SVG다. 도독 관할 지도와 도로는 기존 게임의 도시 좌표와 연결 정보를 참조한다. 새 외부 이미지, 글꼴, 음원, 캐릭터 스프라이트와 외부 런타임 라이브러리를 추가하지 않았다.</p>
 <p>지방관 사건 100건과 이야기 15편의 문구 및 분기는 이번 버전에서 쓴 게임용 창작이다. 관직명과 지명은 역사 소재를 참조했으며 시설 효과·도시 특성·인사 규칙은 게임용 설정이다. JSON의 외형 키는 기존 SD 렌더러의 파생값과 향후 작업용 분류다. 상업 유통 권리의 법률 검증은 별도다.</p>
-<h1 id="s16-v08-인연과-가문-제작-기록">V0.8 인연과 가문 제작 기록</h1>
+<h1 id="s8-v08-인연과-가문-제작-기록">V0.8 인연과 가문 제작 기록</h1>
 <div class="tbl" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -1695,7 +1668,7 @@
 </tbody>
 </table></div>
 <p>기존 판본의 설명과 라이선스 메모를 아래에 유지한다. 소스 검토만으로 상업 출시의 법적 안전을 보증할 수는 없다.</p>
-<h1 id="s16-v07-신규-제작출처-기록">V0.7 신규 제작·출처 기록</h1>
+<h1 id="s8-v07-신규-제작출처-기록">V0.7 신규 제작·출처 기록</h1>
 <p>기준은 sillygold/3king의 V0.6.1 acf118cb458eb8ea2fbd2f4a781f31d574a7e476과 해당 소스 압축본이다. 사용자가 제공한 기획에 따라 기존 게임에 직접 작성했다. 작업 환경 날짜는 2026-12-27이다.</p>
 <div class="tbl" tabindex="0"><table>
 <thead>
@@ -1734,7 +1707,7 @@
 </tbody>
 </table></div>
 <p>명칭 확인에 사용한 공개 사료의 서지와 링크는 병종 도감에 정리했다. 사료 사이트의 이미지나 번역 문장을 게임에 옮기지 않았다. 기존 자산의 권리 관계에 별도 변경은 없다. 이 기록은 상업 출시의 법적 안전성 보증이 아니다. 이전판 기록은 아래에 보존했다.</p>
-<h1 id="s16-v061-제작-기록">V0.6.1 제작 기록</h1>
+<h1 id="s8-v061-제작-기록">V0.6.1 제작 기록</h1>
 <p>기준 V0.6의 사용자 프로젝트 3c337cb와 보존된 V0.5.6 개발 자료에서 분리했다. V0.6의 영웅 문구, 기술·사건·보직 데이터, 기존 SVG와 전장, Web Audio 및 시스템 글꼴을 이어서 사용한다. 신규 표시와 안내 문구는 Codex로 이 프로젝트에 직접 작성했다.</p>
 <div class="tbl" tabindex="0"><table>
 <thead>
@@ -1763,9 +1736,9 @@
 </tbody>
 </table></div>
 <p>새 외부 표시 의무는 확인되지 않았다. 과거 원본에 대한 별도 이용 허락이나 법적 보증을 의미하지 않는다. 상업 출시 전 아래 기존 미확인 사항을 계속 검토해야 한다.</p>
-<h1 id="s16-v056-변경-기록">V0.5.6 변경 기록</h1>
+<h1 id="s8-v056-변경-기록">V0.5.6 변경 기록</h1>
 <p>기존 2D 캐릭터·전장·지도·소리·폰트 구성을 유지했다. 거점 표식과 터치 영역은 저장소의 도형과 CSS로 작성했다. 새 외부 이미지, 음원 및 라이브러리를 실행본에 넣지 않았다. 비교 캡처 중 prior-로 시작하는 파일은 V0.5.5, 나머지는 이번 개발 중 Chromium 실행 화면이다. 아래 종전의 출처 확인 한계는 계속 적용된다.</p>
-<h1 id="s16-v055-제작-및-확인-기록">V0.5.5 제작 및 확인 기록</h1>
+<h1 id="s8-v055-제작-및-확인-기록">V0.5.5 제작 및 확인 기록</h1>
 <div class="tbl" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -1803,7 +1776,7 @@
 </tbody>
 </table></div>
 <p>신규 제작에는 다른 게임의 원화, 이미지 생성 서비스, 외부 라이브러리 또는 별도 음원을 쓰지 않았다. 프로젝트의 상용 이용 권한은 기존 소스의 최초 제작·계약 기록과 적용 약관 확인이 필요하다. 파일별 점검 결과와 미확인 항목은 COPYRIGHT-AUDIT-REPORT.md에 정리했다.</p>
-<h1 id="s16-v054-추가-제작-기록">V0.5.4 추가 제작 기록</h1>
+<h1 id="s8-v054-추가-제작-기록">V0.5.4 추가 제작 기록</h1>
 <div class="tbl" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -1835,7 +1808,7 @@
 </tbody>
 </table></div>
 <p>새 이미지·폰트·오디오·외부 라이브러리·유료 API를 추가하지 않았다. 장수 SD, 장비, 지형, 효과음 및 데이터의 기존 제작 내역은 아래 기록을 유지한다. 상용 출시의 최종 권리 검토는 별도다.</p>
-<h1 id="s16-v053-추가-그래픽-기록">V0.5.3 추가 그래픽 기록</h1>
+<h1 id="s8-v053-추가-그래픽-기록">V0.5.3 추가 그래픽 기록</h1>
 <div class="tbl" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -1868,7 +1841,7 @@
 </table></div>
 <p>새 작업에는 상용 게임 자료, 별도 폰트, 외부 이미지나 음원, 이미지 생성 서비스를 사용하지 않았다. 자체 제작분에 별도 제3자 상업 이용 제한은 식별되지 않았다. 기존 프로젝트 전체의 권리 귀속 및 앱스토어 심사는 출시 전 별도 확인 대상이다. 다음은 기존 제작 이력이다.</p>
 <hr />
-<h1 id="s16-에셋-제작이용-기록">에셋 제작·이용 기록</h1>
+<h1 id="s8-에셋-제작이용-기록">에셋 제작·이용 기록</h1>
 <p>제작 기준일은 2026-06-08이다. 이 버전의 신규 그림은 Codex가 프로젝트용으로 SVG 도형과 CSS를 코드로 작성했다. 이미지 생성 서비스, 기존 게임 그림, 내려받은 일러스트와 추출 소스를 쓰지 않았다. 렌더러는 브라우저다. 아래 ‘자체 코드’는 별도 외부 에셋 라이선스를 적용하지 않았다는 뜻이다. 프로젝트 전체를 공개 라이선스로 배포한다는 의미는 없다.</p>
 <div class="tbl" tabindex="0"><table>
 <thead>
@@ -1946,7 +1919,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="s16-v05에서-제외한-파일">V0.5에서 제외한 파일</h2>
+<h2 id="s8-v05에서-제외한-파일">V0.5에서 제외한 파일</h2>
 <div class="tbl" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -1990,7 +1963,7 @@
 </table></div>
 <p>구판 원본은 복구용으로 작업 환경에 별도 보존했다. 공개 게임·소스·배포 ZIP에는 위 에셋을 넣지 않았다. 배포 HTML에서 구 파일명, 외부 폰트, 외부 이미지와 다운로드 스크립트를 확인했고 오프라인 실행 중 외부 요청은 0건이었다. SVG 네임스페이스 식별자는 네트워크 요청을 만들지 않는다.</p>
 <p>상업 출시 전 구판 소스 사용 권한과 기존 문구·아이콘별 제작 경위, AI 도구 이용 약관 적용 범위를 권리자와 확인할 필요가 있다. 이 기록은 법적 승인서가 아니다.</p>
-<a class="back" href="#top">↑ 목차</a></article><article id="r17"><small>17　FINAL-ASSET-AUDIT.md</small><h1 id="s17-최종-에셋-확인">최종 에셋 확인</h1>
+<a class="back" href="#top">↑ 목차</a></article><article id="r9"><small>09　FINAL-ASSET-AUDIT.md</small><h1 id="s9-최종-에셋-확인">최종 에셋 확인</h1>
 <p>2026-12-28 작업 환경에서 실행 HTML의 참조와 로컬 모듈을 대조했다. 대상은 실행 파일에 들어가는 135개 소스 및 index.html이다. 파일 단위 기술 검사이며 권리자의 법률 의견은 포함하지 않는다.</p>
 <div class="tbl" tabindex="0"><table>
 <thead>
@@ -2059,7 +2032,7 @@
 </tbody>
 </table></div>
 <p>구판 제거 목록의 이미지·서체 파일이 현재 실행 경로에 없는지 확인했다. 상업 출시 전 사용자 소유의 구판 원본, 계정 약관 및 관련 권리 계약을 확인해야 한다. 확인되지 않은 외부 자료가 발견되면 사용을 중지하고 원본 제작물로 교체한다. 테스트용 과거 HTML은 배포 런타임에서 참조하지 않는다.</p>
-<h2 id="s17-실행-소스별-sha-256">실행 소스별 SHA-256</h2>
+<h2 id="s9-실행-소스별-sha-256">실행 소스별 SHA-256</h2>
 <div class="tbl" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -2194,7 +2167,7 @@
 </tr>
 <tr class="even">
 <td>data/growth.js</td>
-<td>2e32799d71c6cc079f600aa5fb66c85a98f7c6d26dfc438abd594f06d543b8a4</td>
+<td>752dd4ab37b6e37f11bac8757ad7379d5e2a98f6dd9b7b0595bc1f249033d22f</td>
 </tr>
 <tr class="odd">
 <td>data/stories.js</td>
@@ -2238,7 +2211,7 @@
 </tr>
 <tr class="odd">
 <td>js/actions.js</td>
-<td>f39e471e46249311ff15df5e71ca6d9819d2a47df59ff566a017638a853fe9fb</td>
+<td>84ca8f95d3414db9849e76b803406633a5f54a646b4b6e2b306f76621a3afb77</td>
 </tr>
 <tr class="even">
 <td>js/recruit.js</td>
@@ -2250,7 +2223,7 @@
 </tr>
 <tr class="even">
 <td>js/game-engine.js</td>
-<td>480e0b154c0a92ba1b34678d3db5df6da184b56008239126fd69ef9b129f337d</td>
+<td>026111ba06cf57de750e7a867baa1e140129ddb21dd4829db956e23be427044f</td>
 </tr>
 <tr class="odd">
 <td>data/quests.js</td>
@@ -2346,7 +2319,7 @@
 </tr>
 <tr class="even">
 <td>js/legend54.js</td>
-<td>f1b85015f6d0a8db7edd3c4190cd99a68f6ab7ef35eaf81a87527be95f1aa631</td>
+<td>fb280011e10e3983798c5f504ba1fca145f797f6ec486356d690f1fe613dd512</td>
 </tr>
 <tr class="odd">
 <td>js/heroes54.js</td>
@@ -2354,7 +2327,7 @@
 </tr>
 <tr class="even">
 <td>js/save-manager.js</td>
-<td>854b5d4f0f567f9d5bd4dad1576a94182fe0ff1da67e9cb09482ebf4ed3cfbcd</td>
+<td>092550295e5cd09b3fd2d39c3b48e389d4d935d69c15c1898cf1d37c9410baf0</td>
 </tr>
 <tr class="odd">
 <td>js/hero/core.js</td>
@@ -2462,7 +2435,7 @@
 </tr>
 <tr class="odd">
 <td>js/v8/family.js</td>
-<td>a08c2fa59506f67966942374925a15468fe17160847d8244f69858a7d855f186</td>
+<td>2ef5399dd36b3b80826c29252ab28606e46c830e2be3af8eced58c3873891ff6</td>
 </tr>
 <tr class="even">
 <td>js/v8/journal.js</td>
@@ -2570,7 +2543,7 @@
 </tr>
 <tr class="even">
 <td>js/ui-manager.js</td>
-<td>a4a2ac5a5fef433a438a8fc802002d1aca6cfb08cbd5248cfa0b90da1a8d2c6a</td>
+<td>1b0a59fbf624b5c9d9726343a2f736b61e9bb33c965665e1801f1c78d2bd1af1</td>
 </tr>
 <tr class="odd">
 <td>js/panels.js</td>
@@ -2610,23 +2583,8 @@
 </tr>
 <tr class="even">
 <td>js/main.js</td>
-<td>57fe8dadf139bc480d0ef3ab76e65db4d8c95bc57d450732ef06632819836058</td>
+<td>5bf6c40e6911ef7ef7742b48b684e6543ec87f2c2dcba733c9211f9c6faf4754</td>
 </tr>
 </tbody>
 </table></div>
-<a class="back" href="#top">↑ 목차</a></article><article id="r18"><small>18　UNITY-MIGRATION-GUIDE.md</small><h1 id="s18-unity-2d-이식-가이드">Unity 2D 이식 가이드</h1>
-<p>기준 데이터와 웹 규칙은 0.9.3이다. 이 묶음은 자료, 웹 기준 구현 및 검사 예다. Unity 프로젝트, C# 실행기, 모바일 네이티브 저장 변환기나 스프라이트는 포함하지 않는다.</p>
-<h2 id="s18-가져오는-순서">가져오는 순서</h2>
-<ol type="1">
-<li>DATA-MANIFEST.json의 파일 경로, UTF-8 인코딩, 행 수, SHA-256을 대조한다. Schemas의 해당 파일을 읽고 schema와 rows를 확인한다. 서버 없이 StreamingAssets에서 읽을 수 있다. Dictionary와 혼합 배열이 있어 일반 JsonUtility만으로 역직렬화하기 어렵다. 배열 인덱스를 ID로 대체하거나 재정렬하지 않는다.</li>
-<li>장수·세력·지형·경험치 및 순수 계산부터 이식한다. Data/Officers와 CharacterVisuals는 id로 조인한다. Data/Cities/roads는 양방향 도로를 방향별로 담았다. 도시 이름은 실제 도시 ID다. 동적으로 만든 왕조의 표시명은 각 저장 데이터에 있다.</li>
-<li>GameRules/Web/index.html의 스크립트 순서로 공통 의존성을 확인한다. data/growth.js와 js/game-engine.js는 성장과 한 행동의 정산, time54.js는 자동 진행, realm.js는 세계 시간과 이동, faction-engine.js는 세력 활성 조건을 맡는다. 순을 건너뛰거나 같은 달에 두 번 정산하지 않는다.</li>
-<li>전투는 js/war.js, tactics.js, front56.js, objectives55.js, hero 및 v7에서 본다. 대결, 이동, 범위, 실제 피해, 승리, 전공의 순서와 난수 호출 횟수를 맞춘다. 세계 위임 전투는 v9/army.js 및 v92/campaign.js로 별도 계산한다. 전력 보정을 기술 애니메이션의 실제 발동으로 기록하지 않는다.</li>
-<li>v8은 가신·가족·개별 장비, v9는 도시와 군단, v92는 국가와 외교, v93은 안건·전선·왕조·엔딩이다. GameRules/RULES.md, EXACT-JS.md 및 같은 버전 전체 JS에서 수치 처리와 예외를 확인한다. main.js와 각 view는 명령과 표시를 연결한다. C#에서는 화면이 도메인 객체를 직접 변경하지 않게 한다.</li>
-<li>SaveSamples는 실제 게임의 시험 캐릭터 네 상태다. march는 원군 이동 중, found는 건국 후, last는 마지막 상대와 협상 전, ending은 통일 후다. 테스트 재현을 위해 저장 시각만 0으로 정규화했다. 전체 Web 상태를 역직렬화한 뒤 save-manager.js의 검증을 먼저 옮긴다. 병력 수는 소유국의 총계에서 할당하며 군단·동맹군을 다시 합하지 않는다. 안건을 재개하기 전 인물·소속·위치·기한을 재평가한다.</li>
-<li>TestVectors에서 건국 6경로, 성장·도시·전술·통일 비교 입력을 읽는다. 입력의 fixture는 GameRules/Web/tests의 생성 함수다. 전술은 start 이후의 draws 배열을 순서대로 소비하고, 준비 단계는 battles.cjs의 시드를 사용한다. 정수 오버플로는 JS의 하위 32비트를 유지한다. 도시간 이동, 외교, 성장, 전투 테스트를 먼저 맞춘 뒤 10일 단위 저장 전체를 비교한다. 테스트 소스 전체와 구버전 fixture는 웹 소스 ZIP에 있다.</li>
-<li>외형은 대표색 accent와 body, face, hair, beard, hat, helmet, clothing, armor, weapon, mount, expression을 사용한다. priority 1~10은 여포·관우·장비·조운·제갈량·조조·유비·손권·사마의·주유의 시범 제작 순서다. 기본 키는 기존 look51에서 유도했으며 아트 디렉션 참고값이다. 동적 인물은 고유 ID와 출생 시 고정한 외형 시드, 나이 단계와 장비 슬롯을 별도 보관한다. EnvironmentReferences의 행동과 공간은 그래픽 참조다. 애니메이션을 건너뛰어도 정산은 한 번만 한다.</li>
-</ol>
-<h2 id="s18-한계와-권리">한계와 권리</h2>
-<p>관찰 스키마는 외부 저장의 의미 검증을 모두 수행하지 않는다. JS 콜백, 전투 AI, 선택 후효과는 원문과 함께 옮겨야 한다. 실제 Unity 로딩과 기기 최적화는 후속 작업이다. Licenses와 웹판 KNOWN-ISSUES를 우선 검토한다. 시각 자료의 키가 실제 역사 복식의 고증이나 상업 사용 권리를 보장하지 않는다.</p>
 <a class="back" href="#top">↑ 목차</a></article></main></body></html>

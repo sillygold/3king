@@ -1,6 +1,6 @@
 # Unity 2D 이식 가이드
 
-기준 데이터와 웹 규칙은 0.9.3이다. 이 묶음은 자료, 웹 기준 구현 및 검사 예다. Unity 프로젝트, C# 실행기, 모바일 네이티브 저장 변환기나 스프라이트는 포함하지 않는다.
+기준 데이터와 웹 규칙은 1.0.1이다. 이 묶음은 자료, 웹 기준 구현 및 검사 예다. Unity 프로젝트, C# 실행기, 모바일 네이티브 저장 변환기나 스프라이트는 포함하지 않는다.
 
 ## 가져오는 순서
 
@@ -16,3 +16,12 @@
 ## 한계와 권리
 
 관찰 스키마는 외부 저장의 의미 검증을 모두 수행하지 않는다. JS 콜백, 전투 AI, 선택 후효과는 원문과 함께 옮겨야 한다. 실제 Unity 로딩과 기기 최적화는 후속 작업이다. Licenses와 웹판 KNOWN-ISSUES를 우선 검토한다. 시각 자료의 키가 실제 역사 복식의 고증이나 상업 사용 권리를 보장하지 않는다.
+
+## V1.0.1 성장 규칙
+
+1. Data/Skills/growth-modes.json의 defaultForNew가 참인 hero를 새 인물의 기본으로 쓴다. 기존 저장의 pace가 생략됐다면 fast다. normal은 과거 인물 전용으로 남긴다.
+2. growth.json의 level을 찾고 costColumn이 가리키는 값을 읽는다. other는 구형 판독기용 normal 값이다. level 0은 호환 행이고 100은 상승 종료다. 100의 비용 0을 반복 차감하지 않는다.
+3. GameRules/GROWTH-BALANCE-REPORT.md, SAVE-MIGRATION-REPORT.md 및 Web/data/growth.js를 함께 사용한다. 양수 반올림은 JS Math.round처럼 floor(x + 0.5)로 처리한다. C#의 기본 중간값 짝수 반올림과 차이가 생길 수 있다.
+4. TestVectors/growth-vectors.json에서 grow는 지정 능력치 1회의 변화, switch는 경험치를 새로 얻지 않은 모드 왕복이다. int 이외의 필드는 해당 계산에 불필요할 경우 생략했다. 난수는 이미 value에 반영했다. 입력별 expected와 대조한다.
+5. Data/Skills/growth-simulation.json의 summary는 각 연령의 기본 능력치 통계다. mode와 stat, plan으로 구분한다. 실전 능력치에 사용하면 안 된다. 상세 일정은 GameRules/GROWTH-SIMULATION-REPORT.md와 Web/tests/v101/schedule.cjs를 참고한다. 이전 버전 대조가 필요한 전체 검사와 V1.0 HTML은 소스 ZIP에 있다.
+6. 관찰형 저장 스키마에 없는 선택 필드도 보존한다. state.normal101은 불리언, state.fractions54는 능력치 키별 정수 4개다. 샘플에 값이 없으면 진척률의 기준은 현재 경험치와 요구량이다.
