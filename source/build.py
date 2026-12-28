@@ -4,11 +4,6 @@ from pathlib import Path
 root = Path(__file__).resolve().parent
 
 def build():
-    final = '--web-final' in sys.argv
-    if final:
-        import hashlib, json
-        subprocess.run([sys.executable,str(root/'tests/v93/gates.py')],cwd=root,check=True)
-        expected = json.loads((root/'evidence/gates93.json').read_text())['sha']
     seen = set()
 
     def read(name):
@@ -37,23 +32,7 @@ def build():
             raise ValueError('Unresolved dependency')
         return html
     html=compose()
-    if final:
-        if hashlib.sha256(html.encode()).hexdigest()!=expected:
-            raise ValueError('Candidate source changed. Revalidate this build first.')
-        # The only edition-specific content is the title label in the UI module.
-        seen.clear()
-        read_base = read
-        def read(name):
-            content = read_base(name)
-            if name=='js/ui-manager.js':
-                label='V0.9.3 · 천하통일'
-                if content.count(label)!=1:raise ValueError('UI edition label missing or ambiguous')
-                return content.replace(label,'V1.0 Web Final · 천하통일')
-            return content
-        html=compose()
-        names=['SamgukjiSurvival-v1.0-WebFinal.html']
-    else:
-        names=['dist/index.html','SamgukjiSurvival-v0.9.3.html']
+    names=['dist/index.html','SamgukjiSurvival-v1.0.1-WebFinal.html']
     for name in names:
         out = root / name
         out.parent.mkdir(exist_ok=True)

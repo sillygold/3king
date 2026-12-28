@@ -73,10 +73,21 @@ function addTrait(s,name,notes){
  s.traits.push(name);
  notes.push((traits[name].rare?'희귀 특성 · ':'특성 · ')+name);
 }
-const quick54=s=>!!s&&(!s.pace||s.pace==='fast');
+// Only the player's tariff changes in hero mode. Older saves without a pace used fast.
+G.defaultPace='hero';
+G.paces={hero:'영웅 성장',fast:'초고속 성장',real:'현실 성장',normal:'일반 성장 (구버전)'};
+G.growthBands=[
+ // from, hero, fast (V1.0), legacy normal & real
+ [0,15,15,20], [30,20,20,30], [40,30,30,50], [50,54,45,80],
+ [60,195,65,130], [70,350,90,300], [80,470,130,650], [85,570,180,650],
+ [90,710,300,1300], [95,1400,500,2500], [98,2450,800,2500], [100,0,0,0]
+];
+const costs=Array.from({length:101},(_,l)=>G.growthBands.findLast(row=>row[0]<=l));
+const quick54=s=>!!s&&(!s.pace||s.pace==='fast'||s.pace==='hero');
 function need(l,s){
- if(quick54(s))return l>=100?0:l<30?15:l<40?20:l<50?30:l<60?45:l<70?65:l<80?90:l<85?130:l<90?180:l<95?300:l<98?500:800;
- return l>=100?0:l<30?20:l<40?30:l<50?50:l<60?80:l<70?130:l<80?300:l<90?650:l<95?1300:2500}
+ // No state means an old (<0.5.4) meter, used by the historical save converter.
+ return costs[l][s?.pace==='hero'?1:quick54(s)?2:3]
+}
 // Keep the original fraction while switching pace without earning anything.
 G.switch54=(s,pace,legacy=false)=>{
  if(!Object.hasOwn(G.paces,pace))return;
@@ -86,9 +97,12 @@ G.switch54=(s,pace,legacy=false)=>{
   if(!cost||cost===next)continue;
   const ratio=s.fractions54?.[k],prev=s.xp[k];
   if(!Number.isInteger(prev)||prev<0||prev>=cost)throw Error('성장 경험치 오류');
-  const [a,b]=ratio&&ratio[0]===v&&ratio[3]===prev?ratio.slice(1,3):[prev,cost];
+  const exact=ratio&&ratio[0]===v&&ratio[3]===prev&&
+   Math.min(cost-1,Math.round(ratio[1]*cost/ratio[2]))===prev;
+  const [a,b]=exact?ratio.slice(1,3):[prev,cost];
   const x=Math.min(next-1,Math.round(a*next/b));
   if(a)(s.fractions54??={})[k]=[v,a,b,x];
+  else if(s.fractions54)delete s.fractions54[k];
   s.xp[k]=x;
  }
  if(!legacy)s.pace=pace;
@@ -130,14 +144,13 @@ function init(s,r){
 }
 // The XP meter and old balances stay denominated in the same units.
 function tier52(level){return level<40?3:level<50?2.5:level<60?2:level<70?1.5:level<80?1.2:1}
-G.paces={fast:'쾌속 성장',normal:'일반 성장',real:'현실 성장'};
 G.rate53=(s,v)=>s.pace==='normal'?1:s.pace==='real'?.75:v<50?2:v<70?1.8:v<80?1.5:v<90?1.3:v<95?1.1:1;
 function gain(s,k,value,ctx,source=''){
  if(!K.includes(k)||!Number.isFinite(value)||value<=0||ctx.ticks===0)return;
  const speed=aptitude(s,k),age=ageRate(s,k),level=s.stats[k],gap=s.cap[k]-level;
  if(level>=100)return;
  if(gap<=1&&['mentor','history'].includes(source)&&s.cap[k]<100){s.cap[k]++;ctx.notes.push(G.labels[k]+' 잠재력 돌파')}
- const quick=!s.pace||s.pace==='fast',rate53=quick?1:G.rate53(s,level);
+ const quick=quick54(s),rate53=quick?1:G.rate53(s,level);
  const efficiency=quick?1:level<70?(gap<=0?.97:1):gap<=0?.58:gap<=3?.73:gap<=7?.88:1;
  const b=(k==='int'?(G.gear?.(s,3)||0)*6:0)+bonus(s,k)+bonus(s,'all')+(s.origin==='고아'?7:0)+(source==='mentor'?bonus(s,'learn'):0);
  const rate=quick?1:tier52(level),method=ctx.method52||1,repeat=quick?1:ctx.repeat52||1;
