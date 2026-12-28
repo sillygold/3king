@@ -1,1 +1,1 @@
-{"schema":"0.9.2","rows":[{"id":"abdicate","name":"군주직 양위","adult":18,"officeId":"office/14","requiresConsent":true},{"id":"child","name":"성인 자녀 가문 계승","adult":18,"officeId":"office/14","requiresConsent":true}]}
+{"schema":"0.9.3","rows":[{"id":"abdicate","name":"군주직 양위","adult":18,"officeId":"office/14","requiresConsent":true},{"id":"child","name":"성인 자녀 가문 계승","adult":18,"officeId":"office/14","requiresConsent":true}]}

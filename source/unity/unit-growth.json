@@ -1,0 +1,1 @@
+{"schema":"0.9.3","rows":[{"id":"grade/0","name":"신병","xp":0},{"id":"grade/1","name":"숙련병","xp":50},{"id":"grade/2","name":"베테랑","xp":150},{"id":"grade/3","name":"정예병","xp":300},{"id":"grade/4","name":"최정예","xp":500},{"id":"grade/5","name":"전설의 군단","xp":800}]}
