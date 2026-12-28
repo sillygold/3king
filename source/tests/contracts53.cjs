@@ -14,7 +14,8 @@ const save=(obj,version=54)=>{
  const c=v.load(1).state;A.deepEqual(c,JSON.parse(JSON.stringify(b.state)));return c;
 };
 let s=JSON.parse(fs.readFileSync(__dirname+'/v052.json')).state;
-const original=clone(s);G.H.init(original);s=save(s,52);A.deepEqual(s,original);
+// v0.8 adds a per-instance ledger during migration. Keep full equality, including the old fields.
+const original=clone(s);G.H.init(original);G.Kin.migrate(original);s=save(s,52);A.deepEqual(s,original);
 for(const pace of ['real','normal','fast']){s.pace=pace;s=save(s);A.deepEqual(s.xp,original.xp);A.deepEqual(s.stats,original.stats)}
 for(const type of ['duel','debate']){
  s=make();const n='화타';same(s,n);s.rank=5;

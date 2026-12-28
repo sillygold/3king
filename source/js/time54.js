@@ -77,7 +77,8 @@ function single(s,plan,left,r){
   else G.court(s,'request',r);
  }
  const o=q.order,d=G.plan53(s);
- if(o&&(groups[k]||d.slack<=0)){
+ if(o?.delegate8&&groups[k])return s.streak>=3&&left<2?err("가신이 군령 수행 중"):rest();
+ if(!o?.delegate8&&o&&(groups[k]||d.slack<=0)){
   if(only||!groups[k]&&a.delegate===false||!(groups[k]||groups.jobs).includes(o.type)||o.story)return err('군주 명령 확인 · '+G.orderName61(o));
   if(!o.stage){const take=G.court(s,'yes',r);if(take.error)return take}
   if(s.city!==o.city){
@@ -141,7 +142,7 @@ G.step55=(s,b,r=Math.random)=>{
  for(const [k,v] of Object.entries(log.exp||{}))b.exp[k]=(b.exp[k]||0)+v;
  b.actions.push(log.choice);
  const fresh=(list,point)=>list.slice(0,point?Math.max(0,list.indexOf(point)):list.length);
- b.news.push(...fresh(q.feed,head),...fresh(s.news,bulletin).map(x=>x.date+' · '+(G.byId[x.id]?.tag||'전령')), ...log.notes.filter(v=>/^월 봉록/.test(v)));
+ b.news.push(...fresh(q.feed,head),...fresh(s.news,bulletin).map(x=>x.date+' · '+(G.byId[x.id]?.tag||'전령')), ...log.notes.filter(v=>/^(월 봉록|가신 |가족 |혼인 기념일)|가신 연병|세 · (유년기|기초 교육|재능 발견|진로 준비|성인)/.test(v)));
  if(q.ordersWon>b.before.orders&&log.deltas.some(x=>x.key==='merit'))b.news.push(log.title+' · 공적 갱신');
  if(b.news.length>100)b.news.splice(0,b.news.length-100);
  collect();
@@ -162,6 +163,7 @@ G.step55=(s,b,r=Math.random)=>{
    }
   }
  }
+ if(!stop&&G.H.safe(s)){const event=G.Kin.pending(s);if(event?.urgent)stop=event.title}
  if(stop||s.showCard)b.special++;
  if(!stop&&s.fid!==f)stop='소속 변경';
  if(!stop&&s.rank!==rank)stop='승진';

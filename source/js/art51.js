@@ -74,13 +74,14 @@ const cache=new Map();
 function sd(name,group='',s=G.view,mood=-1){
  const player=name==='검객'&&s,gear=player?s.equip:{},a=player?s.look.slice():look51(name),sp=player?null:specs[name],p=G.people[name];
  const age=player?G.age(s):s&&p?G.npcAge(s,name):name==='황충'||name==='황개'?64:33;
+ const juvenile=player&&s.kin8?.born!=null&&age<18;
  const stage=age<20?0:age<40?1:age<60?2:3;
  const missing=!player&&s&&({관우:'청룡언월도',여포:'방천화극',장비:'장팔사모',제갈량:'백우선'})[name];
  const handed=!!(missing&&s.owners[missing]==='나');
- const key=JSON.stringify([name,stage,a,gear,mood,group,G.low,!!player,handed]);
+ const key=JSON.stringify([name,stage,juvenile&&age<6,juvenile,a,gear,mood,group,G.low,!!player,handed]);
  if(cache.has(key))return cache.get(key);
  let [face,hair,eyes,beard,tone,robe,col,brow,helm,plate,hat,exp]=a;
- const woman=/^(초선|왕이|채염|손상향|축융부인|신헌영|미부인|황월영|손노반|오국태|대교|소교)$|여인|어머니|소녀|아가씨/.test(name);
+ const woman=G.Kin?.women?.has(name)||/^(초선|왕이|채염|손상향|축융부인|신헌영|미부인|황월영|손노반|오국태|대교|소교)$|여인|어머니|소녀|아가씨/.test(name);
  let heavy=player?!!gear[1]&&gear[1]!=='마포옷':p?p.str>=72:/병|무사|장수|무장|장군|위사/.test(name);
  let head=player?'knot':woman?'bloom':heavy?'silver':p&&p.int>=70?'wing':/농|노인|어부/.test(name)?'reed':'band',w=player?weaponId(gear[0]):heavy?1+helm%4:0;
  if(sp){
@@ -91,6 +92,7 @@ function sd(name,group='',s=G.view,mood=-1){
  if(handed)w=w===5?6:1;
  if(mood>=0)exp=mood;
  if(player&&heavy){plate=hash(gear[1])%20;head='silver';helm=plate}
+ if(juvenile){beard=0;head=age<6?"twins":age<12?"band":"knot";w=0}
  if(!player&&(woman||stage===0))beard=0;
  if(!player&&!woman&&stage>1&&!beard)beard=3;
  const c=colors[col],d=colors[(col+4+robe%3)%14],sk=skin[tone],hairC=stage===3?'#e1ded0':stage===2?'#615258':name==='손권'?'#92432a':['#352631','#382d3a','#4a2f2c','#27283b'][hair%4];
@@ -145,6 +147,7 @@ function sd(name,group='',s=G.view,mood=-1){
  top+=path('M45 29L60 34L65 14L70 34L85 29L65 50Z',trim)+oval(65,37,4,head==='lion'?ink:gem,5,1.5)
  }
  if(woman)top+=at(87,34,[0,72,144,216,288].map(i=>at(0,0,oval(0,-7,5,d,6,1),1,i)).join('')+oval(0,0,4,gold));
+ if(juvenile&&age<6)body='<g transform="translate(13 16) scale(.8)">'+body+"</g>";
  const sword=at(98,106,weapon(w),.87,w===5?18:14)+pair(oval(33,110,6,sk,6,2));
  let html=`<span class="portrait ${group}"><svg viewBox="0 0 130 152" aria-hidden="true" stroke="${ink}" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">${oval(65,142,42,'#59342430',6)}${pair(path('M28 49Q26 83 16 93L42 88L44 48Z',hairC))}${body}${top}${sword}</svg></span>`;
  if(cache.size>=144)cache.delete(cache.keys().next().value);cache.set(key,html);return html

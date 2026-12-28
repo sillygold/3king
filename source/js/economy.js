@@ -27,7 +27,7 @@ function stock(s,r){
 }
 function add(s,n){
  if(heirlooms[n]){if(s.owners[n]==='나')return false;s.owners[n]='나'}
- s.pack[n]=(s.pack[n]||0)+1;G.L.record(s,n);
+ s.pack[n]=(s.pack[n]||0)+1;G.L.record(s,n);G.Kin.addItem(s,n);
  if(s.acquired){s.acquired[n]=++s.serial}
  return true;
 }
@@ -85,13 +85,13 @@ function deal(s,op,n){
   if(s.market[k]?.turn!==s.turn)s.market[k]={turn:s.turn,sold:0};
   s.market[k].sold++;s.stats.gold-=cost;add(s,n);s.sources[n]=G.date(s)+' · '+s.city+' 시장';return true;
  }
- if(!owned)return false;
+ if(!owned||a&&!G.Kin.available(s,n))return false;
  if(op==='wear'&&a){if(s.equip[a.t]===n)delete s.equip[a.t];else s.equip[a.t]=n;return true}
  if(op!=='sell'||a?.custom||s.forge7?.fav[n]||heirlooms[n]||s.locks[n]||a&&s.equip[a.t]===n)return false;
  s.stats.gold=clamp(s.stats.gold+price(s,n,true),0,999999999);
  const key=s.city+'_'+n;if(!s.demand)s.demand={};
  if(s.demand[key]?.turn!==s.turn)s.demand[key]={turn:s.turn,qty:0};s.demand[key].qty++;
- if(!--s.pack[n]){delete s.pack[n];if(s.forge7)delete s.forge7.levels[n]}return true;
+ if(!--s.pack[n]){delete s.pack[n];if(s.forge7)delete s.forge7.levels[n]}if(a)G.Kin.sold(s,n);return true;
 }
 function trade(s,op,n){
  if(!deal(s,op,n))return false;

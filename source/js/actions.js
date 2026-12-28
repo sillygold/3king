@@ -28,7 +28,7 @@ function issue(s,a){
  if(['rest','treat'].includes(k)&&s.war?.stage===4)return '교전 중에는 철수 후 회복하세요.';
  if(n&&G.people[n]&&G.busy(s,n))return G.busy(s,n);
  if(n&&G.people[n]&&G.place(s,n)!==s.city)return '같은 도시에서 가능합니다';
- if(k==='retainer')return !G.alive(s,n)||G.house(s,n)!==s.fid||!s.staff.includes(n)||s.retainers.includes(n)||s.bonds[n]<30?'직속 부하 · 친밀도 30 필요':'';
+ if(k==='retainer')return G.Kin.refusal(s,n)||(!G.alive(s,n)||G.house(s,n)!==s.fid||!s.staff.includes(n)||s.retainers.includes(n)||s.bonds[n]<30?'직속 부하 · 친밀도 30 필요':'');
  if(train[k]&&s.stats[k]>=100)return '최고 단계입니다';
  if(train[k]||['rest','treat','work','finance','search'].includes(k))return '';
  if(k==='career')return canCareer(s,a.to);
@@ -38,6 +38,7 @@ function issue(s,a){
  if(k==='freeCaptive')return '포로 처리에서 상관에게 보고하세요';
  if(k==='freeCaptive'&&!p.prisoner)return '포로가 아닙니다';
  if(k==='mentor')return G.teacherIssue(s,p)||(!G.fields52(s,p).includes(a.field)?'수련 분야를 선택하세요':'');
+ if(k==='oath'&&!G.Kin.oathOK(s,n))return '성인 · 신뢰와 동의 · 최대 다섯 명';
  if(k==='oath'&&p.str>=90&&s.stats.fame<60&&!s.count.giant)return '명장과의 결의는 명성 60 또는 명장 상대 1승 필요';
  if(k==='oath'&&(p.bond<75||p.trust<45||p.oath))return '친밀도 75 · 신뢰 45 필요';
  if(k==='pupil'&&(p.teacher||p.pupil||p.bond<42||Math.max(...G.K.map(x=>s.stats[x]-p[x]))<15))return '친구이며 한 분야에서 15 이상 앞서야 합니다';
@@ -79,7 +80,7 @@ function direct(s,a,r=Math.random){
  }else{
   s.practice={};
   switch(k){
-  case 'retainer':s.retainers.push(n);G.bond(s,n,8,10);c.notes.push('개인 가신 · '+n);break;
+  case 'retainer':G.Kin.join(s,n);G.bond(s,n,8,10);c.notes.push('개인 가신 · '+n);break;
   case 'rest':{
    const severe=Object.keys(s.conditions).some(x=>['중상','전염병','만성질환'].includes(x));
    if(s.streak>=3&&!a.second55)c.ticks=2;
@@ -122,7 +123,7 @@ function direct(s,a,r=Math.random){
    c.notes.push(n+' 문하 · '+t.lessons+'회');
    if(t.lessons>=8)G.addTrait(s,G.mentorTrait[field],c.notes);break;
   }
-  case 'oath':G.patch(s,n).oath=true;s.count.oaths++;if(n==='여포')s.flags.lubu=true;c.fx.fame=5;break;
+  case 'oath':G.Kin.swear(s,n);if(n==='여포')s.flags.lubu=true;c.fx.fame=5;break;
   case 'pupil':G.patch(s,n).pupil=true;s.count.pupils++;c.fx.fame=4;break;
   case 'consult':c.fx.hp=17;c.fx.stress=-13;G.bond(s,n,3,2);G.cure(s,1);s.medicine++;break;
   case 'heal':c.fx.hp=32;c.fx.stress=-6;G.cure(s,6);s.medicine++;G.bond(s,n,3,3);break;

@@ -22,15 +22,15 @@ L.give=(s,n,c)=>{
  if(!G.items[n]||s.pack[n]||n===custom||!G.receive7(s,n))return false;
  s.sources[n]=G.date(s)+' · '+c.title;s.foundGear++;c.notes.push(G.rarity[G.items[n].grade]+' · '+n);return true
 };
-L.price=(s,n)=>{
+L.price=(s,n,level)=>{
  const a=L.item(s,n),smith=Math.min(5,(s.forge7?.craft||0)+(s.location==='관중'||s.location==='익주'?1:0));
- return Math.max(2,Math.ceil((a.grade+2)*(a.level+1)*(s.stats.gold<60?.7:1)*(1-smith*.08)))
+ return Math.max(2,Math.ceil((a.grade+2)*((level??a.level)+1)*(s.stats.gold<60?.7:1)*(1-smith*.08)))
 };
 L.temper=(s,n,prev)=>{
- if(!G.H.safe(s)||!s.pack[n]||!Object.hasOwn(G.items,n))return false;
+ if(!G.Kin.available(s,n)||!G.H.safe(s)||!s.pack[n]||!Object.hasOwn(G.items,n))return false;
  const a=L.item(s,n),cost=L.price(s,n);
  if(a.level!==prev||prev>=5||s.stats.gold<cost)return false;
- s.stats.gold-=cost;L.work(s).levels[n]=prev+1;s.locks[n]=true;return true
+ s.stats.gold-=cost;L.work(s).levels[n]=prev+1;s.locks[n]=true;G.Kin.capture(s,n);return true
 };
 L.craftable=s=>G.H.safe(s)&&!s.pack[custom]&&Math.max(...G.K.map(k=>s.stats[k]))>=85&&s.stats.fame>=15&&s.stats.merit>=30&&s.stats.gold>=65;
 L.make=(s,c)=>{
@@ -39,6 +39,8 @@ L.make=(s,c)=>{
 };
 L.warLoot=(s,w,c)=>{
  if(!w.new7)return;
+ if(w.damage>0)for(const x of G.Kin.inventory(s).list)if(G.Kin.worn(s,x))x.credit++;
+ if(s.kin8)G.Kin.battle(s,w,c);
  if(s.equip[0]===custom&&w.damage>0)L.work(s).fame++;
  if(w.win&&w.heroics>=3){
   const options=L.gearList.filter(n=>!s.pack[n]&&G.items[n].grade<=(w.heroics>=10?4:3));

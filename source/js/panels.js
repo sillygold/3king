@@ -63,7 +63,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
  }
  function social(reset=true){
   if(reset){filter='active';query=''}
-  dialog('인맥',`<div class="row"><input id="query" type="text" placeholder="이름, 자, 세력" aria-label="인물 찾기" value="${esc(query)}">${select('filter',[['active','활동 인물'],['local','현재 도시'],['friend','아군'],['enemy','적군'],['neutral','중립'],['free','재야'],['known','지인'],['here','같은 세력'],['out','영입 후보'],['master','스승 후보'],['staff','직속 부하'],['rival','라이벌'],['prisoner','포로'],['fav','관심 인물']],filter)}</div><div id="people"></div>`);
+  dialog('인맥',btn('k8:home','인연록 · 가신 · 가족 · 저택','primary')+`<div class="row"><input id="query" type="text" placeholder="이름, 자, 세력" aria-label="인물 찾기" value="${esc(query)}">${select('filter',[['active','활동 인물'],['local','현재 도시'],['friend','아군'],['enemy','적군'],['neutral','중립'],['free','재야'],['known','지인'],['here','같은 세력'],['out','영입 후보'],['master','스승 후보'],['staff','직속 부하'],['rival','라이벌'],['prisoner','포로'],['fav','관심 인물']],filter)}</div><div id="people"></div>`);
   showList();$('query').oninput=e=>{query=e.target.value.trim();showList()};$('filter').onchange=e=>{filter=e.target.value;showList()};
  }
  function npc(n,via=false){
@@ -71,7 +71,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
   const s=get(),p=G.person(s,n),isStaff=s.staff.includes(n),fav=s.favorites.includes(n);
   const buttons=keys=>keys.map(key=>command({name:n,key})).join('');
   const mentor=G.fields52(s,p),same=p.fid===s.fid;
-  dialog(n+' · '+p.relation,`<div class="identity">${portrait(n)}<div><b>${p.name}</b> ${p.courtesy==='-'?'':p.courtesy} · ${esc(p.post)}<small>${F[p.fid]?.name||'재야'} · ${p.place} · ${status(p)}${isStaff?' · 직속':''}${s.retainers.includes(n)?' · 가신':''}</small></div></div>
+  dialog(n+' · '+p.relation,btn('k8:detail:'+n,'인연 맺기 · 가신 · 결의')+`<div class="identity">${portrait(n)}<div><b>${p.name}</b> ${p.courtesy==='-'?'':p.courtesy} · ${esc(p.post)}<small>${F[p.fid]?.name||'재야'} · ${p.place} · ${status(p)}${isStaff?' · 직속':''}${s.retainers.includes(n)?' · 가신':''}</small></div></div>
    <div class="note">${G.alive(s,n)?G.npcAge(s,n)+"세 · ":""}현재 활동 · ${G.busy(s,n)||G.escape(s.realm.posts[n]?.job||'휴식')}<br>${p.personality} · ${p.trait} · ${p.signature||p.reason}<br>잠재력 · ${G.K.map(k=>G.labels[k]+' '+G.ceiling(n,k)).join(' · ')}${Object.keys(s.owners).filter(k=>s.owners[k]===n).map(k=>' · '+k).join('')}<br>${G.K.map(k=>G.labels[k]+' '+p[k]).join(' · ')}</div>
    <div class="grid2 pairs">${[['친밀도',p.bond],['신뢰',p.trust],['경쟁심',p.rival],['야심',p.ambition],['충성',p.loyalty],['만족',p.sat],['공적',p.merit],['문하 수련',(p.lessons||0)+'회']].map(([k,v])=>pair(k,v)).join('')}</div>
    ${p.alive?btn('map:'+p.place,p.place===s.city?'현재 위치 · 지도':p.place+' 이동 경로 · '+(G.routes(s)[p.place]?.time||'–')+'순','dark'):''}

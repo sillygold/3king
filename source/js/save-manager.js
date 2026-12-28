@@ -39,7 +39,7 @@ function checkAdventure(s){
 }
 function validate(s){
  try{
-  if(!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
+  if(!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
   if(!record(s)||!str(s.name)||!s.name.trim()||s.name.length>12||!validId(SG.factions,s.fid)||!validId(SG.origins,s.origin)||
     !['army','civil','strategist'].includes(s.path)||!['history','fiction'].includes(s.mode)||!integer(s.start)||!SG.valid4(s)||!SG.valid41(s)||!SG.validRealm(s)||
     !(s.era===s.start||s.era==='chaos'&&s.mode==='fiction'&&s.start===184)||!integer(s.turn)||!integer(s.age,22,15)||!integer(s.rank,SG.ranks(s).length-1)||
@@ -167,7 +167,7 @@ function vault(storage,warning=()=>{}){
    }
    if(data.version===55){data.version=56;data.migrated=data.migrated||55}
    if(data.version===56&&validate(data.state)){SG.H.init(data.state);data.version=60;data.migrated=data.migrated||56}
-   if(data.version===VERSION&&SG.H.valid(data.state)&&integer(data.time,1e14)&&validate(data.state)){SG.H.init(data.state);return data;}
+   if(data.version===VERSION&&SG.H.valid(data.state)&&integer(data.time,1e14)&&validate(data.state)){SG.H.init(data.state);SG.Kin.migrate(data.state);return data;}
   }catch{}
   throw Error('저장 파일이 손상되었거나 지원하지 않는 버전입니다.');
  };
@@ -205,6 +205,7 @@ function vault(storage,warning=()=>{}){
   if(storage.getItem(k)!==raw)throw Error('저장 확인 실패');
  }
  function save(i,s){
+  if(s&&s.pack&&s.retainers&&s.npcs&&!s.armory8&&validate(s)){try{SG.Kin.migrate(s)}catch(e){delete s.armory8;warning(e.message);return false}}
   const k=key+'.'+i,data={version:VERSION,time:Date.now(),state:s};
   const raw=JSON.stringify(data);memory.set(k,raw);
   if(!validate(s)||!SG.H.valid(s)){warning('저장 검증 실패');return false}

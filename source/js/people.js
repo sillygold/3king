@@ -122,7 +122,7 @@ function staffTick(s,ctx,r){
   const p=person(s,n),a=patch(s,n);
   if(s.retainers.includes(n)&&p.trust>=45&&p.sat>20)a.loyalty=clamp(p.loyalty+2);
   if(p.sat<35&&r()<.3)a.loyalty=clamp(p.loyalty-10);
-  if((p.loyalty<35||p.sat<12)&&r()<.15+p.ambition/500){
+  if(!(s.kin8?.ties[n]?.loyal>=80)&&(p.loyalty<35||p.sat<12)&&r()<.15+p.ambition/500){
    const to=pick(G.active(s).filter(f=>f.id!==s.fid),r);
    a.fid=to?.id||null;s.retainers=s.retainers.filter(k=>k!==n);a.trust=-20;a.rival=60;s.staff=s.staff.filter(m=>m!==n);
    if(p.ambition>70){ctx.notes.push(n+'의 반란');s.stats.merit=Math.max(0,s.stats.merit-15)}

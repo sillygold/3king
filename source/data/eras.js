@@ -7,5 +7,5 @@ globalThis.SG = {
  clamp:(n,min=0,max=100)=>Math.max(min,Math.min(n,max)),
  year:s=>s.start+Math.floor((s.turn+(s.offset||0))/12),
  month:s=>(s.turn+(s.offset||0))%12+1,
- age:s=>s.age+Math.floor(s.turn/12)
+ age:s=>s.kin8?.born!=null?Math.floor((SG.ticks(s)-s.kin8.born)/36):s.age+Math.floor(s.turn/12)
 };

@@ -22,7 +22,7 @@ H.ui=(s,raw,dialog,save,outcome)=>{
   const rows=H.choices(s),notes=h.inbox.splice(0);
   if(notes.length){h.readAt=G.ticks(s);delete h.unlock;delete h.legend;save(true)}
   if(!rows.length&&!notes.length)return go('home');
-  return page('영웅 소식',rows.map(([link,name,urgent])=>row(esc(name),urgent?'중요 선택':'선택 대기',link==='story7'||link==='cup7'?b(link==='story7'?'v7:story':'v7:cup','확인','primary'):tab(link,'확인',urgent))).join('')+
+  return page('영웅 소식',rows.map(([link,name,urgent])=>row(esc(name),urgent?'중요 선택':'선택 대기',link==='house8'?b('k8:story','확인','primary'):link==='story7'||link==='cup7'?b(link==='story7'?'v7:story':'v7:cup','확인','primary'):tab(link,'확인',urgent))).join('')+
    notes.map(n=>row(esc(n),'확인한 소식')).join(''),'home')
  }
  if(op==='queued'){

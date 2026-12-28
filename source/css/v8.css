@@ -1,0 +1,47 @@
+/* The register uses the existing paper dialog and the camp's button scale. */
+.v7.kin8{--pine:#164944;--cinnabar:#943b24;gap:10px;line-height:1.48;word-break:keep-all;overflow-wrap:anywhere}
+.kin8>*{min-width:0}
+.kin8 .mast8{display:flex;align-items:center;gap:13px;padding:13px 16px;background:linear-gradient(105deg,#123835 0%,#1d514d 65%,#356058);color:#fff7df;position:relative;overflow:hidden;border-radius:7px;isolation:isolate;border-bottom:3px solid #c59856}
+.kin8 .mast8>svg{position:absolute;bottom:0;right:-8px;width:165px;opacity:.32;z-index:-1}
+.kin8 .mast8 strong{font:700 22px/1.45 serif;letter-spacing:.01em}
+.kin8 .mast8 small{color:#fcd993;font-size:13px;font-weight:600}
+.kin8 .mast8 span{font-size:14px}
+.kin8 .stamp8{font:700 30px/1 serif;color:#ffe6b3;background:#983c25;display:grid;place-items:center;flex:0 0 51px;height:54px;border:3px double #ffd495;border-radius:4px;transform:rotate(-4deg)}
+.kin8 .portrait{flex:0 0 55px!important;width:55px!important;height:64px!important;margin:0;overflow:hidden}
+.kin8 .portrait svg{width:100%;height:100%}
+.kin8 .mast8 .portrait{flex-basis:75px!important;width:75px!important;height:88px!important}
+.kin8 .list8,.kin8 .grid8,.kin8 .tabs8,.kin8 .pane8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.kin8 .tabs8{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.kin8 .list8,.kin8 .pane8{grid-template-columns:minmax(0,1fr)}
+.kin8 .cell8{display:flex;gap:9px;align-items:center;border-bottom:1px solid #cdbd98;padding:6px 0 9px}
+.kin8 .cell8>div{flex:1;min-width:0}
+.kin8 .cell8 strong{font-size:16px;color:var(--pine)}
+.kin8 .cell8 .btn{flex:none}
+.kin8 .btn{line-height:1.35}
+.kin8 em{font-style:normal;color:var(--cinnabar);font-weight:bold}
+.kin8 .strip8{display:flex;justify-content:space-around;text-align:center;background:#eae1c6;border-radius:6px;padding:6px 2px;color:#173e3b}
+.kin8 .strip8 b{font-size:18px;display:block}
+.kin8 .brief8{background:#fff9e7;border-left:3px solid #a04725;padding:10px 12px;line-height:1.65}
+.kin8 details{border-bottom:1px solid #d5c59f}
+.kin8 summary{padding:10px 0;cursor:pointer;min-height:44px;color:var(--pine);font-weight:700}
+.kin8 label{padding:4px 0;font-weight:600}
+.kin8 label select{margin-top:5px}
+.kin8 h3{margin:3px 0;font-size:16px;color:var(--cinnabar)}
+.kin8 .tabs8 .btn{padding:5px}
+.kin8 .photo8{display:flex;justify-content:center;gap:10px;align-items:center;background:#f5ebcc;border-block:1px solid #d7c39b;padding:13px}
+.kin8 .photo8>div{text-align:center}
+.kin8 .photo8 .portrait{display:block!important;width:73px!important;height:86px!important}
+.kin8 .photo8 i{font:700 22px serif;color:#ae4529}
+.kin8 .meter8{height:6px;margin-top:6px;border-radius:8px;background:#d9c9a8;overflow:hidden}
+.kin8 .meter8 i{height:100%;display:block;background:#31746b}
+dialog:has(.kin8) .dialog-foot button,dialog:has(.kin8) .dialog-head button{min-height:44px;min-width:44px}
+@media(min-width:600px){dialog:has(.kin8){width:min(940px,95vw);max-width:95vw}.kin8 .list8,.kin8 .pane8{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}.kin8 .tabs8{grid-template-columns:repeat(6,minmax(0,1fr))}.kin8 .pane8>div{display:grid;gap:9px}}
+@media(max-height:620px){.kin8 .mast8{padding:7px 12px}.kin8 .cell8{padding:5px 0}.kin8 .mast8 strong{font-size:19px}.v7.kin8{gap:7px}}
+@media(max-width:599px) and (max-height:650px){
+ .kin8.team8 .mast8{display:none}
+ .kin8.team8 .cell8{padding:3px 0;gap:7px}
+ .kin8.team8 .portrait{flex-basis:43px!important;width:43px!important;height:50px!important}
+ .kin8.team8 .cell8 small br{display:none}
+ .kin8.team8 .cell8 small{line-height:1.4}
+ .kin8.team8 .list8{gap:2px}
+}

@@ -330,7 +330,12 @@ function plan(s,u,style='균형'){
  if(style==='생존'&&!u.side){
   const risk=foes.filter(v=>dist(g,u.pos,v.pos)<=(type(v)===2?2:1));
   const escape=own.some(a=>a!==u&&a.size>0&&dist(g,a.pos,u.pos)<=2)||u.pos>=g.n*(g.n-2);
-  if(!g.detail&&u.player&&u.id===g.control&&w.round>2&&escape&&
+  // At Xiapi and Yijing a viable siege thrust can still open the way. Never override a rout.
+  const siege8=['h_lu','h_zan'].includes(w.id)&&!w.defending;
+  const close8=siege8&&(g.wall<=40||dist(g,u.pos,g.point56)<=2||own.some(v=>v!==u&&v.ram53&&v.size&&dist(g,v.pos,u.pos)<=3));
+  const hold8=close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
+  if(hold8&&options(s,1,u).includes(g.point56))return [1,g.point56];
+  if(!hold8&&!g.detail&&u.player&&u.id===g.control&&w.round>2&&escape&&
      (w.round>=3&&w.friendly<w.first*.74&&w.hostile>w.friendly*1.25&&w.hostile/w.second>w.friendly/w.first+.1||u.size<=u.max*.28||u.morale<19||!u.food&&w.friendly<w.hostile*.75||
       w.round>=5&&w.friendly<w.hostile*.58&&w.friendly<w.first*.54&&(!w.defending||!g.wall)))return choose(11);
   const isolated=own.filter(a=>a!==u&&a.size<a.max*.6&&foes.some(v=>dist(g,v.pos,a.pos)<=2)).sort((a,b)=>(a.size/a.max-(a.leader===w.general?.18:0))-(b.size/b.max-(b.leader===w.general?.18:0)))[0];
@@ -608,7 +613,7 @@ function settle(s,w,c,r){
   if(w.story==='you54')G.finishNorth54(s,'장기 대치',true);else G.closeStory(s,w.story,'무승부')
  }else if(w.story||G.campaigns[w.id])G.worldResult(s,{story:w.story||w.id,fid:atk.fid,target:def.fid},attackWon,c);
  if(!won&&!w.draw55&&!saveLu&&!s.captive&&w.reason!=='자진 퇴각'){
-  const helper=s.retainers.concat(w.general||[]).find(n=>G.alive(s,n)&&s.bonds[n]>=34);
+  const helper=s.retainers.concat(w.general||[]).find(n=>G.alive(s,n)&&s.bonds[n]>=34&&!G.Kin.suspended(s,n));
   if(helper){c.notes.push(helper+'의 엄호로 탈출');G.bond(s,helper,8,4)}
   else if(r()<.22)G.capture(s,w.enemy,c);
   else if(r()<.37)G.afflict(s,'가벼운부상',c);

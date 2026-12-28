@@ -80,6 +80,7 @@ H.choices=s=>{
  if(!H.safe(s))return [];
  const h=H.init(s),out=[],e=H.pending(s);
  const scene=G.L.pending?.(s);
+ const life8=G.Kin.pending(s);if(life8)out.push(['house8',life8.title,life8.urgent]);
  if(scene)out.push(['story7',scene.title,scene.urgent]);
  if(G.L.cupActive(s))out.push(['cup7','대회 속행 · '+G.L.cups[s.cup7.i],true]);
  if(e)out.push(['scene',e.title,H.important(e)]);

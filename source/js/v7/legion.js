@@ -42,7 +42,7 @@ L.earn=(s,u,n,reason,c)=>{
  c.notes.push(u.name+' · '+reason+' +'+n+' EXP')
 };
 L.train=(s,c)=>{
- for(const u of L.sync(s).units)if(u.size)L.earn(s,u,clamp(14-Math.floor((L.types[u.spec]?.req||60)/10)+(s.stats.cmd>=75?4:0)+(L.art?.(s,'교련')?2:0),5,15),'합동 훈련',c)
+ for(const u of L.sync(s).units)if(u.size){u.trained8=T(s);L.earn(s,u,clamp(14-Math.floor((L.types[u.spec]?.req||60)/10)+(s.stats.cmd>=75?4:0)+(L.art?.(s,'교련')?2:0),5,15),'합동 훈련',c)}
 };
 L.manage=(s,op,id,arg,value,r=Math.random)=>{
  const m=L.sync(s),a=m.units,u=a.find(x=>x.id===id),v=a.find(x=>x.id===arg);

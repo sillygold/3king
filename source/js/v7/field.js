@@ -34,11 +34,12 @@ L.deploy=s=>{
    v.type=t?G.troops[t.base]:i||u.base!==s.unit.type?u.base:v.type;
    if(t?.id===20)v.ram53=true;
    if(t?.id===9)w.scout=Math.min(100,w.scout+6);
-   v.morale=C(v.morale+(L.art(s,'선무')?10:0)+grade*3+Math.floor(u.trust/10)+(traits.includes(6)?7:0));
-   v.drill=C(v.drill+Math.floor(u.skill/8));
+   v.morale=C(v.morale+(u.spirit||0)+(L.art(s,'선무')?10:0)+grade*3+Math.floor(u.trust/10)+(traits.includes(6)?7:0));
+   v.drill=C(v.drill+(u.exercise||0)+Math.floor(u.skill/8));
    if(role!==1)v.form=[1,0,2,2,5,4,0,5,3,3][role]
   }
  }
+ G.Kin.front(s,w);
 };
 L.type=u=>L.types[u.det7?.spec];
 L.has=(u,i)=>!!u.det7?.traits.includes(i);

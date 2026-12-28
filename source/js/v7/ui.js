@@ -55,12 +55,12 @@ L.ui=(s,raw,{dialog,save,ask,act,render,outcome,select,toast,sound,$})=>{
    b('types:'+id+':0:'+Math.floor(num/6),'목록')+(u&&u.spec!==num&&L.open(s,t)?b2('do:'+id+':convert:'+num,'전환 · 10일'):''))
  }
  if(op==='detail'&&u){
-  const t=L.types[u.spec],g=L.grade(u);
+  const t=L.types[u.spec],g=L.grade(u),aide=G.Kin.list(s).find(n=>s.kin8.ties[n].unit===u.id&&G.Kin.ready(s,n));
   return page('정예 부대 상세',head(e(u.name),squad(u)+' · '+L.roles[u.role]+' · '+e(u.lead)+' 지휘',L.flag(u,true))+
    row(L.grades[g]+' · '+u.xp+' EXP',g===5?'최고 등급':'다음 등급까지 '+(L.gates[g+1]-u.xp)+' EXP')+
    '<progress max="'+(L.gates[g+1]||800)+'" value="'+u.xp+'"></progress>'+
-   grid(['병력 '+u.size+' / '+(G.cap(s)-z.size+u.size),'신뢰 '+u.trust,'공통 훈련 '+z.drill,'사기 '+z.morale,'숙련 '+u.skill,'무장 '+z.arms].map(n=>'<span>'+n+'</span>').join(''))+
-   row(u.title?e(u.title):'부대 기록',u.wars+'전 '+u.wins+'승 · 전공 '+u.merit+'<br>'+u.traits.map(i=>L.traits[i]).join(' · '))+
+   grid(['병력 '+u.size+' / '+(G.cap(s)-z.size+u.size),'신뢰 '+u.trust,'훈련 '+G.clamp(z.drill+(u.exercise||0)),'사기 '+G.clamp(z.morale+(u.spirit||0)),'숙련 '+u.skill,'무장 '+z.arms].map(n=>'<span>'+n+'</span>').join(''))+
+   row('부상병 '+L.sum(m.wounds.filter(v=>v.id===u.id),'n')+'명 · 공용 보급 '+z.food,'배속 가신 · '+(aide?e(G.Kin.name(s,aide)):'없음'))+row(u.title?e(u.title):'부대 기록',u.wars+'전 '+u.wins+'승 · 전공 '+u.merit+'<br>'+u.traits.map(i=>L.traits[i]).join(' · '))+
    row(t?.text||'기본 병종',t?.source||'특수 병종으로 전환 가능',b('types:'+u.id,'병종 변경'))+
    grid(b('do:'+u.id+':recruit:0',u.size?'신병 충원':'부대 재건')+b('do:'+u.id+':recruit:1','숙련병 · 군비 6'))+
    '<p>충원 10일 · 세력 예비대와 국고 사용</p>'+u.history.slice().reverse().map(e).join('<br>'),back+b2('form:'+u.id,'편성 · 깃발'))

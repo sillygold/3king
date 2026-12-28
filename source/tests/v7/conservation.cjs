@@ -42,7 +42,7 @@ for(const k of ['all',...G.K]){
  reload()
 }
 const n=Object.values(s.equip)[0];
-A(!G.trade(s,'sell',n));A(G.trade(s,'wear',n));s.forge7.fav[n]=true;A(!G.trade(s,'sell',n));
+A(!G.trade(s,'sell',n));A(G.trade(s,'wear',n));A(G.Kin.gear(s,'fav',G.Kin.current(s,n).id));A(s.forge7.fav[n]);A(!G.trade(s,'sell',n));
 reload();A(!G.trade(s,'sell',n));
 const log={seed:37019,ops,checks,elapsed:G.ticks(s)-before};
 fs.writeFileSync('evidence/conservation.json',JSON.stringify(log));console.log(log)

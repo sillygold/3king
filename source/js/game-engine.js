@@ -118,7 +118,7 @@ function complete(s,c,r=Math.random){
   const rollover=!s.phase;
   if(rollover){s.turn++;months++}
   if(s.war?.ordered)for(const j of [s.quest,s.contract])if(j)j.due++;
-  G.tickRealm(s,c);
+  G.tickRealm(s,c);if(s.kin8)G.Kin.tick(s,c);
   if(rollover)G.payroll(s,c);
   if(rollover&&!c.cause&&p.hp>0)G.healthTick(s,c,r);
   if(rollover&&G.age(s)===32&&G.month(s)===1&&s.talent==='대기만성')G.addTrait(s,'늦게 핀 꽃',notes);
@@ -150,7 +150,7 @@ function complete(s,c,r=Math.random){
   s.card=draw(s,r,!c.card);
   s.showCard=G.required(s)||!!G.catalog54[s.card]||(!s.war&&(G.current(s).group==='돌발'||G.current(s).group==='특수')&&r()<.48);
  }
- G.H.after(s,c,ticks);G.L.after(s,c,ticks);return log;
+ G.H.after(s,c,ticks);G.L.after(s,c,ticks);G.Kin.after(s,c,ticks);return log;
 }
 function duration(e,o){
  if(o.months>1)return o.months*3;
@@ -209,7 +209,7 @@ function apply(s,index,target,r=Math.random,token){
  if(a==='assassin'&&win){G.patch(s,'동탁').dead=true;if(!s.lost.includes('dong'))s.lost.push('dong')}
  if(a==='spar'&&great)flag(s,'duelist');
  if(a==='lubu'||a==='kin'){
-  const x=G.patch(s,n);if(!x.oath){x.oath=true;s.count.oaths++}
+  const x=G.patch(s,n);if(!x.oath&&G.Kin.oathOK(s,n))G.Kin.swear(s,n);else if(!x.oath)c.notes.push('결의 대신 우정을 이어갑니다.')
   if(n==='여포')flag(s,'lubu');
  }
  if(['clinic','charity'].includes(a)){c.ticks=a==='clinic'?2:3;G.cure(s,8);s.medicine++;notes.push('진료 완료')}

@@ -1,7 +1,7 @@
 (()=>{
 const G=SG,L=G.L;
 L.workUI=(s,{op,arg,value,num,detail,e,b,b2,grid,sel,select,foot,book,back,row,page,head,v,ok,issue,ask,act,sound,save})=>{
- const f=L.work(s),owned=Object.keys(s.pack).filter(n=>G.items[n]);
+ const f=L.work(s),owned=Object.keys(s.pack).filter(n=>G.items[n]&&G.Kin.available(s,n));
  const name=n=>{const a=L.item(s,n);return G.itemIcon(n)+'<span class="g'+a.grade+'">'+e(a.display)+' +'+a.level+'</span>'};
  const info=a=>G.rarity[a.grade]+' · '+G.labels[a.key]+' +'+a.value+(a.sub?'　'+G.labels[a.sub]+' +'+a.extra:'')+'<br>'+(L.powers[a.power]||G.slots[a.t]+' 기본 효과');
  if(op==='shop'){
@@ -49,7 +49,7 @@ L.workUI=(s,{op,arg,value,num,detail,e,b,b2,grid,sel,select,foot,book,back,row,p
   if(op==='fav')f.fav[arg]=!f.fav[arg];
   else if(op==='protect'&&arg!==L.signature)s.locks[arg]=!s.locks[arg];
   else if(op==='up'&&L.temper(s,arg,num))sound('up');else return issue('재산과 강화 단계를 확인하세요.');
-  return ok('item:'+arg,'장비 변경 저장')
+  G.Kin.capture(s,arg);return ok('item:'+arg,'장비 변경 저장')
  }
 };
 })();

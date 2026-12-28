@@ -151,7 +151,7 @@ function slots(){
   const d=vault.load(i),a=d?.state;
   return `<section class="box">
   <div class="row"><h3>슬롯 ${i} ${s&&i===slot?'· 현재':''}</h3><small>${d?.time?esc(new Date(d.time).toLocaleString('ko-KR')):''}</small></div>
-  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.7 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
+  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.8 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
   <div class="row">${a?btn('load:'+i,a.end?'결말 보기':'이어하기','dark grow')+btn('export:'+i,'내보내기')+(d.recovered?btn('raw:'+i,'원본 보관'):''):d?.error?btn('raw:'+i,'손상 원본 보관'):''}${btn('import:'+i,'가져오기')}</div></section>`;
  }).join('')+'<p>선택할 때마다 현재 슬롯에 자동 저장합니다. 파일에는 이 슬롯과 엔딩 도감, 소리 설정이 포함됩니다.</p>',back+btn('new','새 인생 시작','primary grow'));
 }
@@ -226,7 +226,7 @@ function showEnd(){
  ${s.also.length?'<h3>함께 달성한 업적</h3>'+summary(s.also.map(k=>G.endings[k][0])):''}
  ${G.identity(s)}
  <div class="pairs">${pair('최종 소속',F[s.fid].name)+pair('최고 능력치',G.labels[best]+' '+s.stats[best])+pair('누적 공적',s.earned)+pair('획득 명성',s.renown)}</div>
- ${s.log[0]?`<div class="box">${G.feedback(s.log[0])}</div>`:''}${record()}`,btn('home','처음')+btn('book','엔딩 도감')+btn('new','다시 태어나기','primary grow'),'home');
+ ${s.log[0]?`<div class="box">${G.feedback(s.log[0])}</div>`:''}${record()}`,(G.Kin.heirs(s).length?btn('k8:heirs','가문 계승'):'')+btn('home','처음')+btn('book','엔딩 도감')+btn('new','다시 태어나기','primary grow'),'home');
 }
 function targetPanel(i,enlist=false){
  const c=enlist?G.byId.refuge.choices[0]:G.current(s).choices[i];
@@ -365,7 +365,7 @@ function act(raw,approved=false){
 
  if(!approved&&s?.realm.order&&!s.war&&!s.captive&&!s.end&&!G.required(s)){
   const d=G.plan53(s),job=s.realm.order;
-  let span=/^(h60:(use|plan|answer):|do:|run:(unit:|letter:|envoy:|contract:progress|quest:|profession|explore|guards:))/.test(raw)?1:0;
+  let span=/^(k8:(interact|lesson|answer):|h60:(use|plan|answer):|do:|run:(unit:|letter:|envoy:|contract:progress|quest:|profession|explore|guards:))/.test(raw)?1:0;
   if(raw==='run:unit:지원')span=0;
   if(raw.endsWith(':favor')||raw.startsWith('run:envoy:')||raw.startsWith('do:rest:')&&s.streak>=3)span=2;
   if(raw.startsWith('do:treat:'))span=s.conditions.중상||s.conditions.만성질환?3:s.conditions.전염병?2:1;
@@ -380,6 +380,7 @@ function act(raw,approved=false){
  if(raw==='xiapi')return start(true);
  if(settings.music)G.music(settings);
  const [action,arg]=raw.split(':'),i=Number(arg);
+ if(s&&action==='k8'&&!s.war&&!s.battle)return G.Kin.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
  if(s&&action==='v7'&&!s.end&&!s.war&&!s.battle)return G.L.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
  root.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('chosen',b.dataset.act===action));
  if(s&&raw.startsWith('h60:held:')){

@@ -3,8 +3,8 @@ from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 import subprocess, sys
 ROOT=Path(__file__).resolve().parent
-VERSION='SamgukjiSurvival-v0.7'
-docs=['REPORT-v0.7.md', 'TROOP-CATALOG-v0.7.md', 'ELITE-UNIT-REPORT.md', 'FORMATION-REPORT.md', 'EQUIPMENT-CATALOG-v0.7.md', 'EQUIPMENT-BALANCE-REPORT.md', 'BATTLE-EFFECTS-REPORT.md', 'TOURNAMENT-REPORT.md', 'EVENT-CATALOG-v0.7.md', 'EVENT-CHAIN-REPORT-v0.7.md', 'BATTLE-REGRESSION-REPORT.md', 'AUTO-PROGRESSION-REPORT.md', 'PERFORMANCE-REPORT.md', 'UI-TEST-REPORT.md', 'SAVE-MIGRATION-REPORT.md', 'ASSET-LICENSES.md', 'README.md', 'CHANGELOG.md']
+VERSION='SamgukjiSurvival-v0.8'
+docs=['REPORT-v0.8.md', 'README.md', 'CHANGELOG.md', 'RETAINER-SYSTEM-REPORT.md', 'RETAINER-MISSION-REPORT.md', 'RELATIONSHIP-REPORT.md', 'FAMILY-SYSTEM-REPORT.md', 'CHILD-GROWTH-REPORT.md', 'CLAN-SYSTEM-REPORT.md', 'SUCCESSION-REPORT.md', 'ORIGINAL-OFFICER-CATALOG.md', 'EVENT-CATALOG-v0.8.md', 'EVENT-CHAIN-REPORT-v0.8.md', 'EQUIPMENT-MIGRATION-REPORT.md', 'AUTO-PROGRESSION-REPORT.md', 'BATTLE-REGRESSION-REPORT.md', 'SAVE-MIGRATION-REPORT.md', 'UI-TEST-REPORT.md', 'ASSET-LICENSES.md']
 def pick():
     patterns=['js/**/*.js','data/**/*.js','css/*.css','tests/**/*.cjs','tests/**/*.py','tests/**/*.sh','tests/fixtures/*.html','tests/v0*.json','tests/end055.json','tests/results*/.gitkeep','evidence/*']
     fixed=['index.html','build.py','release.py','reports.html','THIRD-PARTY-NOTICES.md','CHARACTER-DATA-SOURCES.md','CHARACTER-DESIGN-REPORT.md','CHARACTER-BALANCE-REPORT.md']+docs

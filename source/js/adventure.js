@@ -33,7 +33,7 @@ const milestones={
  first:['첫 임무',1,s=>Object.keys(s.done).length],arm:['첫 장비',1,s=>countGrade(s,0)],muscle:['무력 50',50,s=>s.stats.str],duel:['대련 첫 승',1,s=>s.count.duels],friend:['장수와 벗이 되기',1,friends],
  centurion:['백인장',2,s=>G.career(s)==='army'?s.rank:0],troop:['병력 500명',500,s=>s.unit.size],rare:['희귀 이상 장비 세 종류',3,s=>countGrade(s,2)],teacher:['명장에게 배우기',1,s=>s.count.lessons],three:['세 인재 등용',3,s=>s.count.recruits],
  legend:['전설 명품 획득',1,s=>countGrade(s,4)],craft:['직업 숙련 5단계',5,level],war:['첫 출정 승리',1,s=>s.wonWars],war5:['다섯 전역 제패',5,s=>s.wonWars],hero:['영웅 임무',1,s=>Object.keys(s.done).filter(id=>G.quests[id].level>=4).length],
- rescue:['열 번의 의뢰',10,s=>Object.keys(s.done).length],sub:['개인 가신',1,s=>s.retainers.length],student:['기술 수집가',10,s=>Object.keys(s.skills).length],master:['숙련 30',30,s=>Math.max(0,...Object.values(s.skills))],
+ rescue:['열 번의 의뢰',10,s=>Object.keys(s.done).length],sub:['개인 가신',1,s=>s.kin8?G.Kin.list(s).length:s.retainers.length],student:['기술 수집가',10,s=>Object.keys(s.skills).length],master:['숙련 30',30,s=>Math.max(0,...Object.values(s.skills))],
  heal:['명의의 길',20,s=>s.count.patients],traveler:['다섯 번의 탐험',5,s=>s.explored],sages:['설전 10승',10,s=>s.count.debates],heroic:['명장과 세 번 겨루어 승리',3,s=>s.count.giant]
 };
 Object.assign(G.goals,milestones);

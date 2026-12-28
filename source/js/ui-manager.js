@@ -32,7 +32,7 @@ function titleScreen(sound){
    ${[['new','new','새 인생 시작'],['slots','save','이어하기'],['book','book','엔딩 도감']].map(([a,i,l])=>`<button class="brush" data-act="${a}">${icon(i)}<span>${l}</span><b></b></button>`).join('')}
   </nav></section>
   <button class="how" data-act="help">${icon('help')}게임 방법</button>
-  <small class="version">V0.7 · 천하무쌍</small>`;
+  <small class="version">V0.8 · 난세의 인연</small>`;
 }
 function portrait(name,group=''){return SG.sd(name,group)}
 function effect52(c){

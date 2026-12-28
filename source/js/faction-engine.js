@@ -75,6 +75,7 @@ function transfer(s,id,notes,reason='귀순'){
   s.rank=next.free?0:Math.min(s.rank,Math.floor(p.merit/60),2);
   s.favor=0;s.vacancy=true;s.since=s.turn;
   if(s.retainers)s.retainers=s.retainers.filter(n=>{
+   if(s.kin8?.ties[n]?.swornIn)return !G.house(s,n)||G.house(s,n)===id;
    if(!alive(s,n)||s.npcs[n]?.prisoner||(s.npcs[n]?.trust||0)<40)return false;
    G.patch(s,n).fid=next.free?null:id;notes.push(n+' 동행');return true;
   });

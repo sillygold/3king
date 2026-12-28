@@ -238,6 +238,7 @@ function court(s,arg,r){
   return G.free51(s,G.context(s,'정청','자원 신청'));
  }
  if(!o||o.fid!==s.fid||s.war)return err('현재 집행할 군령이 없습니다.');
+ if(o.delegate8)return err('가신이 수행 중입니다.');
  const [name,,key]=G.L.jobs?.[o.elite7]||jobs61[o.job61]||[duties[o.type][0],null,duties[o.type][1]],city=s.land[o.city],t=s.nations[s.fid];
  const c=G.context(s,name,'명령 수락');
  if(['work','yes'].includes(arg)&&G.plan53(s).slack<0)return err('기한 연장이나 다른 대응을 선택하세요.');
@@ -292,7 +293,7 @@ const paths={
  minister:['명재상','정치',75,s=>s.stats.pol,'군령 완수',12,s=>s.realm.ordersWon],
  gracious:['인덕의 장수','친구',5,s=>Object.keys(s.bonds).filter(n=>s.bonds[n]>=40).length,'영입',3,s=>s.count.recruits],
  tycoon:['천하의 거상','재산',1400,s=>s.stats.gold,'상인 활동',25,s=>s.labor.trade||0],
- contender:['난세의 패왕','사병',15,s=>s.guards,'개인 가신',3,s=>s.retainers.length]
+ contender:['난세의 패왕','사병',15,s=>s.guards,'개인 가신',3,s=>s.kin8?G.Kin.list(s).length:s.retainers.length]
 };
 for(const [id,[title,k,t,f,l,u,g]] of Object.entries(paths)){
  G.goals[id]=[title,100,s=>Math.floor(50*Math.min(1,f(s)/t)+50*Math.min(1,g(s)/u)),s=>k+' '+f(s)+'/'+t+' · '+l+' '+g(s)+'/'+u];

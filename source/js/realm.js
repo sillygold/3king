@@ -83,6 +83,7 @@ function initRealm(s,r=Math.random,legacy=false){
  if(!s.war)G.issueOrder?.(s,true);
 }
 function busy(s,n){
+ if(s.kin8?.ties[n]?.job)return '가신 임무';
  const w=s.realm;if(!w)return '';
  if(w.npcPrison[n])return '투옥';
  if(w.columns.some(a=>a.leader===n)||s.war?.grid?.units.some(u=>u.leader===n&&u.size>0)||s.war&&(n===s.war.officer||n===s.war.general||n===s.unit.deputy))return '출정 중';
