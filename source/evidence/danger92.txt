@@ -1,0 +1,2 @@
+{"aggressive":false,"n":100,"alive":100,"duels":0,"captured":1367,"ends":{},"turns":36724,"loot":2054}
+{"aggressive":true,"n":100,"alive":61,"duels":1555,"captured":824,"ends":{"dead_hp":10,"dead_wit":16,"captivity":13},"turns":25799,"loot":2292}
