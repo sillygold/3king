@@ -1,0 +1,75 @@
+{
+ "sha": "d79d77c80c7171615fed6603e2a539b09af9c1753ca1a7c1b882ed51b3443e0c",
+ "checks": [
+  {
+   "label": "병사 성장과 건국",
+   "passed": true,
+   "proof": "natural93"
+  },
+  {
+   "label": "위임 점령",
+   "passed": true,
+   "proof": "edges92, routes93, joint93"
+  },
+  {
+   "label": "통일 조건",
+   "passed": true,
+   "proof": "end93"
+  },
+  {
+   "label": "엔딩 기록",
+   "passed": true,
+   "proof": "end93, tales93, browserFinal"
+  },
+  {
+   "label": "자유 진행",
+   "passed": true,
+   "proof": "peace93, browserFinal"
+  },
+  {
+   "label": "계승",
+   "passed": true,
+   "proof": "check92, end93, browserFinal"
+  },
+  {
+   "label": "안건함",
+   "passed": true,
+   "proof": "agenda93, edges92, auto93"
+  },
+  {
+   "label": "저장 검증",
+   "passed": true,
+   "proof": "safety93, browserFinal, lives93"
+  },
+  {
+   "label": "자산 검증",
+   "passed": true,
+   "proof": "world93, front93, joint93"
+  },
+  {
+   "label": "성장 보존",
+   "passed": true,
+   "proof": "growth93, v092-growth"
+  },
+  {
+   "label": "주요 회귀",
+   "passed": true,
+   "proof": "suite93, layout93, combat92, base, ops8, fuzz93"
+  },
+  {
+   "label": "분리 빌드",
+   "passed": true,
+   "proof": "build.py"
+  },
+  {
+   "label": "이식 자료",
+   "passed": true,
+   "proof": "schema93, unity93"
+  },
+  {
+   "label": "한계 문서화",
+   "passed": true,
+   "proof": "KNOWN-ISSUES.md"
+  }
+ ]
+}
