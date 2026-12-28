@@ -1,35 +1,25 @@
-# 삼국지 생존기 · 난세의 인생 V0.9.2
+# 삼국지 생존기 · 난세의 인생 — 천하통일
 
-[게임](https://sillygold.github.io/3king/) · [통합 보고서](https://sillygold.github.io/3king/reports.html) · [전체 소스](https://sillygold.github.io/3king/SamgukjiSurvival-v0.9.2-source-lite.zip) · [전체 보고서](https://sillygold.github.io/3king/SamgukjiSurvival-v0.9.2-reports.zip) · [Unity JSON](https://sillygold.github.io/3king/SamgukjiSurvival-v0.9.2-unity-data.zip) · [실행 화면](https://sillygold.github.io/3king/SamgukjiSurvival-v0.9.2-screenshots.zip)
+[웹에서 시작](https://sillygold.github.io/3king/) · [개발 보고서](https://sillygold.github.io/3king/reports.html) · [현재 알려진 한계](KNOWN-ISSUES.md)
 
-## 플레이
+군령과 수련으로 공적을 쌓고 가신을 모아 태수와 도독에 도전하세요. 재야에서 시작해 나라를 세울 수도 있습니다. 본진의 **안건함**에서 목표와 미룬 이야기를 확인하고 **시간 진행**에서 정지 조건을 선택합니다. 군주는 안건함의 전선 지도에서 군단별 목표를 승인하고 **통일 진행**에서 남은 도시와 세력을 확인할 수 있습니다. 통일 이후에도 계속 플레이할 수 있습니다.
 
-1. 기존 저장을 먼저 내보내 보관한다. 같은 브라우저와 같은 사이트에서 저장을 불러온다. 파일 위치나 브라우저를 바꿀 때는 가져오기를 사용한다.
-2. 본진의 정청 → 독립 준비 · 건국에서 방식을 변경하고 도시를 고른다. 참여 의사와 부족한 조건을 확인한다. 재야는 무주지에 도착해야 한다.
-3. 국호와 깃발을 고르고 최종 확인한다. 본진의 군주 정청에서 인사, 방침, 외교와 원정을 관리한다. 초반에는 장수 배치와 도시별 예산을 먼저 확인하면 좋다.
-4. 도시 공격은 공식 선전포고와 인접 도로, 출정 가능한 군단이 필요하다. 거점 공격은 소유권을 바꾸지 않는다.
+## 저장과 실행
 
-## 오프라인 및 빌드
+`SamgukjiSurvival-v1.0-WebFinal.html` 한 파일로 실행할 수 있습니다. 브라우저에 따라 file 주소의 저장이 제한됩니다. 온라인판과 로컬 파일의 저장 공간은 다릅니다. 옮기기 전에는 저장 관리에서 내보내고 다른 위치의 빈 슬롯에 가져오세요. 브라우저 데이터 삭제와 시크릿 창 종료 시 로컬 기록이 사라질 수 있습니다. 플레이에 외부 서버와 계정이 필요하지 않습니다.
 
-SamgukjiSurvival-v0.9.2.html을 열면 기본 게임을 오프라인에서 실행할 수 있다. 파일 URL의 저장 정책은 브라우저마다 다르다. 소스 ZIP의 루트 index.html은 템플릿이다. Python 3과 Node.js를 설치하고 압축을 푼 폴더에서 실행한다.
+## 빌드
+
+소스 압축파일을 풀고 루트에서 Python 3와 Node.js로 아래 순서대로 실행합니다.
 
 ```sh
-python3 build.py
-node tests/v92/check.cjs
-node tests/v92/edges.cjs
-node tests/v92/export.cjs
-bash tests/v8/suite.sh
-node tests/v9/check.cjs
-node tests/v7/battles.cjs 16 BDF
-for name in natural battle auto paired resume world
-do
-    node "tests/v92/$name.cjs"
-done
-node tests/v92/mobile.cjs
-node tests/v92/browser.cjs
-python3 tests/v92/report.py
-python3 tests/v92/reader.py
-python3 release.py
+python build.py
+python tests/v93/gates.py
+python build.py --web-final
 ```
 
-브라우저 검사는 playwright-core 및 Chromium이 필요하고 CHROME으로 경로를 지정할 수 있다. 통합 보고서 생성에는 Pandoc이 필요하다. 장기 검사는 LIFE_DIR=logs/release92 COUNT=625 bash tests/v8/life.sh 로 재개한다. 완료된 JSON을 건너뛴다. 검사용 이전 버전 HTML과 배포 시점 원자료를 포함했다. 다시 빌드하면 dist/index.html과 버전 HTML이 생성된다.
+첫 명령은 V0.9.3과 `dist/index.html`을 만듭니다. 마지막 명령은 보관된 증거와 후보 해시가 일치해야 최종 파일을 만듭니다. 저장된 검사 판정은 신규 시뮬레이션을 대신하지 않습니다. 소스 변경 후에는 해당 검사를 다시 실행해야 합니다. 템플릿은 `index.html`, 규칙은 `js/`, 콘텐츠는 `data/`, 화면은 `css/`에 있습니다.
+
+`tests/v93/`의 Node 검사 파일은 루트에서 실행합니다. 웹 화면 검사에는 playwright-core와 Chromium이 필요하며 CHROME으로 실행 파일을 정합니다. 자료 내보내기는 `mkdir -p logs`, `node tests/v93/export.cjs`, `python tests/v93/migrate.py`, `python tests/v93/schema.py` 순서입니다. 스키마 검사는 jsonschema를 사용합니다. 보관된 결과로 보고서를 다시 만들 때는 `python tests/v93/report.py`와 Pandoc을 사용하는 `python tests/v93/reader.py`를 실행합니다. `python release.py`는 소스와 문서, 존재하는 이식 폴더 및 캡처를 묶습니다.
+
+웹판 이후 개발 기준은 V1.0 Web Final이며 데이터와 저장 호환 기준은 0.9.3입니다. C# 이식 순서와 한계는 UNITY-MIGRATION-GUIDE.md를 참고하세요.
