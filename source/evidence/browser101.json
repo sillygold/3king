@@ -1,0 +1,48 @@
+{
+ "version": "156.0.8078.79",
+ "rows": [
+  {
+   "width": 360,
+   "height": 560,
+   "old": "fast",
+   "before": 90,
+   "changed": 285,
+   "restored": 90,
+   "rect": {
+    "x": 31,
+    "y": 132.11257934570312,
+    "width": 298,
+    "height": 42
+   }
+  },
+  {
+   "width": 412,
+   "height": 915,
+   "old": "normal",
+   "before": 325,
+   "changed": 285,
+   "restored": 325,
+   "rect": {
+    "x": 31,
+    "y": 129.85806274414062,
+    "width": 350,
+    "height": 42
+   }
+  },
+  {
+   "width": 915,
+   "height": 412,
+   "old": "real",
+   "before": 325,
+   "changed": 285,
+   "restored": 325,
+   "rect": {
+    "x": 216.5,
+    "y": 132.11489868164062,
+    "width": 482,
+    "height": 42
+   }
+  }
+ ],
+ "errors": []
+}
