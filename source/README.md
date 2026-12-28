@@ -1,55 +1,39 @@
-# 삼국지 생존기 · 난세의 인생 V0.7
+# 삼국지 생존기 · 난세의 인생 V0.8
 
-천하무쌍 · 나만의 정예 군단
+**난세의 인연 · 나를 따르는 사람들**
 
-## 바로 실행하기
+SamgukjiSurvival-v0.8.html 한 파일을 브라우저로 열면 게임을 시작할 수 있다. 인터넷 연결은 필요 없다. GitHub Pages에서 플레이했다면 같은 브라우저와 사이트에서 이어 한다. 로컬 파일과 사이트, 다른 브라우저 사이에는 저장소가 공유되지 않을 수 있다. 이동 전 저장 관리에서 내보내고 새 환경에서 가져온다.
 
-SamgukjiSurvival-v0.7.html을 저장해 최신 데스크톱 또는 모바일 브라우저로 연다. 실행 중 서버와 통신할 필요가 없다. 저장은 브라우저의 로컬 저장소에 남는다. 파일을 바꾸거나 사이트 데이터를 삭제하기 전에 저장 관리에서 내보내기를 권장한다.
+## 첫 가신과 가정을 만나려면
 
-- 군영 → 정예 군단에서 직속대를 고르고 병종, 깃발, 지휘관, 분할과 합류를 관리한다. 병사로 시작하면 승진 후 직속대를 편성한다.
-- 군영 → 대회에서 무술·전략·지휘·외교·추천 대회를 선택한다. 작전 신청에서 평시 출전 기회를 확인한다.
-- 장비함 → 공방 · 도감에서 강화, 잠금, 전용 무기 제작을 진행한다.
-- 시간 진행 → 군단 자동 관리에서 예산과 행동을 설정한다. 전체·간단히·끄기 연출도 이 메뉴에서 정한다.
-- 영웅 기술에서 강조된 부대 또는 빈 칸을 선택하고 예상 효과를 확인한다. 대기 중인 군단 이야기는 영웅 소식이나 군영에서 이어 간다.
+1. 본진의 **인맥 → 인연록 · 가신 · 가족 · 저택**을 연다. 창작 인재의 등장 설정과 현재 도시의 인연을 확인한다.
+2. 정규군 십장 이상이면 인물 상세에서 합류 조건을 확인한다. 동료나 의형제가 자동으로 휘하에 들어오지는 않는다.
+3. 가신을 선택해 역할과 육성 방향을 지정한다. 위임 전 성공률·기간·재산·군비를 확인한다. 자동 위임에는 별도의 지출 한도를 지정한다.
+4. 같은 장비가 여러 개면 번호와 착용자를 먼저 확인한다. 가신에게 준 물건은 돌려받은 뒤 착용하거나 판매할 수 있다.
+5. 결혼과 자녀는 선택 사항이다. 성인끼리 서로 동의해 결혼한 뒤 가족 화면에서 출생 희망을 켠다. 자녀는 6세부터 자동으로 교육받고 18세부터 진로를 선택할 수 있다.
+6. 가문 이름과 문장을 정하고 저택·연표를 관리한다. 성인 자녀에게 계승하면 계급과 지휘권이 초기화된다. 결정을 내리기 전에 별도 슬롯에 저장해 두면 이전 주인공으로 돌아갈 수 있다.
 
-## 소스와 빌드
+군영의 정예 군단과 대회, 장비함의 공방과 도감, 시간 진행의 자동 관리, 기존 영웅 기술과 전장도 계속 이용할 수 있다.
 
-개발 진입점은 index.html이다. js/v7은 상태, 군영, 전투, 공방, 대회와 사건을 구현한다. data/v7은 병종·장비·독립 사건·연대기 정의를 관리한다. css와 이전 js, data 모듈을 함께 사용한다. Python 3.12와 Node 24 환경에서 검사했다. 로컬 실행 파일은 build.py로 생성한다.
+## 소스 및 재현
 
-    python build.py
-    node tests/v61/structure.cjs
-    node tests/v7/check.cjs
-    node tests/v7/field-rules.cjs
-    node tests/v7/compare.cjs
-    node tests/v7/fall.cjs
-    node tests/v7/conservation.cjs
-    node tests/v61/regression.cjs
-    bash tests/v61/suite.sh
-    python release.py
-    python tests/v7/verify.py
+Python 3.10 이상과 Node.js 22 이상을 권장한다. 분리된 index.html, css, data, js가 개발 원본이다. 빌드는 로컬 의존성을 포함해 dist/index.html과 실행 HTML을 만든다. reports.html은 오프라인용 문서 모음이다.
 
-마지막 명령은 기존 측정 자료의 표본과 ZIP 내용을 점검한다. 같은 폴더에 없는 별도 묶음은 SKIP으로 표시한다.
+```sh
+python3 build.py
+node tests/v8/check.cjs
+node tests/v8/edges.cjs
+node tests/v8/events.cjs
+bash tests/v8/suite.sh
+node tests/v8/paired.cjs
+COUNT=1 bash tests/v8/life.sh
+python3 tests/v8/catalog.py
+python3 release.py
+```
 
-## 측정 다시 실행하기
+- life.sh는 그룹별 COUNT명씩 검사한다. 지정하지 않으면 8개 그룹 × 625명이다. LIFE_DIR을 버전별로 다르게 두고 같은 빌드의 완료 파일만 재사용한다. GNU timeout이 필요하다.
+- 브라우저 검사는 playwright-core와 Chromium이 추가로 필요하다. CHROME 환경 변수로 실행 경로를 지정하고 node tests/v8/browser.cjs 및 node tests/v8/mobile.cjs를 실행한다. screenshots 폴더가 없다면 먼저 생성한다.
+- tests/fixtures의 이전 판본은 회귀 비교에 사용한다. 일부 구버전 개발 도구는 외부 과거 버전 경로가 필요하다. 이번 검증 범위는 REPORT-v0.8.md에 기재했다.
+- release.py는 기존 보고서와 시험 자료를 묶는다. tests/v8/catalog.py는 인재·사건·표와 주요 수치 보고서를 최신 evidence 기준으로 갱신한다. HTML 문서 모음 갱신에는 Pandoc과 tests/v8/reader.py가 필요하다.
 
-결과를 덮어쓰므로 사본에서 실행한다. 장기 검사는 실행 시간이 길다. 모바일 검사에는 playwright-core와 Chromium이 필요하다. CHROME 환경 변수로 실행 파일을 지정할 수 있다. 단일 게임 HTML에는 두 도구 모두 필요하지 않다.
-
-    node tests/v7/battles.cjs 240
-    node tests/v7/battles.cjs 32 ABCDEF
-    node tests/v7/hero-credit.cjs
-    node tests/v7/natural.cjs
-    node tests/v7/paired.cjs
-    ERA=190 node tests/v7/auto.cjs old
-    ERA=194 node tests/v7/auto.cjs old
-    ERA=190 node tests/v7/auto.cjs
-    ERA=194 node tests/v7/auto.cjs
-    node tests/v7/careers.cjs
-    node tests/v7/paths.cjs
-    node --expose-gc tests/v7/soak.cjs
-    node tests/v7/mobile.cjs
-    node tests/v7/offline.cjs
-    python tests/v61/long.py 2
-
-처음부터 실행하려면 logs/lives가 없는 새 사본에서 위 명령을 쓴다. 배포 자료에 수록한 결과를 복구하고 빠진 인원만 실행하려면 마지막 명령 뒤에 --restore를 붙인다. 기존 기록 복구는 신규 실행 횟수에 포함하지 않는다.
-
-reports.html은 전체 문서를 오프라인에서도 보여 준다. 상단 링크는 GitHub Pages 자료로 연결되며 내려받을 때만 인터넷이 필요하다. 소스 압축은 이전판 시험본과 증거 자료를 포함하고 화면 PNG는 별도 묶음이다. Pages는 저장소 루트 index.html을 사용하며 source/index.html은 개발 진입점이다.
+기존 출처와 라이선스 기록은 ASSET-LICENSES.md와 THIRD-PARTY-NOTICES.md에 있다.
