@@ -1,39 +1,26 @@
-# 삼국지 생존기 · 난세의 인생 V0.8
+# 삼국지 생존기 · 난세의 인생 V0.9.1
 
-**난세의 인연 · 나를 따르는 사람들**
+배포 HTML을 내려받아 브라우저에서 열거나 [GitHub Pages](https://sillygold.github.io/3king/)에서 플레이한다. 오프라인 단일 파일에서는 브라우저에 따라 로컬 저장 공간이 제한될 수 있다. 사이트나 브라우저를 바꾸기 전 저장 관리에서 파일을 내보내고 새 환경에서 가져온다.
 
-SamgukjiSurvival-v0.8.html 한 파일을 브라우저로 열면 게임을 시작할 수 있다. 인터넷 연결은 필요 없다. GitHub Pages에서 플레이했다면 같은 브라우저와 사이트에서 이어 한다. 로컬 파일과 사이트, 다른 브라우저 사이에는 저장소가 공유되지 않을 수 있다. 이동 전 저장 관리에서 내보내고 새 환경에서 가져온다.
+## 처음 운영하는 도시
 
-## 첫 가신과 가정을 만나려면
+1. 정청 → 지방 관직에서 자격과 실제 소유 도시를 확인한다. 현직 유지는 해당 군주와 관직의 알림을 끈다.
+2. 본진의 도시 운영에서 내정 방향과 월 지출액을 설정한다. 건설은 시설에서 따로 지시한다.
+3. 개인 가신과 성인 자녀는 해당 도시에 함께 있을 때 장수 → 공식 등용으로 추천한다.
+4. 군단 지휘관을 먼저 정한다. 자동 배치는 남은 대기 장수만 대상으로 한다. 직속군과 주둔군은 따로 계산한다.
+5. 회의에서 긴급 결정을 처리한다. 도독은 관할 지도에서 인접 도시로 보급과 병력을 보낸다.
 
-1. 본진의 **인맥 → 인연록 · 가신 · 가족 · 저택**을 연다. 창작 인재의 등장 설정과 현재 도시의 인연을 확인한다.
-2. 정규군 십장 이상이면 인물 상세에서 합류 조건을 확인한다. 동료나 의형제가 자동으로 휘하에 들어오지는 않는다.
-3. 가신을 선택해 역할과 육성 방향을 지정한다. 위임 전 성공률·기간·재산·군비를 확인한다. 자동 위임에는 별도의 지출 한도를 지정한다.
-4. 같은 장비가 여러 개면 번호와 착용자를 먼저 확인한다. 가신에게 준 물건은 돌려받은 뒤 착용하거나 판매할 수 있다.
-5. 결혼과 자녀는 선택 사항이다. 성인끼리 서로 동의해 결혼한 뒤 가족 화면에서 출생 희망을 켠다. 자녀는 6세부터 자동으로 교육받고 18세부터 진로를 선택할 수 있다.
-6. 가문 이름과 문장을 정하고 저택·연표를 관리한다. 성인 자녀에게 계승하면 계급과 지휘권이 초기화된다. 결정을 내리기 전에 별도 슬롯에 저장해 두면 이전 주인공으로 돌아갈 수 있다.
+## 개발자용
 
-군영의 정예 군단과 대회, 장비함의 공방과 도감, 시간 진행의 자동 관리, 기존 영웅 기술과 전장도 계속 이용할 수 있다.
-
-## 소스 및 재현
-
-Python 3.10 이상과 Node.js 22 이상을 권장한다. 분리된 index.html, css, data, js가 개발 원본이다. 빌드는 로컬 의존성을 포함해 dist/index.html과 실행 HTML을 만든다. reports.html은 오프라인용 문서 모음이다.
+`index.html`은 분리 소스 진입점이다. Python 3.9 이상과 Node 20 이상에서 `python build.py`를 실행하면 네트워크 의존성 없는 `dist/index.html`과 `SamgukjiSurvival-v0.9.1.html`이 생긴다.
 
 ```sh
-python3 build.py
-node tests/v8/check.cjs
-node tests/v8/edges.cjs
-node tests/v8/events.cjs
 bash tests/v8/suite.sh
-node tests/v8/paired.cjs
-COUNT=1 bash tests/v8/life.sh
-python3 tests/v8/catalog.py
-python3 release.py
+bash tests/v9/suite.sh
+node tests/v7/battles.cjs 16 D
+node tests/v9/mobile.cjs
+node tests/v9/browser.cjs
+LIFE_DIR=logs/release91 COUNT=4 bash tests/v8/life.sh
 ```
 
-- life.sh는 그룹별 COUNT명씩 검사한다. 지정하지 않으면 8개 그룹 × 625명이다. LIFE_DIR을 버전별로 다르게 두고 같은 빌드의 완료 파일만 재사용한다. GNU timeout이 필요하다.
-- 브라우저 검사는 playwright-core와 Chromium이 추가로 필요하다. CHROME 환경 변수로 실행 경로를 지정하고 node tests/v8/browser.cjs 및 node tests/v8/mobile.cjs를 실행한다. screenshots 폴더가 없다면 먼저 생성한다.
-- tests/fixtures의 이전 판본은 회귀 비교에 사용한다. 일부 구버전 개발 도구는 외부 과거 버전 경로가 필요하다. 이번 검증 범위는 REPORT-v0.8.md에 기재했다.
-- release.py는 기존 보고서와 시험 자료를 묶는다. tests/v8/catalog.py는 인재·사건·표와 주요 수치 보고서를 최신 evidence 기준으로 갱신한다. HTML 문서 모음 갱신에는 Pandoc과 tests/v8/reader.py가 필요하다.
-
-기존 출처와 라이선스 기록은 ASSET-LICENSES.md와 THIRD-PARTY-NOTICES.md에 있다.
+브라우저 검사에는 playwright-core와 /usr/bin/chromium이 필요하다. 장기 인생 검사는 같은 코드에서 전용 LIFE_DIR을 사용해 중단된 번호부터 재개할 수 있다. 전체는 COUNT=625에 8개 그룹이다. 기본 배포에는 검증 당시의 원자료를 포함한다. `node tests/v9/export.cjs`는 JSON을 생성하고 참조를 검사한다. Markdown과 통합 보고서는 `python tests/v9/report.py`와 `python tests/v9/reader.py`로 생성한다. 후자는 Pandoc을 사용한다. `python release.py`가 최종 압축 파일을 만든다. 화면 ZIP은 screenshots 폴더가 있을 때만 생성한다.
