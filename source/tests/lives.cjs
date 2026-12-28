@@ -1,5 +1,6 @@
 /* Run the production engine. Each cohort has an isolated deterministic stream. */
-const G=require('./load.cjs'),fs=require('fs'),assert=require('node:assert/strict');
+const G=process.env.BUILD ? require('./v93/inline.cjs')(process.env.BUILD) : require('./load.cjs');
+const fs=require('fs'),assert=require('node:assert/strict');
 // With no arguments run a short, clearly labeled smoke test. Full = all eight original cohorts.
 if(!process.argv[2]||['quick','full'].includes(process.argv[2])){
  const mode=process.argv[2]||'quick';
