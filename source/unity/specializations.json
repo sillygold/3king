@@ -1,1 +1,1 @@
-{"schema":"0.9.3","rows":[{"id":"city/0","name":"농업"},{"id":"city/1","name":"상업"},{"id":"city/2","name":"군사"},{"id":"city/3","name":"기병"},{"id":"city/4","name":"수군"},{"id":"city/5","name":"공성"},{"id":"city/6","name":"인재"},{"id":"city/7","name":"방어"},{"id":"city/8","name":"수도"}]}
+{"schema":"1.0.1","rows":[{"id":"city/0","name":"농업"},{"id":"city/1","name":"상업"},{"id":"city/2","name":"군사"},{"id":"city/3","name":"기병"},{"id":"city/4","name":"수군"},{"id":"city/5","name":"공성"},{"id":"city/6","name":"인재"},{"id":"city/7","name":"방어"},{"id":"city/8","name":"수도"}]}
