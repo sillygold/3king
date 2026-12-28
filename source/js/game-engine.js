@@ -10,7 +10,7 @@ function create(opts={},r=Math.random){
  opts={mode:'history',kind:'full',era:'random',...opts};
  if(opts.kind==='chaos'){opts.mode='fiction';opts.era='chaos'}
  const {start,fid,offset=0}=resolve(opts,r),f=F[fid],origin=opts.origin||pick(Object.keys(SG.origins),r);
- const s={name:opts.name?.trim().slice(0,12)||randomName(r),mode:opts.mode,era:opts.era==='chaos'?'chaos':start,start,offset:opts.xiapi?7:offset,turn:0,age:15+Math.floor(r()*8),fid,origin,
+ const s={pace:Object.hasOwn(G.paces,opts.pace)?opts.pace:G.defaultPace,name:opts.name?.trim().slice(0,12)||randomName(r),mode:opts.mode,era:opts.era==='chaos'?'chaos':start,start,offset:opts.xiapi?7:offset,turn:0,age:15+Math.floor(r()*8),fid,origin,
   path:opts.path||'army',rank:0,favor:0,vacancy:true,bonds:{},seen:{},choices:[],flags:{},preserved:[],lost:[],recent:[],log:[],moves:[],changes:[],milestones:[],
   earned:0,renown:0,end:null,card:null,treaty:null,stats:{hp:72,str:38,int:38,cmd:32,pol:32,cha:36,loy:55,fame:4,merit:0,gold:22,stress:7}};
  for(const k of Object.keys(labels).slice(0,6))adjust(s,k,Math.floor(r()*13)-6);

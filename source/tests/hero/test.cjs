@@ -62,7 +62,11 @@ function verify(G,base,factory){
  check(v.save(0,old.s),'legacy save');
  const untouched=JSON.stringify(db.data),b=G.vault(db),up=b.load(0);
  check(up?.version===60&&up.migrated===56&&JSON.stringify(db.data)===untouched,'migration');
- const {hero60,...rest}=up.state;check(JSON.stringify(rest)===JSON.stringify(old.s),'changed old');
+ // V0.8 introduced individual equipment. Verify this extra field against the V1.0 converter.
+ const reference=load(__dirname+'/../fixtures/v100.html').vault(db).load(0).state;
+ const {hero60,armory8,...rest}=up.state;
+ check(armory8&&JSON.stringify(armory8)===JSON.stringify(reference.armory8),'V1.0 inventory migration');
+ check(JSON.stringify(rest)===JSON.stringify(old.s),'changed old');
  check(H.learned(up.state,0)&&!H.learned(up.state,14),'unlock gates');
  check(b.save(0,up.state),'new save');
  check(JSON.stringify(G.vault(db).load(0).state)===JSON.stringify(up.state),'repeat');

@@ -23,7 +23,7 @@ function checkAdventure(s){
  if(s.rescue55!=null&&!integer(s.rescue55))return false;
  if(s.auto54&&(!record(s.auto54)||!Object.entries(s.auto54).every(([k,v])=>k==='task'?str(v):typeof v==='boolean')))return false;
  if(s.history54&&!['classic','open','heroic'].includes(s.history54)||s.life54&&!['long','historic','never'].includes(s.life54)||s.death54&&!['hero','standard','hard'].includes(s.death54))return false;
- if(s.pace!=null&&!Object.hasOwn(G.paces,s.pace))return false;
+ if(s.normal101!=null&&typeof s.normal101!=='boolean'||s.pace!=null&&!Object.hasOwn(G.paces,s.pace))return false;
  if(s.log.some(x=>x.detail52!=null&&(!record(x.detail52)||!G.K.includes(x.detail52.k)||!'level after base method age speed b efficiency rate repeat n'.split(' ').every(k=>Number.isFinite(x.detail52[k])))))return false;
  if(s.news.some(x=>!['간접','소식'].includes(x.how))||s.log.some(x=>x.rounds!=null&&!array(x.rounds,str)||x.growth!=null&&!array(x.growth,a=>G.K.includes(a.k)&&integer(a.xp,3000)&&integer(a.need,3000))))return false;
  const p=s.quest,u=s.unit,w=s.war,b=s.battle;
@@ -132,7 +132,7 @@ function vault(storage,warning=()=>{}){
  const decode=raw=>{
   try{
    const data=JSON.parse(raw);
-   if(data.dataVersion!=null&&data.dataVersion!=='0.9.3'&&data.dataVersion!=='0.9.2')throw Error('알 수 없는 데이터 버전');
+   if(data.dataVersion!=null&&data.dataVersion!=='1.0.1'&&data.dataVersion!=='0.9.3'&&data.dataVersion!=='0.9.2')throw Error('알 수 없는 데이터 버전');
    if([2,3].includes(data.version)){
     const s=data.state;
     if(data.version===2)migrate(s);
@@ -191,8 +191,8 @@ function vault(storage,warning=()=>{}){
  for(const id of [legacy,old+'.book',prevKey+'.book',v4+'.book',v41+'.book',v5+'.book',v51+'.book',v52+'.book',v53+'.book',v54+'.book',v55+'.book',v56+'.book',key+'.book']){
   try{const a=JSON.parse(read(id));if(Array.isArray(a))a.filter(k=>validId(SG.endings,k)).forEach(k=>ids.add(k))}catch{}
  }
- const settings={pace:"fast",grid53:false,noFX:false,sound:true,volume:45,simple:false,music:false};
- const setSettings=o=>{if(typeof o?.sound==='boolean'&&integer(o.volume,100))Object.assign(settings,{pace:Object.hasOwn(SG.paces,o.pace)?o.pace:"fast",grid53:o.grid53===true,noFX:o.noFX===true,sound:o.sound,volume:o.volume,low:o.low===true,simple:o.simple===true,music:o.music===true})};
+ const settings={pace:SG.defaultPace,grid53:false,noFX:false,sound:true,volume:45,simple:false,music:false};
+ const setSettings=o=>{if(typeof o?.sound==='boolean'&&integer(o.volume,100))Object.assign(settings,{pace:['hero','fast','real'].includes(o.pace)?o.pace:SG.defaultPace,grid53:o.grid53===true,noFX:o.noFX===true,sound:o.sound,volume:o.volume,low:o.low===true,simple:o.simple===true,music:o.music===true})};
  try{setSettings(JSON.parse(read(key+'.settings')??read(v56+'.settings')??read(v55+'.settings')??read(v54+'.settings')??read(v53+'.settings')??read(v52+'.settings')??read(v51+'.settings')??read(v5+'.settings')??read(v41+'.settings')??read(v4+'.settings')??read(prevKey+'.settings')??read(old+'.settings')))}catch{}
  function sync(){write(key+'.settings',settings);write(key+'.book',[...ids]);if(!memory.size)warning('')}
  // Never replace a good slot if its previous revision cannot be backed up.
@@ -213,7 +213,7 @@ function vault(storage,warning=()=>{}){
  }
  function moment(i,n,s){
   if(!['pre','post'].includes(n)||!validate(s)||!SG.H.valid(s))return false;
-  try{const raw=JSON.stringify({version:VERSION,dataVersion:'0.9.3',time:Date.now(),state:s}),k=archive(key+'.'+i,n);decode(raw);safePut(k,raw);return storage.getItem(k)===raw}catch{return false}
+  try{const raw=JSON.stringify({version:VERSION,dataVersion:'1.0.1',time:Date.now(),state:s}),k=archive(key+'.'+i,n);decode(raw);safePut(k,raw);return storage.getItem(k)===raw}catch{return false}
  }
  function storeSlot(k,raw){
   const prev=storage.getItem(k);
@@ -233,7 +233,7 @@ function vault(storage,warning=()=>{}){
  }
  function save(i,s){
   if(s&&s.pack&&s.retainers&&s.npcs&&!s.armory8&&validate(s)){try{SG.Kin.migrate(s)}catch(e){delete s.armory8;warning(e.message);return false}}
-  const k=key+'.'+i,data={version:VERSION,dataVersion:'0.9.3',time:Date.now(),state:s};
+  const k=key+'.'+i,data={version:VERSION,dataVersion:'1.0.1',time:Date.now(),state:s};
   const raw=JSON.stringify(data);memory.set(k,raw);
   if(!validate(s)||!SG.H.valid(s)){warning('저장 검증 실패');return false}
   if(s.end)for(const a of [s.end,...s.also])ids.add(a);
@@ -269,7 +269,7 @@ function vault(storage,warning=()=>{}){
  function transaction(i,s){
   if(memory.size||!validate(s)||!SG.H.valid(s))return false;
   const k=key+'.'+i;
-  try{storeSlot(k,JSON.stringify({version:VERSION,dataVersion:'0.9.3',time:Date.now(),state:s}));return true}
+  try{storeSlot(k,JSON.stringify({version:VERSION,dataVersion:'1.0.1',time:Date.now(),state:s}));return true}
   catch{warning('정청 저장 실패 · 변경 취소');return false}
  }
  return {moment,snapshots,transaction,retry,failed:()=>!!memory.size,ids,settings,sync,save,load,backup,restore,raw};

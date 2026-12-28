@@ -83,7 +83,7 @@ G.read54=(s,e)=>{
  return card
 };
 G.boon54=(s,c,k,v)=>{
- if(s.pace&&s.pace!=='fast'){G.gain(s,k,20,c);return}
+ if(!G.quick54(s)){G.gain(s,k,20,c);return}
  const p=s.stats,amount=Math.min(100-p[k],p[k]>=90?1:v);
  if(amount<=0)return;
  p[k]+=amount;if(p[k]===100)s.xp[k]=0;

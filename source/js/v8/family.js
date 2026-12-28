@@ -122,6 +122,7 @@ K.inherit=(s,id)=>{
  Object.assign(b,{name:p.name,look:G.look51(p.name),end:null,age:18,talent:a.talent,traits:[],conditions:{},injuries:0,habits:0,
   bonds:{},staff:[],rank:0,favor:0,since:b.turn,hero60:null,guards:0,skills:{},activeSkills:{},practice:{},offers:[],hires:[],also:[],quest:null,contract:null,stories:{},treaty:null,showCard:false,flags:{},training:{},commendation:0,earned:0,renown:0,wonWars:0});
  for(const key in b.count)b.count[key]=0;
+ delete b.fractions54;
  for(const x of G.K){b.stats[x]=p[x];b.cap[x]=a.cap;b.xp[x]=0}
  Object.assign(b.stats,{hp:90,stress:0,loy:55,fame:Math.min(20,K.grade(b)*3),merit:0});
  if(b.nations[b.fid])b.nations[b.fid].cash+=b.budget;

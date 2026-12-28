@@ -2,7 +2,7 @@
 from pathlib import Path as P
 import json,hashlib,sys,os,shutil,collections,subprocess
 os.chdir(P(__file__).resolve().parents[2])
-V='0.9.3'
+V='1.0.1'
 out=P('UnityMigration')
 def write(name,text):
  p=out/name
@@ -15,10 +15,10 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 groups={
 'Officers':'officers','Cities':'cities roads facilities specializations','Factions':'factions nations faction-visuals',
 'Government':'national-plans national-policies founding-rules succession-rules diplomacy offices government-offices',
-'Skills':'growth skills','Troops':'troop-types army-corps unit-traits unit-growth siegemaps front-orders','Equipment':'equipment',
+'Skills':'growth growth-modes growth-simulation skills','Troops':'troop-types army-corps unit-traits unit-growth siegemaps front-orders','Equipment':'equipment',
 'Events':'events event-chains nation-events final-stories','Relationships':'education household-roles','Endings':'endings'}
 dirs={v:'Data/'+k for k,a in groups.items() for v in a.split()}
-dirs.update({'appearance':'CharacterVisuals','animations':'EnvironmentReferences','action-states':'EnvironmentReferences','spaces':'EnvironmentReferences','logic-fixtures':'TestVectors','reference-vectors':'TestVectors'})
+dirs.update({'growth-vectors':'TestVectors','appearance':'CharacterVisuals','animations':'EnvironmentReferences','action-states':'EnvironmentReferences','spaces':'EnvironmentReferences','logic-fixtures':'TestVectors','reference-vectors':'TestVectors'})
 refs={'cityId':'cities','links':'cities','faction':'factions','claims':'factions','houses':'factions','officeId':'government-offices','facilityId':'facilities','baseId':'troop-types','friend':'officers','actionIds':'animations','ruler':'officers','city':'cities'}
 def kind(v):return {str:'string',int:'integer',float:'number',bool:'boolean',list:'array',dict:'object',type(None):'null'}[type(v)]
 def schema(rows,coll,depth=0):
@@ -52,14 +52,17 @@ files=[]
 for k,d in dirs.items():
  p=P('unity/'+k+'.json');obj=json.loads(read(p));rows=obj['rows'];assert obj['schema']==V and len({x['id'] for x in rows})==len(rows)>0
  cp(p,d);spec(k,[obj]);files.append(dict(collection=k,path=d+'/'+p.name,rows=len(rows),sha256=digest(p)))
-assert set(dirs)==set(json.loads(read(P('evidence/unity93.json'))))
+assert set(dirs)==set(json.loads(read(P('evidence/unity101.json'))))
 samples=[]
 for p in sorted(P('logs/samples').glob('*.json')):
  cp(p,'SaveSamples');samples.append(json.loads(read(p)))
-assert len(samples)==4
+assert len(samples)==5
 spec('save',samples)
 for p in [*P('js').rglob('*.js'),*P('data').rglob('*.js'),*P('css').glob('*.css'),P('index.html'),P('build.py')]:write('GameRules/Web/'+str(p),read(p))
 for p in [P('tests/load.cjs'),P('tests/v8/setup.cjs'),P('tests/v7/battles.cjs'),P('tests/v92/base.cjs'),*P('tests/v93').glob('*.cjs')]:write('GameRules/Web/'+str(p),read(p))
+for p in ['GROWTH-BALANCE-REPORT','GROWTH-SIMULATION-REPORT','SAVE-MIGRATION-REPORT']:cp(P(p+'.md'),'GameRules')
+for k in ['export','schedule','pilot','simulate']:cp(P('tests/v101/'+k+'.cjs'),'GameRules/Web/tests/v101')
+cp(P('evidence/sim101.json'),'GameRules/Web/evidence')
 for p in ['ASSET-LICENSES','FINAL-ASSET-AUDIT','THIRD-PARTY-NOTICES','CHARACTER-DATA-SOURCES']:cp(P(p+'.md'),'Licenses')
 write('OriginalAssets/README.md','# 원본 그래픽과 소리\n\nGameRules/Web/js의 art51.js, landscape53.js, scenery.js, atlas.js, audio-manager.js, v7/effects.js 및 v93/view.js에서 그리거나 합성한다. 외부 폰트와 음원 파일은 포함하지 않는다.\n')
 write('Schemas/README.md',"""# 읽기 계약
@@ -68,7 +71,7 @@ write('Schemas/README.md',"""# 읽기 계약
 
 각 schema.json은 타입, 속성, 배열 항목, 필수 키를 명시한다. x-presence는 표본 내 존재 비율이고 x-observedRange는 내보낸 수치의 관측 범위다. 게임의 상한과 하한은 Web의 validate, valid, check 함수 및 아래 규칙이 정한다. 건물 단계 0~5, 능력과 사기 0~100, 인물 연령과 자원은 음수가 될 수 없다. 허용되지 않은 값은 임의 보정하지 않는다. 기본값 표기가 없는 속성은 누락으로 남기고 각 모듈의 init에서 초기화한다. x-referenceHint는 문맥에 따른 참조 후보로, 식별자와 명칭을 함께 쓰는 구형 데이터는 export.cjs의 검사 기준을 본다. 일부 구형 배열은 위치 기반이고 이질적인 배열을 통합한 추론 스키마는 모든 조합을 제한하지 않는다.
 
-save는 고정 목록이 없는 상태 스냅샷이다. version 60, dataVersion 0.9.3, time(저장 시각, 예제는 0), state, settings 및 book을 사용한다. state 안의 fid와 land[*].owner는 저장본의 nations 키 또는 세력 ID를 쓴다. realm92는 현 왕조, court93_N은 보존된 옛 나라다. gov91.forces[*].column은 realm.columns[*].uid, crew는 인물 ID를 참조한다. kin8.id, kids, elders, ties는 동적으로 생긴 인물도 포함한다. armory8.list의 소유자와 강화는 개체 단위다. crown92.deals는 상대 ID로 접근한다. 진행 중인 선택은 card, realm.saga54, hero60, tales92, final93, run55 등을 모두 보존한다. 사전 오류를 알린 뒤 마지막 정상본으로 되돌릴 수 있게 한다.
+save는 고정 목록이 없는 상태 스냅샷이다. version 60, dataVersion 1.0.1, time(저장 시각, 예제는 0), state, settings 및 book을 사용한다. state 안의 fid와 land[*].owner는 저장본의 nations 키 또는 세력 ID를 쓴다. realm92는 현 왕조, court93_N은 보존된 옛 나라다. gov91.forces[*].column은 realm.columns[*].uid, crew는 인물 ID를 참조한다. kin8.id, kids, elders, ties는 동적으로 생긴 인물도 포함한다. armory8.list의 소유자와 강화는 개체 단위다. crown92.deals는 상대 ID로 접근한다. 진행 중인 선택은 card, realm.saga54, hero60, tales92, final93, run55 등을 모두 보존한다. 사전 오류를 알린 뒤 마지막 정상본으로 되돌릴 수 있게 한다.
 """)
 write('GameRules/RULES.md',"""# 기준 엔진과 순서
 
@@ -76,7 +79,7 @@ write('GameRules/RULES.md',"""# 기준 엔진과 순서
 
 |영역|입력과 계산 및 결과|원본 위치 (Web/js)|
 |---|---|---|
-|성장·경험치|gain에서 base × method × speed × (1+b/100) × efficiency × age × rate × repeat × rate53을 반올림하고 최소 1을 준다. 자동 수련 method 0.9, 수련장 1.5. 필요량은 growth의 현재 레벨 행을 반복 차감하고 100에서 경험치를 비운다.|../data/growth.js, time54.js|
+|성장·경험치|gain에서 base × method × speed × (1+b/100) × efficiency × age × rate × repeat × rate53을 반올림하고 최소 1을 준다. 자동 수련 method 0.9, 수련장 1.5. 신규 hero는 fast와 획득식이 같다. 필요량은 growth의 해당 모드, 현재 레벨 행을 반복 차감하고 100에서 경험치를 비운다.|../data/growth.js, time54.js|
 |세계 시간|순 0~2, 월 12개, 36순이 1년이다. 자동 진행도 step55 한 번에 10일, 매번 저장하고 긴급 사건을 검사한다.|time54.js, realm.js|
 |건강과 스트레스|자동 정지 기준은 건강 27 미만, 스트레스 88 이상, 중상 또는 전염병이다. 실제 사망과 처리 순서는 생활 모드에 따른다.|time54.js, life41.js, ending-engine.js|
 |전술 전투|명령 유효 칸을 options로 확인하고 play, hit와 턴 순서, 목표 판정을 거친다. 도시나 병력을 임의 승리 값으로 대체하지 않는다.|tactics.js, front56.js, objectives55.js|
@@ -95,6 +98,6 @@ write('GameRules/RULES.md',"""# 기준 엔진과 순서
 write('GameRules/EXACT-JS.md',read(P('logs/formulas.md')))
 cp(P('UNITY-MIGRATION-GUIDE.md'),'.')
 for p in out.rglob('*.json'):json.loads(read(p))
-manifest={'version':V,'webSHA256':digest(P('SamgukjiSurvival-v0.9.3.html')),'encoding':'UTF-8','files':files,'checksums':{str(p.relative_to(out)):digest(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name!='DATA-MANIFEST.json'}}
+manifest={'version':V,'webSHA256':digest(P('SamgukjiSurvival-v1.0.1-WebFinal.html')),'encoding':'UTF-8','files':files,'checksums':{str(p.relative_to(out)):digest(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name!='DATA-MANIFEST.json'}}
 write('DATA-MANIFEST.json',manifest)
 print(len(files),len(manifest['checksums']))

@@ -58,7 +58,7 @@ function issue(s,a){
  return '';
 }
 function ctxTraining(s,c,k,method,streak){
- c.method52=method;c.repeat52=!s.pace||s.pace==='fast'?1:Math.max(.86,1-Math.max(0,streak-3)*.025);
+ c.method52=method;c.repeat52=G.quick54(s)?1:Math.max(.86,1-Math.max(0,streak-3)*.025);
 }
 function direct(s,a,r=Math.random){
  const err=issue(s,a);if(err)return {error:err};

@@ -4,7 +4,7 @@ const fs=require('fs'),A=require('assert/strict'),G=require('../load.cjs'),D=G.P
 fs.mkdirSync("evidence",{recursive:true});fs.mkdirSync('unity',{recursive:true});
 const summary={};
 function emit(name,rows){
- const path='unity/'+name+'.json',data={schema:'0.9.3',rows};
+ const path='unity/'+name+'.json',data={schema:'1.0.1',rows};
  const text=JSON.stringify(data);A(!text.includes('�')&&/[가-힣]/.test(text));
  fs.writeFileSync(path,text+'\n','utf8');
  const check=JSON.parse(fs.readFileSync(path,'utf8')).rows;
@@ -78,7 +78,7 @@ emit('front-orders',named(X.states,'front'));emit('specializations',named(X.spec
 emit('final-stories',[...X.events,...X.arcs]);
 emit('endings',[...named(X.ends,'throne'),...named(X.paths,'life')].map(v=>({...v,rule:'js/v93/throne.js#evaluate'})));
 emit('siegemaps',Object.entries(G.fronts).map(([id,v])=>({id,name:G.campaigns[id][0],rules:v})));
-emit('growth',Array.from({length:101},(_,i)=>({id:'ability/'+i,name:'능력치 '+i,level:i,fast:G.need(i,{pace:'fast'}),other:G.need(i,{pace:'normal'})})));
+require('../v101/export.cjs')(G,emit);
 emit('animations',named('대기 걷기 달리기 공격 방어 피격 필살기 승리 수련 독서 식사 회의 휴식 내정 경비 기마 부상 가족교류'.split(' '),'anim'));
 emit('spaces',named('개인저택 가신숙소 가족거처 도시시장 대장간 객잔 의원 서원 군영 훈련장 마구간 관청 군주집무실 궁궐 군사회의실 전장'.split(' '),'scene').map((x,i)=>({...x,actionIds:['anim/0','anim/'+[12,12,17,1,1,10,16,9,14,8,15,13,13,1,11,3][i]]})));
 const focus=['여포','관우','장비','조운','제갈량','조조','유비','손권','사마의','주유'];
@@ -87,13 +87,16 @@ const artists=JSON.parse(fs.readFileSync('unity/officers.json')).rows.map(p=>{co
 A.equal(artists.filter(v=>v.priority).length,10);emit('appearance',artists);
 const m=multi(7);A(X.call(m,1,'jue'));
 fs.mkdirSync('logs/samples',{recursive:true});
-for(const [name,s] of Object.entries({march:m,found:sample(5,0),last:almost(3),ending:finish(7,true)})){
+const growthSample=make(71);
+growthSample.pace='fast';growthSample.stats.int=85;growthSample.xp.int=90;
+G.switch54(growthSample,'hero');A.equal(growthSample.xp.int,285);
+for(const [name,s] of Object.entries({march:m,found:sample(5,0),last:almost(3),ending:finish(7,true),growth: growthSample})){
  const {vault}=db();A(vault.save(1,s));const sample=JSON.parse(vault.backup(1));sample.time=0;
  const restored=JSON.parse(JSON.stringify(sample));A(G.validate(restored.state));
  fs.writeFileSync('logs/samples/'+name+'.json',JSON.stringify(sample))
 }
 const cases=[];
-for(const method of [.9,1,1.5])for(const pace of ['fast','normal','real']){
+for(const method of [.9,1,1.5])for(const pace of ['hero','fast','normal','real']){
  const s=make(71);s.pace=pace;const before=JSON.parse(JSON.stringify(s)),ctx={exp:{},notes:[],practice:'int',method52:method};
  G.gain(s,'int',19,ctx);
  cases.push({id:'gain/'+method+'/'+pace,name:'지력 수련',fixture:'make(71)',input:{level:before.stats.int,points:19,method,pace},expected:{xp:s.xp.int,int:s.stats.int,ctx},random:[]})
@@ -112,7 +115,7 @@ for(const s of [m,almost(3),finish(7,true)]){
 }
 emit('reference-vectors',cases);
 for(const [k,v]of Object.entries(summary))A(v>0,k);
-fs.writeFileSync('evidence/unity93.json',JSON.stringify(summary));console.log('PASS',summary)
+fs.writeFileSync('evidence/unity101.json',JSON.stringify(summary));console.log('PASS',summary)
 const formulas=['# 실제 실행 함수 발췌','문맥의 상수와 지역 함수는 GameRules/Web에 있다.'];
 for(const [name,obj] of Object.entries({SG:G,Province:D,Crown:N,Family:G.Kin,Legion:G.L,Hero:G.H,Final:X})){
  for(const [k,f] of Object.entries(obj))if(typeof f==='function'&&!/dialog|document\.|innerHTML|<div/.test(String(f)))formulas.push('## '+name+'.'+k,'```javascript',String(f),'```')

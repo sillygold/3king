@@ -9,7 +9,11 @@ const sound=(key,delay)=>G.sound(settings,key,delay);
 const pair=(l,v)=>`<div>${l}<b>${v}</b></div>`;
 const select=(id,opts,selected)=>`<select id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${String(v)===String(selected)?'selected':''}>${t}</option>`).join('')}</select>`;
 const field=(title,content)=>`<label class="field">${title}${content}</label>`;
-const paceMenu=value=>field('성장 속도',select('pace53',Object.entries(G.paces),value||'fast'));
+const paceMenu=(value,legacy=false)=>{
+ const items=Object.entries(G.paces).filter(([k])=>k!=='normal'||legacy);
+ items[0]=['hero','영웅 성장 · 추천'];
+ return field('성장 방식',select('pace53',items,value||G.defaultPace))
+};
 const back=btn('close','닫기','dark');
 function toast(html,ms=2150){
  clearTimeout(timer);$('toast').innerHTML=timeWords(html);
@@ -130,7 +134,7 @@ function start(xiapi=false){
  if(opts.kind==='chaos')opts.era='chaos';
  const i=+$('slot').value,pace=$('pace53')?.value||settings.pace;
  const preview=()=>{
-  let next;try{next=G.create(opts);next.pace=pace}catch(err){return dialog('세력 선택',esc(err.message),btn('new','다시 선택'))}
+  let next;try{next=G.create({...opts,pace})}catch(err){return dialog('세력 선택',esc(err.message),btn('new','다시 선택'))}
   const launch=()=>{slot=i;s=next;settings.pace=pace;vault.save(i,s);render();sound('join');if(!s.war&&!s.battle)act('x93:guide')};
   G.view=next;const rare=next.talent.includes('천재');if(rare)sound('rare');
   confirmFn=()=>vault.load(i)?ask('저장 교체',`슬롯 ${i}에 저장된 인생을 새 인생으로 바꿉니다. 엔딩 도감은 유지됩니다.`,launch,'new','교체하고 시작'):launch();
@@ -151,7 +155,7 @@ function slots(){
   const d=vault.load(i),a=d?.state;
   return `<section class="box">
   <div class="row"><h3>슬롯 ${i} ${s&&i===slot?'· 현재':''}</h3><small>${d?.time?esc(new Date(d.time).toLocaleString('ko-KR')):''}</small></div>
-  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.9.3 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
+  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V1.0.1 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
   <div class="row">${a?btn('load:'+i,a.end?'결말 보기':'이어하기','dark grow')+btn('export:'+i,'내보내기')+(d.recovered?btn('raw:'+i,'원본 보관'):''):d?.error?btn('raw:'+i,'손상 원본 보관'):''}${btn('import:'+i,'가져오기')+btn('x93:backup:'+i,'날짜별 백업')}</div></section>`;
  }).join('')+'<p>선택할 때마다 현재 슬롯에 자동 저장합니다. 파일에는 이 슬롯과 엔딩 도감, 소리 설정이 포함됩니다.</p>',back+btn('new','새 인생 시작','primary grow'));
 }
@@ -180,7 +184,7 @@ function book(){
  Object.entries(G.endings).map(([id,[title,desc,hint]])=>vault.ids.has(id)?`<div class="bookrow"><b>${title}</b>${icon('check')}<small>${desc}</small></div>`:`<div class="bookrow locked">${icon('lock')}<span class="grow">${hint}</span></div>`).join(''));
 }
 function settingsPanel(){
- dialog('설정',`${paceMenu(s?s.pace:settings.pace)}${s?field('수명',select('life54',[['long','주인공 장수'],['historic','역사적 수명'],['never','자연사 없음']],s.life54||'long'))+field('사건·전투 위험',select('death54',[['hero','영웅'],['standard','일반'],['hard','현실']],s.death54||'hero')):''}${s?field('역사 진행',select('history54',s.mode==='history'?[['classic','역사 중심'],['open','자유 난세'],['heroic','영웅 난세']]:[['open','자유 난세'],['heroic','영웅 난세 · 가상']],G.histMode54(s))):''}<small>쾌속은 반복·잠재력 감산 없음 · 모드 변경 시 성장 진척률 유지</small><div class="row"><b>배경음</b>${btn('music',settings.music?'켜짐':'꺼짐','dark')}</div><div class="row"><b>효과음</b>${btn('toggle',settings.sound?'켜짐':'꺼짐','dark')}</div>
+ dialog('설정',`${paceMenu(s?s.pace||'fast':settings.pace,s?.pace==='normal'||s?.normal101===true)}${s?field('수명',select('life54',[['long','주인공 장수'],['historic','역사적 수명'],['never','자연사 없음']],s.life54||'long'))+field('사건·전투 위험',select('death54',[['hero','영웅'],['standard','일반'],['hard','현실']],s.death54||'hero')):''}${s?field('역사 진행',select('history54',s.mode==='history'?[['classic','역사 중심'],['open','자유 난세'],['heroic','영웅 난세']]:[['open','자유 난세'],['heroic','영웅 난세 · 가상']],G.histMode54(s))):''}<small>영웅 성장은 80부터 더 많은 경험치가 필요합니다. 초고속은 V1.0 쾌속과 같습니다. 변경해도 현재 능력치와 경험치 진행률을 유지합니다.</small><div class="row"><b>배경음</b>${btn('music',settings.music?'켜짐':'꺼짐','dark')}</div><div class="row"><b>효과음</b>${btn('toggle',settings.sound?'켜짐':'꺼짐','dark')}</div>
  <label class="field">효과음 음량 <output id="volumeLabel">${settings.volume}%</output><input type="range" id="volume" value="${settings.volume}" min="0" max="100"></label>
  <div class="row"><b>저사양 그래픽</b>${btn("low51",settings.low?"켜짐":"꺼짐","dark")}</div><div class="row"><b>전장 효과</b>${btn("fx53",settings.noFX?"꺼짐":"켜짐","dark")}</div><div class="row"><b>연출 간소화</b>${btn('simple',settings.simple?'켜짐':'꺼짐','dark')}</div>
  ${s?G.autoPrefs(s):''}${btn('slots','저장 관리')+btn('book','엔딩 도감')+btn('help','게임 방법')}
@@ -474,7 +478,21 @@ modal.addEventListener('change',e=>{
  case 'travel56':case 'stop55':case 'life54':case 'death54':if(s){s[e.target.id]=e.target.value;vault.save(slot,s)}break;
  case 'league54':case 'with54':case 'all54':G.ranksPanel54(s,dialog,$('league54').value,$('with54').checked,$('all54').checked);vault.save(slot,s);break;
  case 'history54':if(s){s.history54=e.target.value;if(!G.historical54(s)&&s.realm.north54&&s.card!==s.realm.north54.wait)s.realm.north54.wait='';vault.save(slot,s)}break;
- case 'pace53':if(!$('origin')){settings.pace=e.target.value;if(s){G.switch54(s,settings.pace);vault.save(slot,s)}else vault.sync()}break;
+ case 'pace53':{
+  if($('origin'))break;
+  const pace=e.target.value;
+  if(!s){settings.pace=pace;vault.sync();break}
+  const before=s.pace||'fast';
+  if(before===pace)break;
+  const ok=G.Crown.atomic(s,b=>{
+   if(before==='normal')b.normal101=true;
+   G.switch54(b,pace);
+   return b.pace===pace
+  },b=>vault.transaction(slot,b));
+  if(!ok){e.target.value=before;toast('저장할 수 없어 기존 성장 방식을 유지했습니다.')}
+  else toast(G.paces[pace]+' 적용 · 현재 성장 진척률 유지');
+  break
+ }
  case 'origin':originInfo();break;
  case 'kind':case 'era':factionOpts();break;
  case 'fid':factionInfo();break;
