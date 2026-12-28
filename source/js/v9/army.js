@@ -6,7 +6,7 @@ D.food=f=>sum(f,'rice');
 D.wounds=f=>sum(f,'hurt');
 D.committed=(s,id)=>{
  const d=s.gov91;if(!d)return 0;
- return d.forces.reduce((v,f)=>v+(f.fid===id?(f.column?0:D.size(f))+D.wounds(f):0),0)+d.transit.reduce((v,t)=>v+(t.fid===id?t.size:0),0)
+ return (id==="realm92"&&s.crown92?.garrison?s.crown92.garrison.reduce((v,f)=>v+D.size(f)+D.wounds(f),0):0)+d.forces.reduce((v,f)=>v+(f.fid===id?(f.column?0:D.size(f))+D.wounds(f):0),0)+d.transit.reduce((v,t)=>v+(t.fid===id?t.size:0),0)
 };
 D.split=(size,i)=>Math.floor(size/2)+(i?0:size%2);
 D.ready=(s,n)=>D.pool(s,n).filter(x=>(s.gov91.staff[x]?.job??-1)===-1);
@@ -34,7 +34,7 @@ D.disband=(s,f)=>{
 };
 D.cancel=(s,col)=>{
  const f=s.gov91?.forces.find(a=>a.column===col.uid);
- if(f)D.disband(s,f)
+ G.Crown?.release(s,col);if(f)D.disband(s,f)
 };
 D.release=(s,cities)=>{
  const d=s.gov91;
@@ -86,6 +86,7 @@ D.arrive=s=>{
   D.report(s,1,(dest||'전선 해산')+' · '+(dest===t.to?'지원 도착':'지원 회항')+' · '+t.size+'명 · 군량 '+t.rice+' · '+t.money+'냥',dest||'')
  }
  for(const f of [...d.forces]){
+  if(f.paired&&!s.realm.columns.some(x=>x.uid===f.paired)){delete f.paired;delete f.due;f.task=0}
   if(f.column&&!s.realm.columns.some(x=>x.uid===f.column)){D.disband(s,f);continue}
   if(f.column||f.trip)continue;
   const a=d.cities[f.city];if(!a)continue;
@@ -106,7 +107,7 @@ D.arrive=s=>{
 };
 D.quality=(s,f)=>{
  const l=s.gov91.cities[f.city].levels,n=f.crew[0],k=s.kin8?.ties[n];
- return .56+D.score(s,n,8)/300+f.units.reduce((q,u)=>q+(u.morale+u.drill+G.L.grade(u)*10)/950,0)+
+ return (G.Crown?.details(s,f).bonus||0)+(G.Crown?.is(s)?G.Crown.military(s,f):0)+.56+D.score(s,n,8)/300+f.units.reduce((q,u)=>q+(u.morale+u.drill+G.L.grade(u)*10)/950,0)+
   (f.crew[1]?D.score(s,f.crew[1],13)/1300:0)+(f.crew[2]?D.score(s,f.crew[2],12)/1100:0)+
   (l[6]+(f.kind===2?l[4]+(D.specialty(f.city)==='기병'?3:0):f.kind===4?l[14]:l[5]))*.012+Math.min(.08,(k?.skills?.length||0)*.02)
 };
@@ -127,9 +128,9 @@ D.order=(s,id,task,to)=>{
  f.task=task;f.target=task===2?n:to;D.report(s,1,f.name+' · '+D.actions[task]+' · 군량 −'+cost,n);return true
 };
 D.defense=(s,n)=>{
- if(!D.managed(s,n))return 0;
+ if(!D.managed(s,n))return s.crown92?.garrison?.filter(f=>f.city===n&&s.land[n].owner===f.fid).reduce((v,f)=>v+D.size(f),0)||0;
  const d=s.gov91,b=s.land[n],a=d.cities[n],l=a.levels;
- let power=b.garrison*(D.work(s,n,8)/900+D.work(s,n,12)/1800+(l[8]+l[9])*.018+(['산성','성방'].includes(D.specialty(n))?.09:0)+a.drill/1100);
+ let power=b.garrison*((G.Crown?.is(s)&&s.crown92.capital===n?G.Crown.rating(s,10)/520:0)+D.work(s,n,8)/900+D.work(s,n,12)/1800+(l[8]+l[9])*.018+(['산성','성방'].includes(D.specialty(n))?.09:0)+a.drill/1100);
  for(const f of d.forces)if(f.city===n&&!f.trip&&!f.column)power+=D.size(f)*D.quality(s,f)*(f.kind===1?1.25:f.kind===5?1.1:1);
  return power
 };
@@ -140,6 +141,7 @@ D.result=(s,col,won,lost,dl)=>{
  if(!attack&&!def)return;
  const win=attack?won:!won,n=attack?col.from:col.to;
  const teams=attack?[attack]:d.forces.filter(x=>x.city===n&&!x.trip&&!x.column);
+ const used92={food:0,drop:0};
  for(const f of teams){
   let hurt=0,drop=0,used=0;
   for(const u of f.units){
@@ -153,12 +155,14 @@ D.result=(s,col,won,lost,dl)=>{
   if(attack){
    delete f.column;f.task=0;
    // Victors leave a real detachment in the captured city. The rest returns to duty.
-   for(const u of f.units){const guard=win?Math.floor(u.size*.35):0;col.size-=u.size-guard;u.size-=guard}
+   for(const u of f.units){const guard=win&&!col.raid?Math.floor(u.size*.35):0;col.size-=u.size-guard;u.size-=guard}
   }
+  used92.food+=used;used92.drop+=drop;
   for(const x of f.crew)D.credit(s,x,2,win?12:4);
   D.report(s,1,f.name+' · '+D.name(s,f.crew[0])+' · '+(attack?'거점 공략':'방어')+(win?' 성공':' 실패')+' · 전사 '+(drop-hurt)+' · 부상 '+hurt+' · 군량 −'+(attack?col.food:used)+' · 장수 공적 +'+(win?12:4),n)
  }
- s.favor=G.clamp(s.favor+(win?2:-2));D.report(s,1,col.to+' '+(won?'함락':'사수')+' · 공격군 손실 '+lost+' · 주둔군 손실 '+dl,n)
+ G.Crown?.summary(s,col,won,lost,dl,used92);
+ s.favor=G.clamp(s.favor+(win?2:-2));D.report(s,1,col.to+' '+(col.raid?'거점 교전':won?'함락':'사수')+' · 공격군 손실 '+lost+' · 주둔군 손실 '+dl,n)
 };
 D.delegate=(s,n,uid)=>{
  const x=D.danger(s,n).find(a=>a.uid===uid);

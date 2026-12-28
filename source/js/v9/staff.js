@@ -41,11 +41,12 @@ D.register=(s,c,n)=>{
 };
 D.assignable=(s,c,n)=>{
  const a=D.reserved(s,n);
+ if(G.Crown?.is(s)&&(Object.values(s.crown92.posts).includes(n)||s.crown92.envoy?.n===n))return false;
  return !!(a?a.fid===s.fid&&a.city===c&&!a.trip&&!a.force&&D.suitable(s,n):D.hireable(s,c,n))
 };
 D.pool=(s,c)=>[...new Set([...Object.keys(s.gov91.staff),...D.candidates(s,c)])].filter(n=>D.assignable(s,c,n));
 D.unpost=(s,n,force=false)=>{
- const d=s.gov91,a=d?.staff[n];if(!a||!force&&(a.force||a.trip||!D.power(s,a.city)))return false;
+ const d=s.gov91,a=d?.staff[n];if(!a||!force&&(G.Crown?.is(s)&&(Object.values(s.crown92.posts).includes(n)||s.crown92.envoy?.n===n)||a.force||a.trip||!D.power(s,a.city)))return false;
  if(a.job===15)s.land[a.city].governor=null;
  if(G.people[n]&&s.realm.posts[n]?.fid===s.fid)s.realm.posts[n].job='관청 근무';
  delete d.staff[n];return true

@@ -6,6 +6,8 @@ D.diff=(s,b)=>Object.keys(b.province||{}).filter(n=>D.domain(s).includes(n)).map
  return n+' · '+(after.map((v,i)=>v-before[i]?['재정','군량','주둔','농업','상업','민심','모집','훈련','시설 단계'][i]+(v>before[i]?' +':' ')+(v-before[i]):'').filter(Boolean).join(' · ')||'변동 없음')
 });
 D.tickStop=s=>{
+ if(G.Crown?.is(s)&&D.danger(s,s.crown92.capital).some(a=>!a.delegate91))return '수도 방어 결정';
+ if(G.Crown?.is(s)&&s.crown92.urgent)return s.crown92.urgent;
  const d=s.gov91;
  if(d?.post&&d.post.level>=2){
   const city=D.domain(s).find(n=>D.danger(s,n).some(a=>!a.delegate91));
@@ -24,7 +26,7 @@ D.valid=s=>{
   if(!Array.isArray(d.forces)||!Array.isArray(d.transit)||d.forces.length>12||!d.staff||!nat(d.seed,4294967295))return false;
   if(d.post){
    const p=d.post,dom=D.domain(s);
-   if(!p.powers||!nat(p.level,4)||p.level<1||p.fid!==s.fid||dom.length!==p.towns.length||dom.length> [0,1,1,4,6][p.level]||new Set(dom).size!==dom.length||dom[0]!==p.base||dom.some(n=>!d.cities[n]))return false
+   if(!p.powers||!nat(p.level,4)||p.level<1||p.fid!==s.fid||dom.length!==p.towns.length||!G.Crown?.is(s)&&dom.length> [0,1,1,4,6][p.level]||new Set(dom).size!==dom.length||dom[0]!==p.base||dom.some(n=>!d.cities[n]))return false
   }
   for(const [n,a] of Object.entries(d.cities)){
    if(!city(n)||!nat(a.policy,7)||!nat(a.keep,9999)||!nat(a.limit,9999)||a.auto.length!==8||!a.auto.every(v=>typeof v==='boolean')||a.levels.length!==15||!a.levels.every(x=>nat(x,5))||a.levels[14]&&!D.river(n)||!nat(a.last)||a.last>s.turn||!nat(a.drill,100)||a.works&&(!nat(a.works.i,14)||a.works.target!==a.levels[a.works.i]+1||!nat(a.works.left,7)))return false

@@ -18,7 +18,7 @@ const orders=['정면 공격','측면 공격','방어','기병 돌격','궁병 �
 const operations=['참전 결정','군량과 배치','정찰','작전 수립','교전','전후 처리','포상'];
 function cap(s){
  if(F[s.fid].free)return 0;
- return Math.min([0,10,100,500,1000,3000,10000][s.rank],Math.floor((s.nations?.[s.fid]?.total??F[s.fid].troops)/4));
+ return Math.min(G.Crown?.is(s)?10000:[0,10,100,500,1000,3000,10000][s.rank],Math.floor((s.nations?.[s.fid]?.total??F[s.fid].troops)/4));
 }
 const types=s=>troops.concat(specials.filter(([,ids])=>ids.split(' ').includes(s.fid)).map(a=>a[0]));
 function syncUnit(s,c){

@@ -32,7 +32,7 @@ function titleScreen(sound){
    ${[['new','new','새 인생 시작'],['slots','save','이어하기'],['book','book','엔딩 도감']].map(([a,i,l])=>`<button class="brush" data-act="${a}">${icon(i)}<span>${l}</span><b></b></button>`).join('')}
   </nav></section>
   <button class="how" data-act="help">${icon('help')}게임 방법</button>
-  <small class="version">V0.9.1 · 천하의 주인</small>`;
+  <small class="version">V0.9.2 · 독립과 건국</small>`;
 }
 function portrait(name,group=''){return SG.sd(name,group)}
 function effect52(c){
@@ -57,16 +57,16 @@ function stats(s){
 }
 const identity=s=>`<div class="identity">${portrait('검객','avatar')}<div><b>${escape(s.name)}</b> · ${SG.age(s)}세<small>${s.origin} · ${SG.rankName(s)}</small></div></div>`;
 function faction(s){
- const f=SG.factions[s.fid];
+ const f=SG.Crown.meta(s,s.fid);
  return `<div class="clan"><span class="flag" style="background:${f.color}">${icon('faction')}</span><div><b>${f.name}</b><small>${f.type} · ${f.region}</small></div></div>
- <div class="pairs"><div>군주 <b>${SG.ruler(s)||'없음'}</b></div><div>병력 <b>${(s.nations?.[s.fid]?.total||0).toLocaleString()} 명</b></div></div>
+ <div class="pairs"><div>군주 <b>${s.fid==='realm92'?SG.escape(SG.Kin.name(s,s.crown92.ruler)):SG.ruler(s)||'없음'}</b></div><div>병력 <b>${(s.nations?.[s.fid]?.total||0).toLocaleString()} 명</b></div></div>
  <div class="trait">${f.trait} · ${SG.labels[SG.stat(f.boost)]} 특화</div>`;
 }
 function journal(s,short=false){
- return `<div class="journal">${s.log.length?s.log.slice(0,short?4:300).map(l=>`<article><small>${escape(l.date)} · ${escape(l.title)}</small>${feedback(l)}${l.rounds?.length?'<details><summary>대결 기록</summary>'+l.rounds.map(x=>'<p>'+escape(x)+'</p>').join('')+'</details>':''}</article>`).join(''):`<article><small>${SG.date(s)}</small>${SG.factions[s.fid].name}에서 첫걸음을 내디뎠다.</article>`}</div>`;
+ return `<div class="journal">${s.log.length?s.log.slice(0,short?4:300).map(l=>`<article><small>${escape(l.date)} · ${escape(l.title)}</small>${feedback(l)}${l.rounds?.length?'<details><summary>대결 기록</summary>'+l.rounds.map(x=>'<p>'+escape(x)+'</p>').join('')+'</details>':''}</article>`).join(''):`<article><small>${SG.date(s)}</small>${SG.Crown.meta(s,s.fid).name}에서 첫걸음을 내디뎠다.</article>`}</div>`;
 }
 function playScreen(s){
- const e=SG.current(s),f=SG.factions[s.fid],count=e.choices.length;
+ const e=SG.current(s),f=SG.Crown.meta(s,s.fid),count=e.choices.length;
  const warn=Object.keys(s.conditions).join(' · ')||(s.stats.hp<24?'건강 위험':s.stats.stress>82?'과로 위험':'');
  const nav=[['backHub','back','본진'],['person','person','인물'],['social','social','인맥'],['faction','faction','세력'],['log','save','인생 기록'],['settings','settings','설정']];
  return `<header><div class="brand">${seal} 삼국지 생존기</div><div class="calendar">${icon('calendar')}${SG.date(s)}<span>·</span> ${SG.age(s)}세</div>

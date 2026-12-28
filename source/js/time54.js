@@ -120,10 +120,10 @@ G.validBatch55=s=>{
   typeof b.finished==='boolean'&&good(b.stop)&&list(b.news)&&list(b.actions)&&Number.isSafeInteger(b.special)&&
   b.before&&Object.keys(view(s)).every(k=>Number.isFinite(b.before[k]))&&b.exp&&Object.entries(b.exp).every(([k,v])=>G.K.includes(k)&&Number.isFinite(v))
 };
-G.begin55=(s,p)=>allowed(p)?{plan:{...p},start:T(s),...(s.gov91?.post?{province:G.Prov.snapshot(s)}:{}),before:view(s),exp:{},actions:[],news:[],stop:'',special:0,finished:false}:null;
+G.begin55=(s,p)=>allowed(p)?{plan:{...p},...(G.Crown?.is(s)?{country92:[s.nations[s.fid].cash,s.nations[s.fid].grain,s.nations[s.fid].total]}:{}),start:T(s),...(s.gov91?.post?{province:G.Prov.snapshot(s)}:{}),before:view(s),exp:{},actions:[],news:[],stop:'',special:0,finished:false}:null;
 G.result55=(s,b)=>{
  const now=view(s),changes=Object.keys(now).filter(k=>now[k]!==b.before[k]).map(k=>[k,b.before[k],now[k]]);
- return {...b,changes,city91:G.Prov.diff(s,b),days:10*(T(s)-b.start)}
+ return {...b,changes,city91:[...(b.country92&&G.Crown?.is(s)?[['국고','군량','병력'].map((k,i)=>{const delta=s.nations[s.fid][['cash','grain','total'][i]]-b.country92[i];return k+' '+(delta>0?'+':'')+delta}).join(' · ')]:[]),...G.Prov.diff(s,b),...(s.crown92?.history||[]).filter(r=>r.at>b.start).slice(0,6).map(r=>r.msg)],days:10*(T(s)-b.start)}
 };
 G.step55=(s,b,r=Math.random)=>{
  if(!b||b.finished)return false;

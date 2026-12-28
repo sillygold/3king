@@ -54,11 +54,12 @@ function startFront(s,id,r,request){
  }
  if(request){site=request.site;def=s.land[site].owner;atk=me}
  else if(!col&&!h){
-  const ls=empire(s,me),targets=ls.flatMap(n=>G.cities[n].links.filter(k=>s.land[k].owner&&s.land[k].owner!==me&&!G.ally(s,s.land[k].owner)&&!G.atWar(s,k)));
+  const ls=empire(s,me),targets=ls.flatMap(n=>G.cities[n].links.filter(k=>s.land[k].owner&&s.land[k].owner!==me&&!G.Crown?.blocked(s,me,s.land[k].owner)&&!G.ally(s,s.land[k].owner)&&!G.atWar(s,k)));
   site=pick(targets.length?targets:G.towns.filter(n=>s.land[n].owner&&s.land[n].owner!==me&&!G.ally(s,s.land[n].owner)&&!G.atWar(s,n)),r);
   if(!site)return err('교전할 이웃 세력이 없습니다.');
   def=s.land[site].owner;atk=me;
  }
+ if(G.Crown?.blocked(s,atk,def)||G.Crown?.is(s)&&!col&&(atk!==me||!G.cities[site].links.some(k=>s.land[k].owner===me)))return err('전쟁 중인 인접 도시만 공격할 수 있습니다.');
  if(!atk||!def||!s.nations[atk]?.total||!s.nations[def]?.total||atk===def)return err('맞서는 정규군이 없습니다.');
  const defending=me===def||me!==atk&&!['h_yellow','h_gate','h_lu'].includes(id);
  const w=s.war={id,new7:true,rules56:1,name:h?h[0]:id==='raid'?'산성 탈환':'변경의 불길',site,defending,enemy:defending?atk:def,
@@ -336,7 +337,8 @@ function plan(s,u,style='균형'){
   const relief91=siege8&&escape&&risk.length===0&&w.friendly>=w.first*.56&&
     u.size>=u.max*.63&&u.food>=18&&u.morale>=56&&w.round<=6&&
     (close8||own.some(v=>v!==u&&v.size&&dist(g,v.pos,g.point56)<=3));
-  const hold8=relief91||close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
+  const supported92=siege8&&escape&&risk.length<2&&u.food>=18&&u.morale>=55&&u.size>=u.max*.6&&w.friendly>w.first*.6&&w.friendly>w.hostile*.68&&(g.wall<=35||own.some(v=>v!==u&&v.size&&v.ram53&&dist(g,v.pos,g.point56)<4));
+  const hold8=supported92||relief91||close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
   if(hold8&&options(s,1,u).includes(g.point56))return [1,g.point56];
   if(!hold8&&!g.detail&&u.player&&u.id===g.control&&w.round>2&&escape&&
      (w.round>=3&&w.friendly<w.first*.74&&w.hostile>w.friendly*1.25&&w.hostile/w.second>w.friendly/w.first+.1||u.size<=u.max*.28||u.morale<19||!u.food&&w.friendly<w.hostile*.75||

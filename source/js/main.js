@@ -381,6 +381,7 @@ function act(raw,approved=false){
  if(settings.music)G.music(settings);
  const [action,arg]=raw.split(':'),i=Number(arg);
  if(s&&action==='k8'&&!s.war&&!s.battle)return G.Kin.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
+ if(s&&action==='n92'&&!s.war&&!s.battle)return G.Crown.ui(s,raw,{dialog,save:next=>vault.transaction(slot,next),ask,act,render,outcome,select,toast,sound,$});
  if(s&&action==='p9'&&!s.war&&!s.battle)return G.Prov.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
  if(s&&action==='v7'&&!s.end&&!s.war&&!s.battle)return G.L.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
  root.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('chosen',b.dataset.act===action));

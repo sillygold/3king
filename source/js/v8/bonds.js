@@ -14,7 +14,7 @@ K.migrate=s=>{K.inventory(s);if(s.retainers.length||Object.values(s.npcs).some(x
 K.rand=s=>{const k=s.kin8;return (k.seed=(Math.imul(1664525,k.seed)+1013904223)>>>0)/4294967296};
 K.open=s=>!s.end&&!s.captive&&!s.war&&!s.battle&&!s.trip&&!s.roadEvent;
 K.list=s=>Object.keys(s.kin8?.ties||{}).filter(n=>s.kin8.ties[n].swornIn);
-K.cap=s=>!G.cap(s)||G.factions[s.fid].free||!s.rank?0:([0,1,3,5,8,12,20][Math.min(s.rank,6)]+(s.kin8?.home>=3?1:0)+(s.stats.fame>=85?1:0));
+K.cap=s=>G.factions[s.fid].free&&G.age(s)>=18&&s.stats.fame>=35?2:G.Crown?.is(s)?Math.max(8,[0,1,3,5,8,12,20][Math.min(s.rank,6)]):!G.cap(s)||G.factions[s.fid].free||!s.rank?0:([0,1,3,5,8,12,20][Math.min(s.rank,6)]+(s.kin8?.home>=3?1:0)+(s.stats.fame>=85?1:0));
 K.name=(s,n)=>n===s.kin8?.id?s.name:K.people[n]?.name||s.kin8?.kids[n]?.name||s.kin8?.elders[n]?.name||n;
 K.note=(s,msg,points=0)=>{
  const k=K.init(s);k.history.unshift(G.date(s)+' · '+msg);k.history.length=Math.min(180,k.history.length);if(k.clan)k.glory+=points

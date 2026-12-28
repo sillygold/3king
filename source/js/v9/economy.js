@@ -36,7 +36,7 @@ D.month=(s,n)=>{
  const l=m.levels,p=m.policy,h=i=>D.work(s,n,i),tag=D.specialty(n),grade=D.grade(s,n);
  const chief=d.post.level===2?s.stats.pol:h(15)||G.npcStats(s,b.governor)?.pol||40;
  const factor=h(14)/150+l[13]*.15+chief/150+(tag==='행정'?.5:0);
- const auto=i=>m.auto[i];
+ const auto=i=>m.auto[i]&&(!G.Crown?.is(s)||s.crown92.auto[[0,0,0,2,7,3,4,5][i]]);
  const tax=Math.floor(b.money*.05),crop=Math.floor(b.rice*.06);
  const rev=Math.floor((b.shop+chief*.18)*b.order/130)+l[1]*5+l[14]*6+Math.floor((h(3)+h(11))/18)+grade+(tag==='수운'?6:tag==='성방'?4:0);
  const food=Math.floor((b.farm+chief*.2)*b.heart/85)+l[0]*6+Math.floor(h(4)/5)+(['옥토','농군'].includes(tag)?12:0);

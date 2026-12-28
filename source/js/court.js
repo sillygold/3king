@@ -179,6 +179,7 @@ function jobEffect(s,o,c){
 }
 function issueOrder(s,now=false,col=null,type,city,text){
  const q=s.realm,f=F[s.fid],t=ticks(s);
+ if(G.Crown?.is(s)&&!col)return;
  if(f.free||s.war||!G.exists(s,s.fid)||s.captive||(!now&&(q.order||t<Math.max(q.rest53||0,q.lastIssue+((q.rest53||0)>q.lastIssue?0:10)))))return;
  const lord=G.ruler(s)||'상관',ls=empire(s,s.fid);
  if(col)type=col.fid===s.fid?0:col.to===s.city?1:12;
@@ -207,10 +208,11 @@ function issueOrder(s,now=false,col=null,type,city,text){
 }
 function alertArmy(s,col){
  const q=s.realm;
- if(!col.target)return;
+ if(!col.target||col.delegate91||col.force91||col.called92)return;
  if(![col.fid,col.target].includes(s.fid)&&!G.campaigns[col.story]?.[1].split(' ').includes(s.fid))return;
  if(q.declined===col.uid||q.order?.column===col.uid||q.order?.story&&!col.story)return;
  issueOrder(s,true,col);
+ if(q.order?.column===col.uid)col.called92=true;
 }
 function sanction(s,c){
  const q=s.realm;q.failures++;s.favor=clamp(s.favor-6);s.stats.loy=clamp(s.stats.loy-4);
@@ -226,7 +228,7 @@ function orderTick(s,c){
  if(o&&(!G.exists(s,o.fid)||o.fid!==s.fid||o.column&&!q.columns.some(a=>a.uid===o.column)||!['상관',G.ruler(s)].includes(o.issuer)))q.order=null;
  else if(o&&t>(o.stage?o.due:o.startDue)){q.order=null;q.declined=o.column;sanction(s,c)}
  if(!q.order&&!s.war){
-  const a=q.columns.find(a=>a.target&&!a.relief&&!a.force91&&!a.delegate91&&a.uid!==q.declined&&[a.fid,a.target].includes(s.fid));
+  const a=q.columns.find(a=>a.target&&!a.called92&&!a.relief&&!a.force91&&!a.delegate91&&a.uid!==q.declined&&[a.fid,a.target].includes(s.fid));
   if(a)alertArmy(s,a);else issueOrder(s);
  }
 }

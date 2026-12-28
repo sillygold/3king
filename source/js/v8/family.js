@@ -106,9 +106,9 @@ K.career=(s,n,i)=>{
 const G=SG,K=G.Kin,T=G.ticks;
 K.heirs=s=>!s?.kin8?.clan||s.war||s.battle||s.trip||s.captive||s.roadEvent||s.run55||G.expired(s)||s.realm.order?.column||K.list(s).some(n=>s.kin8.ties[n].job)?[]:K.childIDs(s).filter(n=>K.profile(s,n).age>=18);
 K.inherit=(s,id)=>{
- if(!K.heirs(s).includes(id))return false;
+ if(G.Crown?.is(s)||!K.heirs(s).includes(id))return false;
  const b=JSON.parse(JSON.stringify(s)),k=b.kin8,old=k.id,a=k.kids[id],p=K.profile(b,id);
- if(b.gov91)G.Prov.remove(b,"계승");
+ if(b.gov91&&b.crown92?.ruler!==id)G.Prov.remove(b,"계승");
  k.elders[old]={name:b.name,age:G.age(b),alive:!b.end,date:T(b),look:b.look,...Object.fromEntries(G.K.map(x=>[x,b.stats[x]])),personality:b.talent,trait:b.traits.join(' '),legacy:{office:b.hero60.office,bonds:b.bonds,merit:b.stats.merit,badges:b.hero60.badges}};
  if(k.ties[id]?.swornIn){K.leave(b,id);k.counts.left--}
  for(const [n,t] of Object.entries(k.ties)){

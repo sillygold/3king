@@ -58,6 +58,7 @@ G.regionResult54=(s,col,won,c)=>{
  }
 };
 G.truce54=(s,a,b)=>{
+ if(G.Crown?.blocked(s,a,b))return true;
  if(!G.historical54(s)||!G.exists(s,L)||!G.alive(s,'유우'))return false;
  const x=s.realm.north54;
  if([a,b].includes(L)&&G.year(s)<=193&&!x?.outcome){

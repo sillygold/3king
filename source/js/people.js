@@ -64,6 +64,7 @@ function bond(s,n,friend,trust=0,rival=0){
 const mentors={여포:['str'],관우:['str','cmd'],조운:['str','cmd'],장료:['cmd','str'],제갈량:['int','pol'],곽가:['int'],순욱:['pol'],주유:['int','cmd'],노숙:['pol','cha'],화타:['int','health'],방통:['int'],사마의:['int','cmd'],황충:['str'],사마휘:['int','cha'],채염:['cha'],장비:['str'],조조:['cmd','pol']};
 const special={str:'무쌍의 재목',cmd:'패왕의 기질',int:'와룡의 재능',pol:'왕좌지재',cha:'천하의 인망',health:'기사회생'};
 function ally(s,id){
+ if(G.Crown?.is(s)&&id&&id!==s.fid)return !!s.crown92.deals[id]?.ally;
  const t=s.treaty;
  return !!(s.realm&&G.stance(s,s.fid,id)>=3)||id&&id===s.fid||!id||(s.diplomacy[id]||0)>0||!!(t?.ally&&[t.a,t.b].includes(s.fid)&&[t.a,t.b].includes(id));
 }

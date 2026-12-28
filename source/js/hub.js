@@ -24,7 +24,7 @@ G.tripPlan=s=>{
 const closer=s=>[...new Set([s.lastFound,...s.retainers,...s.favorites,G.ruler(s),...Object.keys(s.bonds)])].filter(n=>G.alive(s,n)).slice(0,3);
 const badge=(s,k)=>s.conditions.중상?'중상':s.conditions.전염병?'전염병':s.stats.hp<22?'건강 위험':s.stats.stress>80?'과로 주의':'';
 function hub(s){
- const f=F[s.fid],e=G.current(s),p=s.quest,q=G.quests[p?.id],w=s.war,goal=G.goals[s.goal],news=s.news[0],chief=G.ruler(s);
+ const f=G.Crown.meta(s,s.fid),e=G.current(s),p=s.quest,q=G.quests[p?.id],w=s.war,goal=G.goals[s.goal],news=s.news[0],chief=G.ruler(s);
  const o=s.realm.order,focus=G.required(s)||!o&&!w&&e.group==='돌발',watch=w&&w.stage===4,face=focus?e.speaker:o?o.issuer:watch?(w.officer&&G.alive(s,w.officer)&&G.house(s,w.officer)===w.enemy&&!s.npcs[w.officer]?.prisoner?w.officer:'적 선봉'):p?.patron||chief||closer(s)[0]||'전령';
  const status=G.ranks(s)[s.rank+1],missing=status&&G.criteria(s).find(([,v,n])=>v<n);
  const headline=focus?e.tag:w?w.op55?.label||w.name:o?o.city+' · '+G.orderName61(o):s.contract?s.contract.city+' · '+G.work41[s.contract.i][0]:q?q.title:'새 의뢰가 도착했습니다';
@@ -48,7 +48,7 @@ function hub(s){
  <div class="rolltitle"><b>${!o&&!focus&&!w&&s.realm.rest53>G.ticks(s)?'자유 활동 '+(s.realm.rest53-G.ticks(s))*10+'일':focus?'긴급 보고':w?'출정 중':o?o.column?'긴급 소집':'군주 명령':q?'진행 임무':s.contract?'지역 의뢰':'임무 게시판'}</b><span>${focus?G.category(e):w?w.weather:o?((o.stage?o.due:o.startDue)-G.ticks(s))+'순 남음':p?'기한 '+(p.due-G.ticks(s))+'순':s.location}</span></div>
  ${o&&!focus&&!w?G.agenda53(s):''}<div class="letter">${portrait(face||'검객','mug')}<div><small>${esc(face||'전령')} · ${p&&!focus&&!w&&!o?p.place:s.location}</small><h2>${headline}</h2><p>${blurb}</p></div></div>
  <button class="actionseal" data-act="${focus?'incident':w?'army':o?'hall':'quests'}">${focus?'사건 확인':w?'작전 계속':o?o.stage?'명령 수행':'군령 확인':link?link.label:'임무 선택'}　›</button></section>
- ${G.Prov.ribbon(s)}${G.H.ribbon(s)}<div class="quickline">${notice}<button class="dispatch fast54" data-act="time54"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="currentColor"><path d="M2 4l10 8-10 8zm10 0 10 8-10 8z"/></svg><span>시간 진행 · ${G.nowStory54(s)}</span><b>›</b></button></div>
+ ${G.Crown.is(s)?G.Crown.ribbon(s):G.Prov.ribbon(s)}${G.H.ribbon(s)}<div class="quickline">${notice}<button class="dispatch fast54" data-act="time54"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="currentColor"><path d="M2 4l10 8-10 8zm10 0 10 8-10 8z"/></svg><span>시간 진행 · ${G.nowStory54(s)}</span><b>›</b></button></div>
  <div class="freeline"><i></i><b>${s.city} · 공적 ${s.stats.merit} · 신임 ${s.favor}</b><i></i></div>
  <div class="orders">${actions}</div>
  </div>

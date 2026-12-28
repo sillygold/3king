@@ -162,7 +162,7 @@ const category=e=>e.group==='역사'?'역사 사건':e.group==='세력'?'세력 
 function format(s,str){
  const who=s.actor||'동료',foe=F[s.foe]?.name||'이웃 군영';
  return str.replace(/\{(lord|mate|foe|fac|near|hero)(?::([^}]+))?\}/g,(_,k,j)=>{
-  const v=({lord:G.ruler(s)||'상관',mate:who,foe,fac:F[s.fid].name,near:foe,hero:who})[k];
+  const v=({lord:G.Crown?.is(s)?'정청':G.ruler(s)||'상관',mate:who,foe,fac:F[s.fid].name,near:foe,hero:who})[k];
   return v+(j?((v.charCodeAt(v.length-1)-44032)%28?j:({이:'가',은:'는',과:'와',을:'를',으로:'로'}[j]||j)):'');
  });
 }
@@ -179,7 +179,7 @@ function current(s){
  if(Object.hasOwn(G.catalog54,k))return G.read54(s,G.catalog54[k]);
  if(Object.hasOwn(byId,k))return G.card52(s,bind(s,byId[k]));
  if(s.pending?.id===k)return G.pendingCard(s);
- const f=F[s.fid],ruler=SG.ruler(s)||'상관';
+ const f=G.Crown?.meta(s,s.fid)||F[s.fid],ruler=G.Crown?.is(s)?'정청':SG.ruler(s)||'상관';
  switch(k){
  case 'medical':{
   const e=system(k,'진료 요청','의원','쉬어도 낫지 않는 상처와 병은 따로 치료해야 합니다. 약값이 부족하다면 마을의 일을 도와 갚으세요.','의원을 부른다/체26재-9심-8///clinic','일손으로 갚는다/체17심7명-2///charity','아직 버틸 수 있다/심3');
@@ -222,7 +222,7 @@ const index=new WeakMap();
 function present(s,e,r){
  if(/[{$]/.test(e.speaker)||e.text.includes('{')||e.dynamic){
   const ally=e.speaker==='$mate';
-  s.actor=e.speaker==='$lord'?G.ruler(s):e.speaker.startsWith('$')||e.text.includes('{mate')||e.text.includes('{hero')?s.stories[e.arc]?.name||G.findActor(s,e,r,ally):null;
+  s.actor=e.speaker==='$lord'?(G.people[G.ruler(s)]?G.ruler(s):null):e.speaker.startsWith('$')||e.text.includes('{mate')||e.text.includes('{hero')?s.stories[e.arc]?.name||G.findActor(s,e,r,ally):null;
   if(!s.actor&&e.dynamic)return null;
   if(s.city&&e.local&&s.actor&&!G.local52(s,s.actor)){s.actor=null;return null}
   s.foe=pick(active(s).filter(f=>f.id!==s.fid),r)?.id||null;

@@ -9,6 +9,7 @@ const pair=(a,b)=>[a,b].sort().join('/');
 function stance(s,a,b){
  if(!b||!a)return 0;
  if(a===b)return 5;
+ if(s.crown92){const v=G.Crown.stance(s,a,b);if(v!=null)return v}
  if(a===s.fid&&s.diplomacy[b])return s.diplomacy[b];
  if(b===s.fid&&s.diplomacy[a])return s.diplomacy[a];
  return s.realm.pacts[pair(a,b)]??(['cao/lu','cao/shao','dong/han','shu/wei','wei/wu','shao/zan','liu/lu'].includes(pair(a,b))?-2:0);
@@ -56,7 +57,7 @@ function syncMap(s){
    const n=towns.find(k=>!s.land[k].owner&&C[k].claims.includes(id))||towns.find(k=>!s.land[k].owner&&C[k].region===F[id].region);
    if(n){s.land[n].owner=id;s.land[n].governor=null}
   }
-  allocate(s,id);
+  if(id!=="realm92")allocate(s,id);
  }
  for(const id of ids)if(!prior.has(id))trim(s,id);
  for(const a of [...w.columns])if(a.target&&!ids.has(a.target)){remove(s,a);dock(s,a);G.closeStory?.(s,a.story,'상대 해산')}
@@ -245,6 +246,7 @@ function dock(s,col){
 }
 function send(s,id,from,to,amount,opts={}){
  const a=s.land[from],b=s.land[to],q=s.realm,t=s.nations[id];if(!a||!b||!t||!G.exists(s,id)||from===to||!opts.story&&!C[from].links.includes(to))return null;
+ if(!opts.relief&&G.Crown?.blocked(s,id,b.owner))return null;
  const source=a.owner===id?a.garrison:reserve(s,id);
  const size=Math.floor(Math.min(source,amount)),food=Math.ceil(size/55),cost=Math.ceil(size/90);
  if(size<120||t.grain<food||t.cash<cost)return null;
@@ -267,6 +269,7 @@ function aid(s,col){
  }
 }
 function plan(s,f,ls){
+ if(G.Crown?.is(s)&&f.id===s.fid)return;
  const id=f.id,q=s.realm,t=s.nations[id],pol=t.policy;
  if(s.mode==='history'&&['lu','cao'].includes(id)&&G.year(s)===198&&G.month(s)>=7&&!q.history.h_lu)return;
  if(q.exiles[id]&&s.turn+2>=q.exiles[id].due||t.total<850||t.grain<60||t.cash<35||s.turn-t.last<5||q.columns.some(a=>a.fid===id)||s.war?.enemy===id||s.fid===id&&s.war)return;
@@ -299,6 +302,7 @@ function endHouse(s,id,winner){
   if(a.fid)q.stats.defections++;
   else if(winner&&r>.82)q.npcPrison[n]={id:winner,city:G.home(s,winner),due:s.turn+5};
  }
+ if(s.fid===id)s.former92={id,year:G.year(s)};
  s.lost.push(id);say(s,F[id].name+' 멸망 · 잔여 장수들이 뿔뿔이 흩어졌다.');
  if(s.fid===id){q.victor=winner;q.order=null;s.trip=null;s.roadEvent=null}
 }
@@ -306,6 +310,7 @@ function conquer(s,n,id,size,decisive=false){
  const a=s.land[n],old=a.owner,q=s.realm;
  if(old===id){a.garrison+=size;return}
  if(s.gov91?.post&&old===s.gov91.post.fid)G.Prov.evacuate(s,n);
+ if(id==="realm92"&&old&&s.gov91?.cities[n]){const city=s.gov91.cities[n];city.levels[8]=Math.max(0,city.levels[8]-1);city.works=null}
  // The invaders' survivors have already left the road or the tactical ledger.
  if(old){
   const alt=empire(s,old).find(k=>k!==n);
@@ -341,6 +346,7 @@ function conquer(s,n,id,size,decisive=false){
  if(s.trip?.path.includes(n)||s.trip&&s.city===n){s.trip=null;s.roadEvent=null;say(s,'점령으로 길이 바뀌어 여정을 멈췄다. 경로를 다시 선택하자.')}
  if(!s.war?.ordered&&s.contract?.city===n&&old===s.fid){s.lastJob=s.contract.i;s.contract=null;say(s,'현지 의뢰 중단 · '+n+' 상실')}
  if(s.gov91?.post)G.Prov.reconcile(s);
+ if(G.Crown?.is(s)&&(id===s.fid||old===s.fid)){G.Crown.log(s,n+(id===s.fid?" 점령 · 전쟁 복구":" 상실"),1);if(id===s.fid)G.Prov.city(s,n).policy=7}
  if(q.order?.city===n&&old===s.fid&&!s.war){q.order=null;say(s,'명령 취소 · '+n+' 상실')}
 }
 function remove(s,a){s.realm.columns=s.realm.columns.filter(d=>d!==a)}
@@ -361,7 +367,7 @@ function march(s){
    else col.mode='원군 대기';
    continue;
   }
-  if(def===id||col.target!==def||s.war?.site===col.to){
+  if(G.Crown?.blocked(s,id,def)||def===id||col.target!==def||s.war?.site===col.to){
    remove(s,col);dock(s,col);if(col.force91)G.Prov.cancel(s,col);G.closeStory?.(s,col.story,'전황 변경');continue;
   }
   if(col.mode==='진군'){
@@ -380,14 +386,15 @@ function march(s){
    G.clamp((a.rice-col.food*3)/6000,-.07,.06):.77+a.wall*.005+a.heart*.0024;
   const shield=G.Prov.defense(s,col.to)+(a.garrison+supports.reduce((v,b)=>v+b.size,0))*cover+180;
   if(col.story==='you54')G.trace55?.(s,{site:col.to,leader:col.leader,cmd:G.npcStats(s,col.leader)?.cmd||46,def:leader(s,def,col.to),atk:col.size,g:a.garrison,help:supports.reduce((v,b)=>v+b.size,0),food:col.food,rice:a.rice,wall:a.wall,heart:a.heart,power,shield});
-  const won=power>shield||a.heart<11;
+  const resolve=s.gov91?.post&&G.Crown?.resolve(s,col,power,shield);
+  const won=(resolve?resolve.power>resolve.shield:power>shield)||a.heart<11;
   if(won&&col.leader&&G.alive(s,col.leader))G.patch(s,col.leader).merit+=12;
-  const lost=Math.floor(col.size*(won?.13:.35+dice(s)*.32)),dl=Math.floor(a.garrison*(won?.51:.18));
+  const lost=Math.floor(col.size*(resolve?.withdraw?.075:won?.13:Math.min(col.limit?col.limit/100:.67,.35+dice(s)*.32)*(col.style==="생존"?.68:1))),dl=Math.floor(a.garrison*(won?.51:.18));
   col.size-=lost;debit(s,id,lost);a.garrison-=dl;debit(s,def,dl);remove(s,col);
   for(const x of supports){remove(s,x);const cost=Math.floor(x.size*.16);x.size-=cost;debit(s,x.fid,cost);dock(s,x)}
   G.Prov.result(s,col,won,lost,dl);
   G.report54?.(s,col,won);
-  if(won)conquer(s,col.to,id,col.size);
+  if(won&&!col.raid)conquer(s,col.to,id,col.size);
   else{dock(s,col);a.wall=Math.max(10,a.wall-9);say(s,col.to+' 방어 성공 · '+F[id].name+' 퇴각')}
   if(q.order?.column===col.uid){q.order=null;s.favor=clamp(s.favor-3);s.stats.loy=clamp(s.stats.loy-3);say(s,'소집 종료 · 참전하지 못했다.')}
   if(col.story)G.worldResult?.(s,col,won);
@@ -417,6 +424,7 @@ function tickRealm(s,c){
  if(s.contract&&ticks(s)>s.contract.due){s.lastJob=s.contract.i;s.contract=null;c.notes.push('지역 의뢰 기한 만료')}
  G.refreshWorld(s);
  if(s.gov91?.post)G.Prov.reconcile(s);
+ if(s.crown92)G.Crown.tick(s,c);
  if(s.news.length>48)s.news.length=48;
 }
 Object.assign(G,{npcAge,dice,one,empire,stance,say,policy,initRealm,syncMap,busy,leader,ledger,reserve,trim,debit,dock,send,endHouse,conquer,removeColumn:remove,tickRealm});

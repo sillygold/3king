@@ -39,7 +39,7 @@ function checkAdventure(s){
 }
 function validate(s){
  try{
-  if(!SG.Prov.valid(s)||!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
+  if(SG.Crown&&!SG.Crown.valid(s)||!SG.Prov.valid(s)||!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
   if(!record(s)||!str(s.name)||!s.name.trim()||s.name.length>12||!validId(SG.factions,s.fid)||!validId(SG.origins,s.origin)||
     !['army','civil','strategist'].includes(s.path)||!['history','fiction'].includes(s.mode)||!integer(s.start)||!SG.valid4(s)||!SG.valid41(s)||!SG.validRealm(s)||
     !(s.era===s.start||s.era==='chaos'&&s.mode==='fiction'&&s.start===184)||!integer(s.turn)||!integer(s.age,22,15)||!integer(s.rank,SG.ranks(s).length-1)||
@@ -239,7 +239,13 @@ function vault(storage,warning=()=>{}){
   if(!memory.size)warning('');
   return !memory.size;
  }
- return {retry,failed:()=>!!memory.size,ids,settings,sync,save,load,backup,restore,raw};
+ function transaction(i,s){
+  if(memory.size||!validate(s)||!SG.H.valid(s))return false;
+  const k=key+'.'+i;
+  try{storeSlot(k,JSON.stringify({version:VERSION,time:Date.now(),state:s}));return true}
+  catch{warning('정청 저장 실패 · 변경 취소');return false}
+ }
+ return {transaction,retry,failed:()=>!!memory.size,ids,settings,sync,save,load,backup,restore,raw};
 }
 Object.assign(SG,{vault,validate,migrate,VERSION,checkAdventure});
 })();

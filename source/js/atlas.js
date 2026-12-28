@@ -118,7 +118,7 @@ for(const line of `서평 무위 미직 대군 계 북평 유성 양평 안평 �
   if(!a.links.includes(b.id)){a.links.push(b.id);b.links.push(a.id);edges.push([a.id,b.id])}
  }
 }
-const towns=Object.keys(cities),home=(s,id)=>towns.find(n=>s.land[n].owner===id)||towns.find(n=>cities[n].claims.includes(id))||towns.find(n=>cities[n].region===F[id]?.region)||'낙양';
+const towns=Object.keys(cities),home=(s,id)=>id==="realm92"&&s.land[s.crown92?.capital]?.owner===id?s.crown92.capital:towns.find(n=>s.land[n].owner===id)||towns.find(n=>cities[n].claims.includes(id))||towns.find(n=>cities[n].region===F[id]?.region)||'낙양';
 const post=(s,name)=>{s.city=name;s.location=cities[name].region};
 function refreshWorld(s){
  if(s.realm)return G.syncMap(s);

@@ -23,7 +23,7 @@ G.cityUI=({get,dialog,back})=>raw=>{
   <div class="grid2">${o.stage?(o.column?card('work','병력 집결 · 1순','primary'):s.city!==o.city||s.trip?btn('map:'+o.city,s.trip?'이동 계속':'임무 지역으로 이동','primary'):card('work','임무 집행 · 1순','primary')):card('yes','명령 수락 · 즉시','primary')}
   ${!o.supply&&s.grant51!==s.turn&&n?.cash>=12?card('aid','군비 지원 +12 · 즉시'):''}${!o.alt?card('alt','대안 건의 · 즉시'):''}
   ${!o.delay?card('delay','기한 연장 요청 · 2순 연기'):''}${card('no','거부 · 신임 하락 / 1순')}</div><small>불이행 ${q.failures}/3 · 세 번 누적되면 강등 또는 파면</small></div>`:'<p>'+(s.war?'전역에 합류했습니다.':n?((q.rest53>t?'자유 활동 '+(q.rest53-t)*10+'일 남음 · 긴급 소집 제외':'새 군령 대기 중')+card('request','새 군령 자원 신청 · 즉시')):'세력에서 주군을 선택하면 군령을 받습니다.')+'</p>';
-  dialog(s.city+' 정청',b('p9:office','지방 관직 · 태수와 도독')+page+'<div class="grid2">'+b('quests','진행 임무 · 의뢰')+b('person','관직과 승진')+b('chron','천하 동향')+b('army','출정 보고')+'</div><p>공적 '+s.stats.merit+' · 주군 신임 '+s.favor+' · 명령 완수 '+q.ordersWon+'건</p>');break}
+  dialog(s.city+' 정청',b('n92:home',G.Crown.is(s)?'군주 정청':'독립 준비 · 건국')+b('p9:office','지방 관직 · 태수와 도독')+page+'<div class="grid2">'+b('quests','진행 임무 · 의뢰')+b('person','관직과 승진')+b('chron','천하 동향')+b('army','출정 보고')+'</div><p>공적 '+s.stats.merit+' · 주군 신임 '+s.favor+' · 명령 완수 '+q.ordersWon+'건</p>');break}
  case 'chron':
   dialog('천하 소식',`<div class="grid2">${btn('map','천하 지도')+btn('bulletin','역사 소식')}</div><h3>이동과 전쟁</h3>${q.columns.map(c=>btn('map:'+c.to,F[c.fid].name+' · '+c.to+' '+esc(c.mode))).join('')||'주변 봉화가 잠잠하다.'}
   <h3>최근 전황</h3>${entries||'아직 전해진 소식이 없습니다.'}<h3>역사 기록</h3>${Object.entries(q.history).filter(([,h])=>h.status!=='시작 이전').map(([k,h])=>'<p>'+Math.floor((h.at-1)/12)+'년 · '+(G.byId[k]?.tag||G.battleNames54[k]||'여포 열전')+' · '+esc(h.status)+'</p>').join('')||'기록 없음'}

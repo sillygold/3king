@@ -24,13 +24,13 @@ D.domain=s=>{
  return p&&p.fid===s.fid&&G.exists(s,s.fid)?p.towns.filter(n=>s.land[n]?.owner===p.fid):[]
 };
 D.power=(s,n,l=1)=>{
- if(s.end||s.captive||s.war||s.battle||!D.domain(s).includes(n)||s.gov91.post.level<l||s.favor<20)return false;
+ if(s.end||s.captive||s.war||s.battle||!D.domain(s).includes(n)||s.gov91.post.level<l||s.favor<20&&!G.Crown?.is(s))return false;
  D.update(s);return true
 };
 D.scope=(s,n,l)=>D.radius(s,n,l===4?6:l===3?(s.favor>=90?4:3):1);
 D.qualifies=(s,l)=>{
  const m=s.stats;
- if(!D.titles[l]||!l||G.age(s)<18||!G.exists(s,s.fid)||!G.ruler(s)||G.factions[s.fid].free||!G.empire(s,s.fid).length)return false;
+ if(G.Crown?.is(s)||!D.titles[l]||!l||G.age(s)<18||!G.exists(s,s.fid)||!G.ruler(s)||G.factions[s.fid].free||!G.empire(s,s.fid).length)return false;
  const best=Math.max(m.pol,m.cmd),war=Math.max(m.int,m.cmd),exp=s.gov91?.months||0;
  if(l===1)return best>=60&&m.merit>=60&&m.fame>=20&&s.favor>=45;
  if(l===2)return best>=75&&s.favor>=65&&m.fame>=40&&m.merit>=(best>=95||s.wonWars>=3?105:150);
@@ -75,15 +75,18 @@ D.appoint=(s,l,n,action='accept',candidate='')=>{
 };
 D.update=s=>{
  const d=s.gov91,p=d?.post;if(!p)return;
+ if(G.Crown?.is(s)){p.powers={duty:true,recruit:true,corps:true,nominate:true,ship:true,govern:true,attack:true};return}
  p.powers={duty:true,recruit:p.level>=2&&s.favor>=45,corps:p.level>=2&&s.favor>=55,nominate:s.favor>=(d.charter?.fid===s.fid&&d.charter.kind===0?55:65),ship:p.level>=3&&s.favor>=65,govern:p.level>=3&&s.favor>=80,attack:p.level>=3&&s.favor>=(d.charter?.fid===s.fid&&d.charter.kind===1?80:85)};
 };
 D.remove=(s,reason='자진 사임')=>{
  const d=s.gov91,p=d?.post;if(!p)return false;
+ if(G.Crown?.is(s))return false;
  D.release(s,p.towns);d.post=null;d.event=null;d.pending=null;d.crisis=null;
  D.report(s,3,D.titles[p.level]+' 해제 · '+reason,'',true);return true
 };
 D.reconcile=s=>{
  const d=s.gov91,p=d?.post;if(!p)return;
+ if(G.Crown?.is(s))return G.Crown.sync(s);
  const owns=D.domain(s);
  if(!owns.length||s.favor<20||!G.ruler(s))return D.remove(s,owns.length?'군주 소환':'관할 상실');
  const towns=[owns[0]];

@@ -9,7 +9,7 @@ const prize=q=>({gold:q.level*12+6,fame:q.level*2+2,merit:q.level*7+7});
 function take(s,id,r=Math.random){
  const q=G.quests[id];
  if(!q||s.quest||s.contract||s.done[id]||q.level>clearance(s)||s.battle||s.end)return false;
- const patron=G.ruler(s)||s.favorites.find(n=>G.alive(s,n))||G.findActor(s,{},r)||'마을 어른';
+ const patron=(G.people[G.ruler(s)]?G.ruler(s):null)||s.favorites.find(n=>G.alive(s,n))||G.findActor(s,{},r)||'마을 어른';
  s.quest={id,city:s.city,patron,place:s.location,fid:s.fid,step:0,hits:0,due:G.ticks(s)+8+q.level*2,enemy:G.findActor(s,{enemy:true},r)||G.findActor(s,{},r)||null,route:[],attempt:s.retryQuest===id};
  return true;
 }

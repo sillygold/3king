@@ -32,14 +32,15 @@ function resolve(opts,r=Math.random){
 const cache=new WeakMap();
 function world(s){
  const t=time(s),prev=cache.get(s),front=s.war?.contingents?s.war:null;
- if(prev&&prev.front===front&&prev.t===t&&prev.n===s.preserved.length&&prev.l===s.lost.length&&prev.mode===s.mode)return prev;
+ if(prev&&prev.country===s.crown92?.faction&&prev.front===front&&prev.t===t&&prev.n===s.preserved.length&&prev.l===s.lost.length&&prev.mode===s.mode)return prev;
  const blocked=new Set();
  if(s.mode==='history')for(const id of s.preserved){
   let next=F[id].heir;
   while(next&&!blocked.has(next)){blocked.add(next);next=F[next].heir}
  }
  const all=list.filter(f=>!f.free&&!blocked.has(f.id)&&!s.lost.includes(f.id)&&(s.mode==='fiction'||front&&[s.fid,front.enemy,front.sideId].includes(f.id)||s.preserved.includes(f.id)||f.startKey<=t&&t<=f.endKey));
- const w={t,front,n:s.preserved.length,l:s.lost.length,mode:s.mode,all,ids:new Set(all.map(f=>f.id)),blocked};
+ if(s.crown92&&!s.lost.includes("realm92"))all.push(s.crown92.faction);
+ const w={country:s.crown92?.faction,t,front,n:s.preserved.length,l:s.lost.length,mode:s.mode,all,ids:new Set(all.map(f=>f.id)),blocked};
  cache.set(s,w);return w;
 }
 function active(s){return world(s).all}
@@ -61,13 +62,14 @@ function nominal(s,f){
 }
 function ruler(s,f=F[s.fid]){
  if(!f||f.free||!exists(s,f.id))return null;
+ if(f.id==="realm92")return s.crown92.ruler;
  const id=nominal(s,f);
  if(!alive(s,id)||s.realm?.npcPrison[id]||s.npcs?.[id]?.prisoner)return null;
  const fixed=s.npcs?.[id]?.fid;
  return fixed&&fixed!==f.id&&exists(s,fixed)?null:id;
 }
 function transfer(s,id,notes,reason='귀순'){
- if(!exists(s,id)||id===s.fid)return false;
+ if(G.Crown?.is(s)||!exists(s,id)||id===s.fid)return false;
  if(s.gov91?.post)G.Prov.remove(s,"소속 변경");
  const next=F[id],old=F[s.fid],p=s.stats;
  if(s.hero60){for(const k of ['office','invite','plan','delegate','review','pending','meetNow','invited','recommend','visit','vanguard','cover'])delete s.hero60[k]}
