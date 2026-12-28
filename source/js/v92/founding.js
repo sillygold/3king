@@ -121,6 +121,6 @@ N.found=(s,m,n,opt={},save)=>N.atomic(s,b=>{
  for(const f of G.active(b))if(f.id!==id)c.deals[f.id]={score:f.id===o?m===0?55:-80:b.prep92?.[5]?12:0,war:f.id===o&&m!==0,until:0,honored:0};
  if(t&&t.total<0||G.ledger(b,id).reserve<0||t&&G.ledger(b,o).reserve<0)return false;
  const story=N.methods[m]+' · '+a.n+'에서 '+name+' 건국 · '+b.name+' 외 '+a.join.length+'명 · '+a.towns.join('·')+' · '+a.shift+'명 · '+a.relation;
- N.log(b,story);K.note(b,story,3);c.origin={...c.history[0],founder:b.name,merit:b.stats.merit};return true
+ G.Final.record(b,"founding",story);N.log(b,story);K.note(b,story,3);c.origin={...c.history[0],founder:b.name,merit:b.stats.merit};return true
 },save);
 })();

@@ -31,7 +31,7 @@ function eligible(s,e){
 G.eligible54=eligible;
 G.held61=(s,id)=>{
  const z=state(s),e=C[id],rec=z.hold61?.[id];
- return !!(z.later55?.includes(id)&&e&&G.optional55(e)&&eligible(s,e)&&
+ return !!(z.later55?.includes(id)&&e&&(G.optional55(e)||rec?.inbox93&&!e.north)&&eligible(s,e)&&
  (!rec||rec.city===s.city&&rec.fid===s.fid&&rec.until>=T(s)&&rec.actor===contact(s,e,z.trail[e.arc])))
 };
 G.openHeld61=(s,id)=>{
@@ -53,7 +53,7 @@ G.pick54=(s,r)=>{
  }
  const options=[];
  for(const e of records){
-  if(e.north||e.arc&&e.step===1&&t<z.chain||e.guide&&t<z.rare||!eligible(s,e))continue;
+  if(z.skip93?.[e.id]>=t||e.north||e.arc&&e.step===1&&t<z.chain||e.guide&&t<z.rare||!eligible(s,e))continue;
   if(e.chance<1&&r()>e.chance&&t<z.next+4)continue;
   const n=contact(s,e,z.trail[e.arc]);
   const score=(e.rival?18:e.alias?16:e.arc&&e.step>1?15:e.guide?14:e.kind==='발탁'?10:e.npc||e.actor?9:e.arc?7:e.kind==='지역'?6:e.stop?4:1)

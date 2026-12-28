@@ -84,6 +84,7 @@ function initRealm(s,r=Math.random,legacy=false){
  if(!s.war)G.issueOrder?.(s,true);
 }
 function busy(s,n){
+ if(s.front93?.allies.some(v=>v.leader===n))return '동맹 파병';
  if(s.gov91?.staff[n])return G.Prov.lock(s,n);
  if(s.kin8?.ties[n]?.job)return '가신 임무';
  const w=s.realm;if(!w)return '';
@@ -226,7 +227,7 @@ function ledger(s,id){
  const road=s.realm.columns.reduce((x,a)=>x+(a.fid===id?a.size:0),0);
  const field=(s.war?.contingents||[]).reduce((x,a)=>x+(a.fid===id?a.size:0),0);
  const own=s.fid===id?s.unit.size:0;
- const corps=G.Prov.committed(s,id);
+ const corps=G.Prov.committed(s,id)+(s.front93?.allies.reduce((u,v)=>u+(v.id===id?v.size:0),0)||0);
  const total=s.nations[id]?.total||0;
  return {total,cities,road,field,own,...(corps?{corps}:{}),reserve:total-cities-road-field-own-corps};
 }
@@ -263,7 +264,7 @@ function aid(s,col){
  const a=s.land[col.to],def=a.owner;if(!def)return;
  for(const n of C[col.to].links){
   const b=s.land[n],id=b.owner;
-  if(!id||id!==def&&stance(s,def,id)<3||b.garrison<900||n===col.from)continue;
+  if(!id||s.crown92&&id!==def&&[id,def,col.fid].includes(G.Crown.id)||id!==def&&stance(s,def,id)<3||b.garrison<900||n===col.from)continue;
   const support=send(s,id,n,col.to,b.garrison*.19,{relief:col.uid,eta:ticks(s)+1,mode:'원군'});
   if(support){say(s,n+'에서 '+col.to+' 구원군 출발');return}
  }
@@ -308,6 +309,7 @@ function endHouse(s,id,winner){
 }
 function conquer(s,n,id,size,decisive=false){
  const a=s.land[n],old=a.owner,q=s.realm;
+ if(G.Crown?.is(s)&&id===s.fid&&old!==id&&old)G.Final.record(s,"capture",n+" 점령",1);
  if(old===id){a.garrison+=size;return}
  if(s.gov91?.post&&old===s.gov91.post.fid)G.Prov.evacuate(s,n);
  if(id==="realm92"&&old&&s.gov91?.cities[n]){const city=s.gov91.cities[n];city.levels[8]=Math.max(0,city.levels[8]-1);city.works=null}
@@ -419,12 +421,13 @@ function tickRealm(s,c){
   }
  }
  march(s);
- G.checkHistory?.(s);G.regionTick54(s);G.orderTick?.(s,c);
+ if(!s.crown92?.united){G.checkHistory?.(s);G.regionTick54(s);G.orderTick?.(s,c)}
  if(s.quest&&ticks(s)>s.quest.due)G.crisis(s,c,'시한 경과');
  if(s.contract&&ticks(s)>s.contract.due){s.lastJob=s.contract.i;s.contract=null;c.notes.push('지역 의뢰 기한 만료')}
  G.refreshWorld(s);
  if(s.gov91?.post)G.Prov.reconcile(s);
  if(s.crown92)G.Crown.tick(s,c);
+ G.Final?.tick(s,c);
  if(s.news.length>48)s.news.length=48;
 }
 Object.assign(G,{npcAge,dice,one,empire,stance,say,policy,initRealm,syncMap,busy,leader,ledger,reserve,trim,debit,dock,send,endHouse,conquer,removeColumn:remove,tickRealm});

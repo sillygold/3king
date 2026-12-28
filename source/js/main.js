@@ -131,7 +131,7 @@ function start(xiapi=false){
  const i=+$('slot').value,pace=$('pace53')?.value||settings.pace;
  const preview=()=>{
   let next;try{next=G.create(opts);next.pace=pace}catch(err){return dialog('세력 선택',esc(err.message),btn('new','다시 선택'))}
-  const launch=()=>{slot=i;s=next;settings.pace=pace;vault.save(i,s);render();sound('join')};
+  const launch=()=>{slot=i;s=next;settings.pace=pace;vault.save(i,s);render();sound('join');if(!s.war&&!s.battle)act('x93:guide')};
   G.view=next;const rare=next.talent.includes('천재');if(rare)sound('rare');
   confirmFn=()=>vault.load(i)?ask('저장 교체',`슬롯 ${i}에 저장된 인생을 새 인생으로 바꿉니다. 엔딩 도감은 유지됩니다.`,launch,'new','교체하고 시작'):launch();
   reroll=preview;
@@ -151,8 +151,8 @@ function slots(){
   const d=vault.load(i),a=d?.state;
   return `<section class="box">
   <div class="row"><h3>슬롯 ${i} ${s&&i===slot?'· 현재':''}</h3><small>${d?.time?esc(new Date(d.time).toLocaleString('ko-KR')):''}</small></div>
-  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.9.1 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
-  <div class="row">${a?btn('load:'+i,a.end?'결말 보기':'이어하기','dark grow')+btn('export:'+i,'내보내기')+(d.recovered?btn('raw:'+i,'원본 보관'):''):d?.error?btn('raw:'+i,'손상 원본 보관'):''}${btn('import:'+i,'가져오기')}</div></section>`;
+  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.9.3 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
+  <div class="row">${a?btn('load:'+i,a.end?'결말 보기':'이어하기','dark grow')+btn('export:'+i,'내보내기')+(d.recovered?btn('raw:'+i,'원본 보관'):''):d?.error?btn('raw:'+i,'손상 원본 보관'):''}${btn('import:'+i,'가져오기')+btn('x93:backup:'+i,'날짜별 백업')}</div></section>`;
  }).join('')+'<p>선택할 때마다 현재 슬롯에 자동 저장합니다. 파일에는 이 슬롯과 엔딩 도감, 소리 설정이 포함됩니다.</p>',back+btn('new','새 인생 시작','primary grow'));
 }
 function download(filename,text){
@@ -381,6 +381,7 @@ function act(raw,approved=false){
  if(settings.music)G.music(settings);
  const [action,arg]=raw.split(':'),i=Number(arg);
  if(s&&action==='k8'&&!s.war&&!s.battle)return G.Kin.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
+ if(action==='x93')return G.Final.ui(s,raw,{dialog,vault,slot,download,save:next=>vault.transaction(slot,next),ask,act,render,select,toast,$});
  if(s&&action==='n92'&&!s.war&&!s.battle)return G.Crown.ui(s,raw,{dialog,save:next=>vault.transaction(slot,next),ask,act,render,outcome,select,toast,sound,$});
  if(s&&action==='p9'&&!s.war&&!s.battle)return G.Prov.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
  if(s&&action==='v7'&&!s.end&&!s.war&&!s.battle)return G.L.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
@@ -395,7 +396,7 @@ function act(raw,approved=false){
 
  case 'ranks54':G.ranksPanel54(s,dialog);vault.save(slot,s);break;
  case 'time54':G.timePanel54(s,dialog);break;
- case 'run54':batch54({task:$('task54').value,limit:i,focus:$('yard54').checked});break;
+ case 'run54':batch54({task:$('task54').value,limit:i||18,next93:i===0,focus:$('yard54').checked});break;
  case 'learn54':G.learn54(s,dialog);break;
  case 'donate41':ask('군비 기부','개인 재산 10냥을 군비로 옮기겠습니까?',()=>outcome(G.command(s,'guards','donate'),'부대'),'unit','기부');break;
  case 'reroll':reroll();break;

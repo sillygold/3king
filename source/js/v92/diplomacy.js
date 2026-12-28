@@ -31,7 +31,7 @@ N.apply=(s,a,duration,ok)=>{
  const c=s.crown92,x=a.id,i=a.act,v=c.deals[x],b=s.nations[x],t=s.nations[id];
  if(!G.exists(s,x)||!G.empire(s,x).length)return false;
  if(i===1)b.cash+=a.cash;
- if(i===11&&(!prisoner(s,id,x)||!prisoner(s,x,id))||i>=13&&s.realm.columns.some(r=>r.fid===x||r.target===x)||i===4&&t.grain<100||i===5&&b.grain<100)ok=false;
+ if(i===11&&(!prisoner(s,id,x)||!prisoner(s,x,id))||i>=13&&(s.front93?.allies.some(y=>y.id===x)||s.realm.columns.some(r=>r.fid===x||r.target===x))||i===4&&t.grain<100||i===5&&b.grain<100)ok=false;
  if(ok){
   v.score=G.clamp(v.score+[15,22,12,8,20,3,10,18,-34,10,18,10,-55,0,0][i],-100,100);
   if(i===2){c.prestige+=4;v.exchange=T(s)+duration}
@@ -45,6 +45,7 @@ N.apply=(s,a,duration,ok)=>{
   if(i===11)for(const n of [prisoner(s,id,x),prisoner(s,x,id)])if(n){delete s.realm.npcPrison[n];if(s.realm.posts[n])s.realm.posts[n].city=G.home(s,G.house(s,n))}
   if(i===12){v.war=true;v.trade=v.defense=false;v.score=Math.min(v.score,-60)}
   if(i>=13){
+   G.Final?.record(s,"merger",G.factions[x].name+" 귀순",G.empire(s,x).length);
    for(const n of G.empire(s,x)){s.land[n].owner=id;s.land[n].governor=null}
    for(const key of ['total','cash','grain']){t[key]+=b[key];b[key]=0}
    G.endHouse(s,x,id);G.refreshWorld(s);N.sync(s)

@@ -57,7 +57,7 @@ N.ui=(s,raw,{dialog,save,ask,act,render,select,toast,$})=>{
  const menu=tabs(b('plan','정청',1)+b('cities','도시')+b('staff','인사')+b('army','군단')+b('foreign','외교')+b('council','회의'));
  if(op==='home'||op==='founded'){
   const alert=D.tickStop(s);
-  return page(op==='home'?'군주 정청':'건국 완료',head+metrics+(alert?b('council','긴급 · '+E(alert),true):'')+menu+grid(G.btn('map:'+cap,'국가 지도')+b('heir','왕위 계승'))+row('최근 소식',E(c.history[0]?.msg),b('history','연대기')),close)
+  return page(op==='home'?'군주 정청':'건국 완료',head+metrics+grid(G.btn('x93:front','전선 · 연합군')+G.btn('x93:land',G.Final.title(s)+' · 통일')+G.btn('x93:in','중요 안건함')+G.btn('x93:works','도시 특화'))+(alert?b('council','긴급 · '+E(alert),true):'')+menu+grid(G.btn('map:'+cap,'국가 지도')+b('heir','왕위 계승'))+row('최근 소식',E(c.history[0]?.msg),b('history','연대기')),close)
  }
  if(op==='history')return page('국가 연대기',head+note(E(c.intro)+'<br>'+E(c.origin.msg))+c.history.map(r=>row(r.date,E(r.msg))).join(''));
  if(op==='cities')return page('도시와 예산',head+grid(G.btn('map:'+cap,'세계 지도')+G.btn('p9:region:'+cap,'관할도 · 지원'))+dom.map(n=>row((n===cap?'★ ':'')+n+' · '+D.policy[d.cities[n].policy],s.land[n].money+'냥 · 군량 '+s.land[n].rice,G.btn('p9:home:'+n,'운영'))+tabs(b('cash:'+n+':50','지원 50')+b('cash:'+n+':-50','회수 50')+(n!==cap?b('capital:'+n,'천도'):G.btn('p9:staff:'+n,'장수')))).join(''));

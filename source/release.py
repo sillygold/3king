@@ -3,14 +3,15 @@ from pathlib import Path
 from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 import subprocess, sys
 ROOT=Path(__file__).resolve().parent
-VERSION='SamgukjiSurvival-v0.9.2'
-docs=[x+'.md' for x in '''REPORT-v0.9.2 README CHANGELOG INDEPENDENCE-REPORT NATION-FOUNDING-REPORT RULER-SYSTEM-REPORT NATIONAL-ECONOMY-REPORT GOVERNMENT-OFFICE-REPORT DIPLOMACY-REPORT OFFICER-RECRUITMENT-REPORT DELEGATED-BATTLE-REPORT TERRITORY-CAPTURE-REPORT SUCCESSION-REPORT NATURAL-PROGRESSION-REPORT EVENT-CATALOG-v0.9.2 EVENT-CHAIN-REPORT-v0.9.2 AUTO-PROGRESSION-REPORT BATTLE-REGRESSION-REPORT SAVE-MIGRATION-REPORT UI-TEST-REPORT UNITY-MIGRATION-PREPARATION ASSET-LICENSES'''.split()]
+VERSION='SamgukjiSurvival-v0.9.3'
+FINAL='SamgukjiSurvival-v1.0'
+docs=[x+'.md' for x in '''FINAL-DEVELOPMENT-REPORT README CHANGELOG KNOWN-ISSUES FINAL-TEST-REPORT NATURAL-LIFE-PROGRESSION-REPORT UNIFICATION-REPORT MULTI-FRONT-WAR-REPORT ALLIANCE-ARMY-REPORT DELEGATED-BATTLE-REPORT AUTO-PROGRESSION-REPORT ENDING-REPORT POSTGAME-REPORT SAVE-MIGRATION-REPORT UI-TEST-REPORT ASSET-LICENSES FINAL-ASSET-AUDIT UNITY-MIGRATION-GUIDE'''.split()]
 def pick():
     patterns=['unity/*.json','js/**/*.js','data/**/*.js','css/*.css','tests/**/*.cjs','tests/**/*.py','tests/**/*.sh','tests/fixtures/*.html','tests/v0*.json','tests/end055.json','tests/results*/.gitkeep','evidence/*']
     fixed=['index.html','build.py','release.py','reports.html','THIRD-PARTY-NOTICES.md','CHARACTER-DATA-SOURCES.md','CHARACTER-DESIGN-REPORT.md','CHARACTER-BALANCE-REPORT.md']+docs
     return sorted(set(fixed+[f.relative_to(ROOT).as_posix() for pat in patterns for f in ROOT.glob(pat) if f.is_file()]))
-def pack(suffix,files):
-    output=ROOT/(VERSION+'-'+suffix+'.zip')
+def pack(suffix,files,base=VERSION):
+    output=ROOT/(base+'-'+suffix+'.zip')
     with ZipFile(output,'w') as z:
         for name in sorted(files):
             zi=ZipInfo(name)
@@ -23,7 +24,10 @@ def pack(suffix,files):
 if __name__=='__main__':
     subprocess.run([sys.executable,'build.py'],check=True,cwd=ROOT)
     pack('source-lite',pick()+['dist/index.html',VERSION+'.html'])
-    pack('unity-data',list(P for P in pick() if P.startswith('unity/')))
+    subprocess.run([sys.executable,'build.py','--web-final'],check=True,cwd=ROOT)
+    pack('WebFinal-source',pick()+['dist/index.html',VERSION+'.html',FINAL+'-WebFinal.html'],FINAL)
+    if (ROOT/'UnityMigration/DATA-MANIFEST.json').exists():
+        pack('UnityMigration',[p.relative_to(ROOT).as_posix() for p in (ROOT/'UnityMigration').rglob('*') if p.is_file()],FINAL)
     pack('reports',docs+['reports.html'])
     if (ROOT/'screenshots').exists():
         pack('screenshots',[f.relative_to(ROOT).as_posix() for f in (ROOT/'screenshots').glob('*.png')])

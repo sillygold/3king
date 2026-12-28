@@ -32,7 +32,7 @@ function resolve(opts,r=Math.random){
 const cache=new WeakMap();
 function world(s){
  const t=time(s),prev=cache.get(s),front=s.war?.contingents?s.war:null;
- if(prev&&prev.country===s.crown92?.faction&&prev.front===front&&prev.t===t&&prev.n===s.preserved.length&&prev.l===s.lost.length&&prev.mode===s.mode)return prev;
+ if(prev&&prev.peace===!!s.crown92?.united&&prev.country===s.crown92?.faction&&prev.front===front&&prev.t===t&&prev.n===s.preserved.length&&prev.l===s.lost.length&&prev.mode===s.mode)return prev;
  const blocked=new Set();
  if(s.mode==='history')for(const id of s.preserved){
   let next=F[id].heir;
@@ -40,7 +40,9 @@ function world(s){
  }
  const all=list.filter(f=>!f.free&&!blocked.has(f.id)&&!s.lost.includes(f.id)&&(s.mode==='fiction'||front&&[s.fid,front.enemy,front.sideId].includes(f.id)||s.preserved.includes(f.id)||f.startKey<=t&&t<=f.endKey));
  if(s.crown92&&!s.lost.includes("realm92"))all.push(s.crown92.faction);
- const w={country:s.crown92?.faction,t,front,n:s.preserved.length,l:s.lost.length,mode:s.mode,all,ids:new Set(all.map(f=>f.id)),blocked};
+ for(const a of s.final93?.archives||[])if(!a.dead&&!s.lost.includes(a.id))all.push(a.faction);
+ if(s.crown92?.united&&!s.lost.includes('realm92'))all.splice(0,all.length,s.crown92.faction);
+ const w={peace:!!s.crown92?.united,country:s.crown92?.faction,t,front,n:s.preserved.length,l:s.lost.length,mode:s.mode,all,ids:new Set(all.map(f=>f.id)),blocked};
  cache.set(s,w);return w;
 }
 function active(s){return world(s).all}

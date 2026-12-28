@@ -18,7 +18,7 @@ function checkAdventure(s){
  if(!unique(s.retainers,person)||!unique(s.claims,k=>validId(G.goals,k))||!object(s.done,(id,x)=>integer(+id,G.quests.length-1)&&x===true))return false;
  if(!['streak','wars','wonWars','explored','discoveries','foundGear'].every(k=>integer(s[k]))||!str(s.home)||!str(s.tale)||!record(s.heard)||!record(s.tutorial))return false;
  if(s.fractions54&&(!record(s.fractions54)||!Object.entries(s.fractions54).every(([k,a])=>G.K.includes(k)&&array(a,x=>integer(x,2500))&&a.length===4&&a[1]<a[2])))return false;
- if(s.realm?.saga54?.later55&&!array(s.realm.saga54.later55,id=>validId(G.catalog54,id)&&G.optional55(G.catalog54[id])))return false;
+ if(s.realm?.saga54?.later55&&!array(s.realm.saga54.later55,id=>validId(G.catalog54,id)&&(G.optional55(G.catalog54[id])||s.realm.saga54.hold61?.[id]?.inbox93&&!G.catalog54[id].north)))return false;
  if(s.realm?.ops55&&(!array(s.realm.ops55,x=>integer(x.id,11)&&integer(x.at)&&G.regions.includes(x.region)&&faction(x.enemy)&&typeof x.won==='boolean')||s.realm.ops55.length>24))return false;
  if(s.rescue55!=null&&!integer(s.rescue55))return false;
  if(s.auto54&&(!record(s.auto54)||!Object.entries(s.auto54).every(([k,v])=>k==='task'?str(v):typeof v==='boolean')))return false;
@@ -39,7 +39,7 @@ function checkAdventure(s){
 }
 function validate(s){
  try{
-  if(SG.Crown&&!SG.Crown.valid(s)||!SG.Prov.valid(s)||!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
+  if(SG.Final&&!SG.Final.valid(s)||SG.Crown&&!SG.Crown.valid(s)||!SG.Prov.valid(s)||!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
   if(!record(s)||!str(s.name)||!s.name.trim()||s.name.length>12||!validId(SG.factions,s.fid)||!validId(SG.origins,s.origin)||
     !['army','civil','strategist'].includes(s.path)||!['history','fiction'].includes(s.mode)||!integer(s.start)||!SG.valid4(s)||!SG.valid41(s)||!SG.validRealm(s)||
     !(s.era===s.start||s.era==='chaos'&&s.mode==='fiction'&&s.start===184)||!integer(s.turn)||!integer(s.age,22,15)||!integer(s.rank,SG.ranks(s).length-1)||
@@ -132,6 +132,7 @@ function vault(storage,warning=()=>{}){
  const decode=raw=>{
   try{
    const data=JSON.parse(raw);
+   if(data.dataVersion!=null&&data.dataVersion!=='0.9.3'&&data.dataVersion!=='0.9.2')throw Error('알 수 없는 데이터 버전');
    if([2,3].includes(data.version)){
     const s=data.state;
     if(data.version===2)migrate(s);
@@ -195,18 +196,44 @@ function vault(storage,warning=()=>{}){
  try{setSettings(JSON.parse(read(key+'.settings')??read(v56+'.settings')??read(v55+'.settings')??read(v54+'.settings')??read(v53+'.settings')??read(v52+'.settings')??read(v51+'.settings')??read(v5+'.settings')??read(v41+'.settings')??read(v4+'.settings')??read(prevKey+'.settings')??read(old+'.settings')))}catch{}
  function sync(){write(key+'.settings',settings);write(key+'.book',[...ids]);if(!memory.size)warning('')}
  // Never replace a good slot if its previous revision cannot be backed up.
+ const names=['pre','post','d0','d1','d2','d3','d4'];
+ const archive=(k,n)=>k+'.v93.'+n;
+ function snapshots(i){
+  const list=[];
+  for(const n of names)try{const raw=storage.getItem(archive(key+'.'+i,n));if(raw)list.push({n,raw,...decode(raw)})}catch{}
+  return list.sort((a,b)=>b.time-a.time)
+ }
+ function safePut(k,v){
+  try{storage.setItem(k,v)}catch(err){
+   if(!storage.removeItem||!['QuotaExceededError','NS_ERROR_DOM_QUOTA_REACHED'].includes(err.name))throw err;
+   const pool=[1,2,3].flatMap(i=>snapshots(i).filter(a=>a.n[0]==='d').map(a=>({k:archive(key+'.'+i,a.n),time:a.time}))).sort((a,b)=>a.time-b.time);
+   for(const a of pool){storage.removeItem(a.k);try{storage.setItem(k,v);return}catch{}}
+   throw err
+  }
+ }
+ function moment(i,n,s){
+  if(!['pre','post'].includes(n)||!validate(s)||!SG.H.valid(s))return false;
+  try{const raw=JSON.stringify({version:VERSION,dataVersion:'0.9.3',time:Date.now(),state:s}),k=archive(key+'.'+i,n);decode(raw);safePut(k,raw);return storage.getItem(k)===raw}catch{return false}
+ }
  function storeSlot(k,raw){
   const prev=storage.getItem(k);
   if(prev && prev!==raw){
    let ok=false;try{decode(prev);ok=true}catch{}
-   if(ok)storage.setItem(k+'.bak',prev);
+   if(ok)safePut(k+'.bak',prev);
   }
-  storage.setItem(k,raw);
+  safePut(k,raw);
+  try{
+   const a=JSON.parse(raw).state;
+   if(SG.ticks(a)>0&&SG.ticks(a)%9===0){
+    const dest=archive(k,'d'+Math.floor(SG.ticks(a)/9)%5);
+    if(SG.ticks(JSON.parse(storage.getItem(dest))?.state||{turn:-1,phase:0})!==SG.ticks(a))storage.setItem(dest,raw)
+   }
+  }catch{}
   if(storage.getItem(k)!==raw)throw Error('저장 확인 실패');
  }
  function save(i,s){
   if(s&&s.pack&&s.retainers&&s.npcs&&!s.armory8&&validate(s)){try{SG.Kin.migrate(s)}catch(e){delete s.armory8;warning(e.message);return false}}
-  const k=key+'.'+i,data={version:VERSION,time:Date.now(),state:s};
+  const k=key+'.'+i,data={version:VERSION,dataVersion:'0.9.3',time:Date.now(),state:s};
   const raw=JSON.stringify(data);memory.set(k,raw);
   if(!validate(s)||!SG.H.valid(s)){warning('저장 검증 실패');return false}
   if(s.end)for(const a of [s.end,...s.also])ids.add(a);
@@ -242,10 +269,10 @@ function vault(storage,warning=()=>{}){
  function transaction(i,s){
   if(memory.size||!validate(s)||!SG.H.valid(s))return false;
   const k=key+'.'+i;
-  try{storeSlot(k,JSON.stringify({version:VERSION,time:Date.now(),state:s}));return true}
+  try{storeSlot(k,JSON.stringify({version:VERSION,dataVersion:'0.9.3',time:Date.now(),state:s}));return true}
   catch{warning('정청 저장 실패 · 변경 취소');return false}
  }
- return {transaction,retry,failed:()=>!!memory.size,ids,settings,sync,save,load,backup,restore,raw};
+ return {moment,snapshots,transaction,retry,failed:()=>!!memory.size,ids,settings,sync,save,load,backup,restore,raw};
 }
 Object.assign(SG,{vault,validate,migrate,VERSION,checkAdventure});
 })();

@@ -94,11 +94,11 @@ N.tick=(s,ctx)=>{
  N.foreign(s);N.month(s);
  if(!D.domain(s).length)return;
  if(c.auto[6])for(const n of D.domain(s))if(n!==c.capital&&D.worker(s,n,8))for(const x of D.danger(s,n))if(!x.delegate91){x.delegate91=true;if(s.realm.order?.column===x.uid)s.realm.order=null}
- N.storyTick?.(s)
+ if(!c.united)N.storyTick?.(s)
 };
 N.abdicate=(s,play,save)=>N.atomic(s,b=>{
  const c=b.crown92,n=c?.posts[14];
- if(!N.is(b)||!n||!D.suitable(b,n)||c.envoy||b.war||b.trip||b.realm.order?.column||b.gov91.transit.length||b.gov91.forces.some(f=>f.column||f.due))return false;
+ if(b.front93?.allies.length||!N.is(b)||!n||!D.suitable(b,n)||c.envoy||b.war||b.trip||b.realm.order?.column||b.gov91.transit.length||b.gov91.forces.some(f=>f.column||f.due))return false;
  if(play&&!K.heirs(b).includes(n))return false;
  const old=b.name;delete c.posts[14];D.unpost(b,n,true);
  N.log(b,old+' 양위 · '+K.name(b,n)+' 즉위',3);K.note(b,old+' 양위 · '+K.name(b,n)+' 즉위');
@@ -106,7 +106,7 @@ N.abdicate=(s,play,save)=>N.atomic(s,b=>{
  if(play){if(!K.inherit(b,n))return false;N.sync(b)}
  else{
   // The public formations pass to the NPC court without adding a second garrison.
-  c.garrison=b.gov91.forces.splice(0);D.remove(b,'양위');b.favor=75;b.card='quiet';b.showCard=false}
+  if(b.front93)b.front93.orders=[];c.garrison=b.gov91.forces.splice(0);D.remove(b,'양위');b.favor=75;b.card='quiet';b.showCard=false}
  return true
 },save);
 })();

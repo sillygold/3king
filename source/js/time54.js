@@ -43,13 +43,15 @@ function reason(s,plan){
  if(s.captive)return '포로 생활';
  if(s.war||s.battle)return '전투 중';
  if(G.required(s)||G.current(s).group==='역사')return G.current(s).tag;
+ const quiet=G.Final.quiet(s,plan);
+ if(quiet)G.Final.hold(s);
  const e=G.catalog54[s.card];
  if(s.showCard&&(e&&!G.optional55(e)||G.current(s).choices.some(o=>['offer','exile','desert52'].includes(o.action))))return G.current(s).tag;
  if(s.realm.order?.urgent)return '긴급 군령 · '+s.realm.order.city;
  if(s.realm.order?.column)return '긴급 소집 · '+s.realm.order.city;
  if(s.realm.order?.story)return '역사 작전 · '+s.realm.order.text;
- const region=G.Prov.tickStop(s);if(region)return region;
- const hero=G.H.stop(s,true,!!plan);if(hero)return hero;
+ const region=G.Prov.tickStop(s,quiet);if(region)return region;
+ const hero=quiet?G.Final.deadline(s):G.H.stop(s,true,!!plan);if(hero)return hero;
  if(danger(s))return '건강 위험 · 치료나 휴식 필요';
  const j=s.contract||s.quest;
  if(j&&j.due-T(s)<=2+(G.route(s,j.city||s.city)?.time||0))return '의뢰 기한 임박';
@@ -107,10 +109,10 @@ function single(s,plan,left,r){
  return k==='rest'?rest():G.direct(s,{key:k,focus:!!focus,autoSolo55:!only&&!focus},r)
 }
 const view=s=>({...s.stats,size:s.unit.size,drill:s.unit.drill,orders:s.realm.ordersWon,budget:s.budget});
-const allowed=p=>p&&(p.only?[1,3,9]:[1,3,9,18]).includes(p.limit)&&typeof p.task==='string';
+const allowed=p=>p&&(p.only?[1,3,9]:[1,3,9,18,36]).includes(p.limit)&&typeof p.task==='string';
 G.validBatch55=s=>{
  const b=s.run55;
- if(s.stop55&&!['key','personal','all'].includes(s.stop55)||s.trip?.left55!=null&&(!Number.isInteger(s.trip.left55)||s.trip.left55<1||s.trip.left55>5))return false;
+ if(s.stop55&&!['urgent','key','personal','all'].includes(s.stop55)||s.trip?.left55!=null&&(!Number.isInteger(s.trip.left55)||s.trip.left55<1||s.trip.left55>5))return false;
  if(s.travel56!==undefined&&!Object.hasOwn(G.travelModes56,s.travel56))return false;
  if(s.trip?.detour56!==undefined&&(s.trip.detour56!==true||!s.roadEvent||s.trip.left55||!['폭우와 산사태','상단의 부탁','산적의 매복','적군 검문'].includes(s.roadEvent)))return false;
  if(!b)return true;
@@ -164,12 +166,12 @@ G.step55=(s,b,r=Math.random)=>{
    }
   }
  }
- if(!stop&&G.H.safe(s)){const event=G.Kin.pending(s);if(event?.urgent)stop=event.title}
- if(!stop)stop=G.Prov.tickStop(s);
+ if(!stop&&!G.Final.quiet(s,p)&&G.H.safe(s)){const event=G.Kin.pending(s);if(event?.urgent)stop=event.title}
+ if(!stop)stop=G.Prov.tickStop(s,G.Final.quiet(s,p));
  if(stop||s.showCard)b.special++;
  if(!stop&&s.fid!==f)stop='소속 변경';
  if(!stop&&s.rank!==rank)stop='승진';
- if(!stop&&s.foundGear>loot&&(personal||log.notes.some(n=>/희귀|전설|영웅/.test(n))))stop='장비 발견';
+ if(!stop&&!G.Final.quiet(s,p)&&s.foundGear>loot&&(personal||log.notes.some(n=>/희귀|전설|영웅/.test(n))))stop='장비 발견';
  if(!stop&&q.order&&q.order.start!==old&&(personal||p.only))stop='군주 소집';
  if(!stop&&personal&&log.deltas.some(x=>x.key==='bond'))stop='인물 교류';
  if(!stop&&s.stop55==='all'&&(q.stats.wars>army||q.feed[0]!==head||bulletin!==s.news[0]))stop='천하 소식';

@@ -23,6 +23,7 @@ function create(opts={},r=Math.random){
  if(lord)s.bonds[lord]=origin==='몰락 귀족'?10:2;
  if(opts.mode==='fiction')SG.relation(s,r);
  G.init4(s,r,true);G.init41(s);G.upgrade51(s);G.initRealm(s,r);G.H.init(s);s.card=draw(s,r);
+ if(G.Final){const h=G.Final.book(s);h.fromStart=true;h.start={date:date(s),age:s.age,fid:s.fid}}
  s.milestones.push(`${date(s)} · ${f.name}에서 첫발을 내딛었다.`);
  return s;
 }

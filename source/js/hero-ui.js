@@ -17,14 +17,14 @@ G.learn54=(s,dialog)=>dialog('수련 상세',`<p>${s.talent} · ${G.age(s)}세 �
 })();
 (()=>{
 const G=SG,{btn,escape:esc}=G;
-G.autoPrefs=s=>`<details class="opts54"><summary>자동 진행 · 위임과 정지 조건</summary>${SG.btn("v7:auto","군단 자동 관리")+SG.btn("k8:auto","가신 자동 위임")}<label>특별 보직 알림<select id="office61">${[['upper','상위 보직만 알림'],['new','모든 신규 보직 알림'],['off','보직 제안 알림 끄기']].map(([k,n])=>'<option value="'+k+'" '+(G.H.init(s).alert===k?'selected':'')+'>'+n+'</option>').join('')}</select></label><label>정지 기준<select id="stop55">${['중요 사건만 정지','모든 개인 사건 정지','모든 사건 정지'].map((v,i)=>{const code=['key','personal','all'][i];return `<option value="${code}" ${s.stop55===code?'selected':''}>${v}</option>`}).join('')}</select></label><label>이동 대응<select id="travel56">${Object.entries(G.travelModes56).map(([id,name])=>`<option value="${id}" ${s.travel56===id?'selected':''}>${name}</option>`).join('')}</select></label><small>안전은 20일 우회, 빠른 이동은 안전한 길 우선, 적극 대응은 경미한 부상 위험을 감수합니다. 고위험·기연은 직접 결정합니다.</small>${Object.entries(G.autoFields).map(([id,v])=>`<label><input type="checkbox" data-opt54="${id}" ${s.auto54?.[id]===false?'':'checked'}>${v}${['alert','rare','notice'].includes(id)?'에 정지':''}</label>`).join('')}<small>긴급 군령, 결단이 필요한 역사, 전투, 승진, 포로와 건강 위험은 항상 멈춥니다.</small></details>`;
+G.autoPrefs=s=>`<details class="opts54"><summary>자동 진행 · 위임과 정지 조건</summary>${SG.btn("v7:auto","군단 자동 관리")+SG.btn("k8:auto","가신 자동 위임")}<label>특별 보직 알림<select id="office61">${[['upper','상위 보직만 알림'],['new','모든 신규 보직 알림'],['off','보직 제안 알림 끄기']].map(([k,n])=>'<option value="'+k+'" '+(G.H.init(s).alert===k?'selected':'')+'>'+n+'</option>').join('')}</select></label><label>정지 기준<select id="stop55">${['긴급 사건만 정지','중요 사건 정지','모든 개인 사건 정지','모든 사건 정지'].map((v,i)=>{const code=['urgent','key','personal','all'][i];return `<option value="${code}" ${G.Final.mode(s)===code?'selected':''}>${v}</option>`}).join('')}</select></label><label>이동 대응<select id="travel56">${Object.entries(G.travelModes56).map(([id,name])=>`<option value="${id}" ${s.travel56===id?'selected':''}>${name}</option>`).join('')}</select></label><small>안전은 20일 우회, 빠른 이동은 안전한 길 우선, 적극 대응은 경미한 부상 위험을 감수합니다. 고위험·기연은 직접 결정합니다.</small>${Object.entries(G.autoFields).map(([id,v])=>`<label><input type="checkbox" data-opt54="${id}" ${s.auto54?.[id]===false?'':'checked'}>${v}${['alert','rare','notice'].includes(id)?'에 정지':''}</label>`).join('')}<small>긴급 군령, 결단이 필요한 역사, 전투, 승진, 포로와 건강 위험은 항상 멈춥니다.</small></details>`;
 G.timePanel54=(s,dialog)=>{
  const entry=G.tasks54(s),auto=s.auto54||{};
  dialog('시간 진행 · '+s.city,`<div class="time54"><b>${G.date(s)} · 건강 ${s.stats.hp} · ${s.stats.gold}냥</b>
  ${G.agenda53(s)}<label class="field">주력 활동<select id="task54">${Object.entries(entry).map(([k,v])=>`<option value="${k}" ${auto.task===k?'selected':''}>${v}</option>`).join('')}</select></label>
  <label><input id="yard54" type="checkbox" ${auto.focus?'checked':''}> 개인 수련 시 수련장 이용 · 10일 4냥</label>
- <div class="grid2">${[1,3,9,18].map(x=>btn('run54:'+x,x===18?'다음 중요 사건':x*10+'일 진행',x===9?'primary':'dark')).join('')}</div>
- <small>자동 혼자 수련 90% · 수련장 150% · 최대 180일</small>
+ <div class="grid2">${[1,3,9,18,36,0].map(x=>btn('run54:'+x,x===0?'다음 중요 사건':x===36?'1년 진행':x*10+'일 진행',x===9?'primary':'dark')).join('')}</div>
+ <small>자동 혼자 수련 90% · 수련장 150% · 1년 360일</small>
  ${G.autoPrefs(s)}${G.storyPanel54?.(s)||''}</div>`,btn('close','닫기')+btn(G.unlocked(s)?'run:claim':'goals',G.unlocked(s)?'목표 보상':'인생 목표')+btn('ranks54','명장 순위'));
 };
 G.summary54=(s,v,dialog)=>{

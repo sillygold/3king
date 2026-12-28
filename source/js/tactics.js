@@ -338,7 +338,14 @@ function plan(s,u,style='균형'){
     u.size>=u.max*.63&&u.food>=18&&u.morale>=56&&w.round<=6&&
     (close8||own.some(v=>v!==u&&v.size&&dist(g,v.pos,g.point56)<=3));
   const supported92=siege8&&escape&&risk.length<2&&u.food>=18&&u.morale>=55&&u.size>=u.max*.6&&w.friendly>w.first*.6&&w.friendly>w.hostile*.68&&(g.wall<=35||own.some(v=>v!==u&&v.size&&v.ram53&&dist(g,v.pos,g.point56)<4));
-  const hold8=supported92||relief91||close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
+  const breach93=siege8&&escape&&risk.length===0&&u.food>13&&u.morale>45&&u.size>u.max*.5&&w.friendly>w.first*.50&&w.friendly>w.hostile*.64&&
+   (g.wall<=50||u.det7?.grade>=3||own.some(v=>v!==u&&v.size&&dist(g,v.pos,g.point56)<4));
+  const hold8=breach93||supported92||relief91||close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
+  // A flanking defender on the wall is also a siege objective.
+  if(siege8&&g.wall>0&&escape&&u.size>=u.max*.55&&u.food>=12&&u.morale>=48&&risk.length<=1&&w.friendly>w.first*.54){
+   const target=options(s,1,u).find(p=>[5,6].includes(terrainAt(w,p)));
+   if(target!=null)return [1,target]
+  }
   if(hold8&&options(s,1,u).includes(g.point56))return [1,g.point56];
   if(!hold8&&!g.detail&&u.player&&u.id===g.control&&w.round>2&&escape&&
      (w.round>=3&&w.friendly<w.first*.74&&w.hostile>w.friendly*1.25&&w.hostile/w.second>w.friendly/w.first+.1||u.size<=u.max*.28||u.morale<19||!u.food&&w.friendly<w.hostile*.75||
