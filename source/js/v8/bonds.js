@@ -26,17 +26,17 @@ K.profile=(s,n)=>{
   const p=G.person(s,n);
   return {...p,age:G.npcAge(s,n),cap:Math.max(...G.K.map(x=>p[x])),hist:true,alive:p.alive&&!p.prisoner&&G.year(s)>=p.first}
  }
- if(old)return {...old,age:old.age+Math.floor((T(s)-old.date)/36),place:s.city,bond:90,trust:75};
+ if(old)return {...old,age:old.age+Math.floor((T(s)-old.date)/36),place:s.gov91?.staff[n]?.city||s.city,fid:s.gov91?.staff[n]?.fid||null,cap:100,bond:90,trust:75,...Object.fromEntries(G.K.map((x,i)=>[x,C(old[x]+(t.study?.[i]||0))]))};
  if(!a&&!kid)return null;
  const age=kid?Math.floor((T(s)-kid.born)/36):G.year(s)-a.birth;
  const alive=kid?true:age>=18&&age<=94&&G.year(s)>=a.first&&!!(k?.opened[n]||k?.frequency&&k.frequency!==2&&a.city===s.city);
- const place=t.job?.city||(t.swornIn||k?.pairs[n]===k?.id||kid||t.travel>=T(s)?s.city:a.city);
- return {name:K.name(s,n),age,alive,place,fid:kid?.fid||null,bond:t.bond||0,trust:t.trust||0,personality:(a||kid).persona,trait:a?.trait||kid?.talent,cap:(a||kid).cap,
+ const place=s.gov91?.staff[n]?.city||t.job?.city||(t.swornIn||k?.pairs[n]===k?.id||kid||t.travel>=T(s)?s.city:a.city);
+ return {name:K.name(s,n),age,alive,place,fid:s.gov91?.staff[n]?.fid||kid?.fid||null,bond:t.bond||0,trust:t.trust||0,personality:(a||kid).persona,trait:a?.trait||kid?.talent,cap:(a||kid).cap,
  ...Object.fromEntries(G.K.map((x,i)=>[x,C((a||kid).values[i]+(t.study?.[i]||0))]))}
 };
-K.local=(s,n)=>{const p=K.profile(s,n);return !!(p?.alive&&p.place===s.city&&p.age>=18&&!p.hurt&&(!p.hist||!G.busy(s,n)))};
+K.local=(s,n)=>{const p=K.profile(s,n);return !!(!s.gov91?.staff[n]&&p?.alive&&p.place===s.city&&p.age>=18&&!p.hurt&&(!p.hist||!G.busy(s,n)))};
 K.ready=(s,n)=>{const t=s.kin8?.ties[n];return !!(t?.swornIn&&(!G.people[n]||(!G.house(s,n)||G.house(s,n)===s.fid)&&!G.person(s,n).lord)&&!t.away&&!t.job&&!(t.hurt>T(s))&&K.local(s,n))};
-K.suspended=(s,n)=>!!(s.kin8?.ties[n]?.job||s.kin8?.ties[n]?.hurt>T(s));
+K.suspended=(s,n)=>!!(s.gov91?.staff[n]||s.kin8?.ties[n]?.job||s.kin8?.ties[n]?.hurt>T(s));
 K.mark=(s,n)=>{if(K.people[n])s.kin8.opened[n]=true};
 K.bond=(s,n,b,r,l=0)=>{
  const t=K.tie(s,n);K.mark(s,n);

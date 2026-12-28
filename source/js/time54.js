@@ -48,6 +48,7 @@ function reason(s,plan){
  if(s.realm.order?.urgent)return '긴급 군령 · '+s.realm.order.city;
  if(s.realm.order?.column)return '긴급 소집 · '+s.realm.order.city;
  if(s.realm.order?.story)return '역사 작전 · '+s.realm.order.text;
+ const region=G.Prov.tickStop(s);if(region)return region;
  const hero=G.H.stop(s,true,!!plan);if(hero)return hero;
  if(danger(s))return '건강 위험 · 치료나 휴식 필요';
  const j=s.contract||s.quest;
@@ -119,10 +120,10 @@ G.validBatch55=s=>{
   typeof b.finished==='boolean'&&good(b.stop)&&list(b.news)&&list(b.actions)&&Number.isSafeInteger(b.special)&&
   b.before&&Object.keys(view(s)).every(k=>Number.isFinite(b.before[k]))&&b.exp&&Object.entries(b.exp).every(([k,v])=>G.K.includes(k)&&Number.isFinite(v))
 };
-G.begin55=(s,p)=>allowed(p)?{plan:{...p},start:T(s),before:view(s),exp:{},actions:[],news:[],stop:'',special:0,finished:false}:null;
+G.begin55=(s,p)=>allowed(p)?{plan:{...p},start:T(s),...(s.gov91?.post?{province:G.Prov.snapshot(s)}:{}),before:view(s),exp:{},actions:[],news:[],stop:'',special:0,finished:false}:null;
 G.result55=(s,b)=>{
  const now=view(s),changes=Object.keys(now).filter(k=>now[k]!==b.before[k]).map(k=>[k,b.before[k],now[k]]);
- return {...b,changes,days:10*(T(s)-b.start)}
+ return {...b,changes,city91:G.Prov.diff(s,b),days:10*(T(s)-b.start)}
 };
 G.step55=(s,b,r=Math.random)=>{
  if(!b||b.finished)return false;
@@ -164,6 +165,7 @@ G.step55=(s,b,r=Math.random)=>{
   }
  }
  if(!stop&&G.H.safe(s)){const event=G.Kin.pending(s);if(event?.urgent)stop=event.title}
+ if(!stop)stop=G.Prov.tickStop(s);
  if(stop||s.showCard)b.special++;
  if(!stop&&s.fid!==f)stop='소속 변경';
  if(!stop&&s.rank!==rank)stop='승진';

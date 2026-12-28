@@ -152,6 +152,7 @@ function deploy(s){
  w.hostile=Math.min(s.nations[w.enemy]?.total??12000,Math.max(w.foes,Math.floor((s.nations[w.enemy]?.total||w.friendly*3)*.35)));
 }
 function place(s,n,fid=G.house(s,n)){
+ if(s.gov91?.staff[n])return s.gov91.staff[n].city;
  if(s.kin8?.ties[n]?.job)return s.kin8.ties[n].job.city;
  if(s.npcs[n]?.prisoner||s.war?.officer===n&&fid===s.war.enemy||s.unit.deputy===n&&s.war||s.battle?.name===n||s.retainers.includes(n))return s.city;
  const w=s.realm;

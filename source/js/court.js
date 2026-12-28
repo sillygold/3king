@@ -226,7 +226,7 @@ function orderTick(s,c){
  if(o&&(!G.exists(s,o.fid)||o.fid!==s.fid||o.column&&!q.columns.some(a=>a.uid===o.column)||!['상관',G.ruler(s)].includes(o.issuer)))q.order=null;
  else if(o&&t>(o.stage?o.due:o.startDue)){q.order=null;q.declined=o.column;sanction(s,c)}
  if(!q.order&&!s.war){
-  const a=q.columns.find(a=>a.target&&!a.relief&&a.uid!==q.declined&&[a.fid,a.target].includes(s.fid));
+  const a=q.columns.find(a=>a.target&&!a.relief&&!a.force91&&!a.delegate91&&a.uid!==q.declined&&[a.fid,a.target].includes(s.fid));
   if(a)alertArmy(s,a);else issueOrder(s);
  }
 }

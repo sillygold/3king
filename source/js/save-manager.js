@@ -39,7 +39,7 @@ function checkAdventure(s){
 }
 function validate(s){
  try{
-  if(!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
+  if(!SG.Prov.valid(s)||!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
   if(!record(s)||!str(s.name)||!s.name.trim()||s.name.length>12||!validId(SG.factions,s.fid)||!validId(SG.origins,s.origin)||
     !['army','civil','strategist'].includes(s.path)||!['history','fiction'].includes(s.mode)||!integer(s.start)||!SG.valid4(s)||!SG.valid41(s)||!SG.validRealm(s)||
     !(s.era===s.start||s.era==='chaos'&&s.mode==='fiction'&&s.start===184)||!integer(s.turn)||!integer(s.age,22,15)||!integer(s.rank,SG.ranks(s).length-1)||

@@ -48,7 +48,7 @@ function hub(s){
  <div class="rolltitle"><b>${!o&&!focus&&!w&&s.realm.rest53>G.ticks(s)?'자유 활동 '+(s.realm.rest53-G.ticks(s))*10+'일':focus?'긴급 보고':w?'출정 중':o?o.column?'긴급 소집':'군주 명령':q?'진행 임무':s.contract?'지역 의뢰':'임무 게시판'}</b><span>${focus?G.category(e):w?w.weather:o?((o.stage?o.due:o.startDue)-G.ticks(s))+'순 남음':p?'기한 '+(p.due-G.ticks(s))+'순':s.location}</span></div>
  ${o&&!focus&&!w?G.agenda53(s):''}<div class="letter">${portrait(face||'검객','mug')}<div><small>${esc(face||'전령')} · ${p&&!focus&&!w&&!o?p.place:s.location}</small><h2>${headline}</h2><p>${blurb}</p></div></div>
  <button class="actionseal" data-act="${focus?'incident':w?'army':o?'hall':'quests'}">${focus?'사건 확인':w?'작전 계속':o?o.stage?'명령 수행':'군령 확인':link?link.label:'임무 선택'}　›</button></section>
- ${G.H.ribbon(s)}<div class="quickline">${notice}<button class="dispatch fast54" data-act="time54"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="currentColor"><path d="M2 4l10 8-10 8zm10 0 10 8-10 8z"/></svg><span>시간 진행 · ${G.nowStory54(s)}</span><b>›</b></button></div>
+ ${G.Prov.ribbon(s)}${G.H.ribbon(s)}<div class="quickline">${notice}<button class="dispatch fast54" data-act="time54"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="currentColor"><path d="M2 4l10 8-10 8zm10 0 10 8-10 8z"/></svg><span>시간 진행 · ${G.nowStory54(s)}</span><b>›</b></button></div>
  <div class="freeline"><i></i><b>${s.city} · 공적 ${s.stats.merit} · 신임 ${s.favor}</b><i></i></div>
  <div class="orders">${actions}</div>
  </div>

@@ -56,7 +56,7 @@ K.welcome=(s,name)=>{
 };
 K.stages=['유년기','기초 교육','재능 발견','진로 준비','성인'];
 K.stage=age=>K.stages[[6,12,16,18].filter(x=>age>=x).length];
-K.tutors=s=>['teacher',s.kin8.id,...(K.spouse(s)&&K.profile(s,K.spouse(s))?.alive?[K.spouse(s)]:[]),...K.list(s).filter(n=>K.ready(s,n)),...Object.keys(s.bonds).filter(n=>s.bonds[n]>=80&&K.local(s,n)&&G.person(s,n).trust>=60&&!G.house(s,n))];
+K.tutors=s=>['teacher',s.kin8.id,...(K.spouse(s)&&!s.gov91?.staff[K.spouse(s)]&&K.profile(s,K.spouse(s))?.alive?[K.spouse(s)]:[]),...K.list(s).filter(n=>K.ready(s,n)),...Object.keys(s.bonds).filter(n=>s.bonds[n]>=80&&K.local(s,n)&&G.person(s,n).trust>=60&&!G.house(s,n))];
 K.educate=(s,n,amount)=>{
  const k=s.kin8,a=k.kids[n],p=K.profile(s,n);if(!a||p.age<6||p.age>=18)return;
  const ix=a.focus===6?Math.floor(K.rand(s)*5):a.focus;
@@ -96,6 +96,7 @@ K.familyTick=(s,c)=>{
 K.career=(s,n,i)=>{
  const k=s.kin8,a=k.kids[n],p=K.profile(s,n);
  if(!K.open(s)||!K.childIDs(s).includes(n)||p.age<18||a.career!=='가족'||![0,1,2,3].includes(i))return false;
+ if(s.gov91?.staff[n])return false;
  if(i===1&&!K.join(s,n)||i===2&&(p.pol<60||s.favor<40||!G.ruler(s))||i===3&&p.int<65)return false;
  a.career=['가문 일원','가신','세력 문관','가문 책사'][i];if(i===2)a.fid=s.fid;
  K.note(s,p.name+' · '+a.career,8);return true
@@ -107,6 +108,7 @@ K.heirs=s=>!s?.kin8?.clan||s.war||s.battle||s.trip||s.captive||s.roadEvent||s.ru
 K.inherit=(s,id)=>{
  if(!K.heirs(s).includes(id))return false;
  const b=JSON.parse(JSON.stringify(s)),k=b.kin8,old=k.id,a=k.kids[id],p=K.profile(b,id);
+ if(b.gov91)G.Prov.remove(b,"계승");
  k.elders[old]={name:b.name,age:G.age(b),alive:!b.end,date:T(b),look:b.look,...Object.fromEntries(G.K.map(x=>[x,b.stats[x]])),personality:b.talent,trait:b.traits.join(' '),legacy:{office:b.hero60.office,bonds:b.bonds,merit:b.stats.merit,badges:b.hero60.badges}};
  if(k.ties[id]?.swornIn){K.leave(b,id);k.counts.left--}
  for(const [n,t] of Object.entries(k.ties)){

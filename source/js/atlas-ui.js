@@ -18,6 +18,14 @@ G.atlasPanel=({get,dialog,select,back})=>{
   if(mode==='군주')for(const id of new Set(towns.map(x=>s.land[x].owner)))if(id)mark(G.home(s,id),G.ruler(s,G.factions[id])||'권한 대행');
   if(mode==='임무')[s.contract,s.quest,s.realm.order].forEach(o=>{if(o)mark(o.city,'목표')});
   if(mode==='군사')for(const a of s.realm.columns)mark(a.to,a.mode);
+  if(s.gov91?.post){
+   for(const a of s.gov91.transit)mark(a.to,a.force?'군단 이동':'지원 중');
+   for(const t of G.Prov.domain(s)){
+    if(G.Prov.danger(s,t).length)mark(t,'방어 요청');
+    else if(mode==='영토')mark(t,s.gov91.post.level<3?'담당':'관할');
+    else if(mode==='군사'&&s.gov91.forces.some(a=>a.city===t&&!a.trip&&!a.column))mark(t,'군단 주둔')
+   }
+  }
   const relief=towns.map((k,i)=>{const c=C[k];return /산지|관문/.test(c.terrain)?`<path transform="translate(${c.x-37},${c.y-29})" d="M-20 22L-9 7L-5 13L4 -4L16 15L25 6L35 21M-3 11L3 5L7 10" stroke="#534b32" fill="#6d7646" opacity=".36"/>`:''}).join('');
   const svg=`<svg viewBox="0 0 1040 930" width="${1040*zoom}" height="${930*zoom}" xmlns="http://www.w3.org/2000/svg">
   <path d="M0 0H1040V130L982 161L831 201L920 242L841 287L884 400L990 530L1010 648L949 740L765 865L508 870L438 930H0Z" fill="#e1e8b5"/>
@@ -42,7 +50,7 @@ G.atlasPanel=({get,dialog,select,back})=>{
   const limit=G.site52(s.card)===n?3*(event.date*12+event.at+event.window-G.time(s))-s.phase:null;
   const deadline=G.depart52(s,n)?'<p class="note">현장까지 '+(q?.time||0)+'순 · 사건 마감까지 '+limit+'순'+(q?.time>=limit?' · 도착 전 마감':'')+'</p>':task?'<p class="note">임무 기한 · '+(task.due-G.ticks(s))+'순 남음'+(q?.time>=task.due-G.ticks(s)?' · 기한 부족':'')+'</p>':'';
   const destination=towns.slice().sort((a,b)=>a.localeCompare(b,'ko'));
-  const known=scouted(s,n);const info=`<div class="info52"><p>${f?btn('atlasClan:'+land.owner,f.name):'자치 마을'} · 군주 ${f?person(G.ruler(s,f)):'없음'} · 태수 ${person(land.governor)}<br>${G.atWar(s,n)?'교전 중':'평시'} · ${C[n].region} · ${C[n].terrain} · 주둔 ${known?land.garrison.toLocaleString()+'명':'미확인'}<br>위험 ${G.roadRisk(s,n)}% · 비단 ${G.price({...s,city:n,location:C[n].region},'비단')}냥</p>
+  const known=scouted(s,n);const info=`<div class="info52"><p>${f?btn('atlasClan:'+land.owner,f.name):'자치 마을'} · 군주 ${f?person(G.ruler(s,f)):'없음'} · 태수 ${G.Prov.domain(s).includes(n)?G.escape(G.Prov.governor(s,n)||"공석")+btn("p9:home:"+n,"도시 운영"):person(land.governor)}<br>${G.atWar(s,n)?'교전 중':'평시'} · ${C[n].region} · ${C[n].terrain} · 주둔 ${known?land.garrison.toLocaleString()+'명':'미확인'}<br>위험 ${G.roadRisk(s,n)}% · 비단 ${G.price({...s,city:n,location:C[n].region},'비단')}냥</p>
    <p>인구 ${land.pop.toLocaleString()} · ${known?`예비 ${land.levy}<br>자금 ${land.money} · 군량 ${land.rice} · 성벽 ${land.wall}`:'군사·금고 정보 미확인'}<br>농업 ${land.farm} · 상업 ${land.shop} · 치안 ${land.order} · 민심 ${land.heart}</p>
    ${s.realm.columns.filter(a=>a.from===n||a.to===n).map(a=>btn('column:'+a.uid,G.factions[a.fid].name+' → '+a.to+' · '+a.mode)).join('')}
    <p>상세 경로 · ${q?.path?.join(' → ')||'없음'}</p><p>연결 거점 · ${C[n].links.map(x=>btn('map:'+x,x)).join('')}</p><h3>이곳의 인물 ${members.length}명</h3>${members.map(person).join('')||'현재 활동 인물 없음'}</div>`;

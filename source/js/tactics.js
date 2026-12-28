@@ -333,7 +333,10 @@ function plan(s,u,style='균형'){
   // At Xiapi and Yijing a viable siege thrust can still open the way. Never override a rout.
   const siege8=['h_lu','h_zan'].includes(w.id)&&!w.defending;
   const close8=siege8&&(g.wall<=40||dist(g,u.pos,g.point56)<=2||own.some(v=>v!==u&&v.ram53&&v.size&&dist(g,v.pos,u.pos)<=3));
-  const hold8=close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
+  const relief91=siege8&&escape&&risk.length===0&&w.friendly>=w.first*.56&&
+    u.size>=u.max*.63&&u.food>=18&&u.morale>=56&&w.round<=6&&
+    (close8||own.some(v=>v!==u&&v.size&&dist(g,v.pos,g.point56)<=3));
+  const hold8=relief91||close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
   if(hold8&&options(s,1,u).includes(g.point56))return [1,g.point56];
   if(!hold8&&!g.detail&&u.player&&u.id===g.control&&w.round>2&&escape&&
      (w.round>=3&&w.friendly<w.first*.74&&w.hostile>w.friendly*1.25&&w.hostile/w.second>w.friendly/w.first+.1||u.size<=u.max*.28||u.morale<19||!u.food&&w.friendly<w.hostile*.75||

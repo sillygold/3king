@@ -68,6 +68,7 @@ function ruler(s,f=F[s.fid]){
 }
 function transfer(s,id,notes,reason='귀순'){
  if(!exists(s,id)||id===s.fid)return false;
+ if(s.gov91?.post)G.Prov.remove(s,"소속 변경");
  const next=F[id],old=F[s.fid],p=s.stats;
  if(s.hero60){for(const k of ['office','invite','plan','delegate','review','pending','meetNow','invited','recommend','visit','vanguard','cover'])delete s.hero60[k]}
  if(reason!=='계승'){
