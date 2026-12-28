@@ -1,0 +1,10 @@
+PASS check
+PASS events
+PASS economy
+PASS paired
+PASS auto
+PASS world
+PASS export
+PASS 960
+PASS browser.cjs, V08 slot, offline Chromium, appointment, policy, construction, corps, recommended officers, reload
+PASS mobile.cjs, 9 x 17, offline Chromium

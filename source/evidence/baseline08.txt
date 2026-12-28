@@ -1,0 +1,16 @@
+PASS core
+PASS before5
+PASS contracts53
+PASS v7-check
+PASS v7-conservation
+PASS v7-field-rules
+PASS v8-events
+PASS auto190
+PASS v8-check
+PASS v8-long
+PASS auto194
+PASS household
+PASS battle
+PASS objectives
+PASS youth
+PASS danger
