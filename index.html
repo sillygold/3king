@@ -141,6 +141,54 @@ dialog:has(.v7) .dialog-foot .btn{min-width:44px;min-height:44px}
 #modal.boardDialog .target61 button.btn{flex:0 0 auto;min-height:44px!important;height:44px;min-width:44px}
 @media(max-height:640px){.v7{gap:7px}.v7 .banner7 small{display:none}}
 </style>
+<style>/* The register uses the existing paper dialog and the camp's button scale. */
+.v7.kin8{--pine:#164944;--cinnabar:#943b24;gap:10px;line-height:1.48;word-break:keep-all;overflow-wrap:anywhere}
+.kin8>*{min-width:0}
+.kin8 .mast8{display:flex;align-items:center;gap:13px;padding:13px 16px;background:linear-gradient(105deg,#123835 0%,#1d514d 65%,#356058);color:#fff7df;position:relative;overflow:hidden;border-radius:7px;isolation:isolate;border-bottom:3px solid #c59856}
+.kin8 .mast8>svg{position:absolute;bottom:0;right:-8px;width:165px;opacity:.32;z-index:-1}
+.kin8 .mast8 strong{font:700 22px/1.45 serif;letter-spacing:.01em}
+.kin8 .mast8 small{color:#fcd993;font-size:13px;font-weight:600}
+.kin8 .mast8 span{font-size:14px}
+.kin8 .stamp8{font:700 30px/1 serif;color:#ffe6b3;background:#983c25;display:grid;place-items:center;flex:0 0 51px;height:54px;border:3px double #ffd495;border-radius:4px;transform:rotate(-4deg)}
+.kin8 .portrait{flex:0 0 55px!important;width:55px!important;height:64px!important;margin:0;overflow:hidden}
+.kin8 .portrait svg{width:100%;height:100%}
+.kin8 .mast8 .portrait{flex-basis:75px!important;width:75px!important;height:88px!important}
+.kin8 .list8,.kin8 .grid8,.kin8 .tabs8,.kin8 .pane8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.kin8 .tabs8{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.kin8 .list8,.kin8 .pane8{grid-template-columns:minmax(0,1fr)}
+.kin8 .cell8{display:flex;gap:9px;align-items:center;border-bottom:1px solid #cdbd98;padding:6px 0 9px}
+.kin8 .cell8>div{flex:1;min-width:0}
+.kin8 .cell8 strong{font-size:16px;color:var(--pine)}
+.kin8 .cell8 .btn{flex:none}
+.kin8 .btn{line-height:1.35}
+.kin8 em{font-style:normal;color:var(--cinnabar);font-weight:bold}
+.kin8 .strip8{display:flex;justify-content:space-around;text-align:center;background:#eae1c6;border-radius:6px;padding:6px 2px;color:#173e3b}
+.kin8 .strip8 b{font-size:18px;display:block}
+.kin8 .brief8{background:#fff9e7;border-left:3px solid #a04725;padding:10px 12px;line-height:1.65}
+.kin8 details{border-bottom:1px solid #d5c59f}
+.kin8 summary{padding:10px 0;cursor:pointer;min-height:44px;color:var(--pine);font-weight:700}
+.kin8 label{padding:4px 0;font-weight:600}
+.kin8 label select{margin-top:5px}
+.kin8 h3{margin:3px 0;font-size:16px;color:var(--cinnabar)}
+.kin8 .tabs8 .btn{padding:5px}
+.kin8 .photo8{display:flex;justify-content:center;gap:10px;align-items:center;background:#f5ebcc;border-block:1px solid #d7c39b;padding:13px}
+.kin8 .photo8>div{text-align:center}
+.kin8 .photo8 .portrait{display:block!important;width:73px!important;height:86px!important}
+.kin8 .photo8 i{font:700 22px serif;color:#ae4529}
+.kin8 .meter8{height:6px;margin-top:6px;border-radius:8px;background:#d9c9a8;overflow:hidden}
+.kin8 .meter8 i{height:100%;display:block;background:#31746b}
+dialog:has(.kin8) .dialog-foot button,dialog:has(.kin8) .dialog-head button{min-height:44px;min-width:44px}
+@media(min-width:600px){dialog:has(.kin8){width:min(940px,95vw);max-width:95vw}.kin8 .list8,.kin8 .pane8{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;align-items:start}.kin8 .tabs8{grid-template-columns:repeat(6,minmax(0,1fr))}.kin8 .pane8>div{display:grid;gap:9px}}
+@media(max-height:620px){.kin8 .mast8{padding:7px 12px}.kin8 .cell8{padding:5px 0}.kin8 .mast8 strong{font-size:19px}.v7.kin8{gap:7px}}
+@media(max-width:599px) and (max-height:650px){
+ .kin8.team8 .mast8{display:none}
+ .kin8.team8 .cell8{padding:3px 0;gap:7px}
+ .kin8.team8 .portrait{flex-basis:43px!important;width:43px!important;height:50px!important}
+ .kin8.team8 .cell8 small br{display:none}
+ .kin8.team8 .cell8 small{line-height:1.4}
+ .kin8.team8 .list8{gap:2px}
+}
+</style>
 <style>.playing{display:grid;grid-template-rows:auto 1fr auto;background:#17110db8;backdrop-filter:blur(6px);color:#f9e9cb}
 header,.bottom{display:flex;align-items:center;justify-content:space-between;background:#201915ed;box-shadow:0 1px #130d0988}
 header{padding:0 3vw;height:clamp(56px,8.3vh,88px);border-bottom:1px solid #b38c52;position:relative}
@@ -1388,7 +1436,7 @@ globalThis.SG = {
  clamp:(n,min=0,max=100)=>Math.max(min,Math.min(n,max)),
  year:s=>s.start+Math.floor((s.turn+(s.offset||0))/12),
  month:s=>(s.turn+(s.offset||0))%12+1,
- age:s=>s.age+Math.floor(s.turn/12)
+ age:s=>s.kin8?.born!=null?Math.floor((SG.ticks(s)-s.kin8.born)/36):s.age+Math.floor(s.turn/12)
 };
 </script>
 <script>// The end year is the first unavailable January. Strengths are game estimates.
@@ -3087,6 +3135,7 @@ function transfer(s,id,notes,reason='귀순'){
   s.rank=next.free?0:Math.min(s.rank,Math.floor(p.merit/60),2);
   s.favor=0;s.vacancy=true;s.since=s.turn;
   if(s.retainers)s.retainers=s.retainers.filter(n=>{
+   if(s.kin8?.ties[n]?.swornIn)return !G.house(s,n)||G.house(s,n)===id;
    if(!alive(s,n)||s.npcs[n]?.prisoner||(s.npcs[n]?.trust||0)<40)return false;
    G.patch(s,n).fid=next.free?null:id;notes.push(n+' 동행');return true;
   });
@@ -3773,7 +3822,7 @@ function staffTick(s,ctx,r){
   const p=person(s,n),a=patch(s,n);
   if(s.retainers.includes(n)&&p.trust>=45&&p.sat>20)a.loyalty=clamp(p.loyalty+2);
   if(p.sat<35&&r()<.3)a.loyalty=clamp(p.loyalty-10);
-  if((p.loyalty<35||p.sat<12)&&r()<.15+p.ambition/500){
+  if(!(s.kin8?.ties[n]?.loyal>=80)&&(p.loyalty<35||p.sat<12)&&r()<.15+p.ambition/500){
    const to=pick(G.active(s).filter(f=>f.id!==s.fid),r);
    a.fid=to?.id||null;s.retainers=s.retainers.filter(k=>k!==n);a.trust=-20;a.rival=60;s.staff=s.staff.filter(m=>m!==n);
    if(p.ambition>70){ctx.notes.push(n+'의 반란');s.stats.merit=Math.max(0,s.stats.merit-15)}
@@ -3814,7 +3863,7 @@ function issue(s,a){
  if(['rest','treat'].includes(k)&&s.war?.stage===4)return '교전 중에는 철수 후 회복하세요.';
  if(n&&G.people[n]&&G.busy(s,n))return G.busy(s,n);
  if(n&&G.people[n]&&G.place(s,n)!==s.city)return '같은 도시에서 가능합니다';
- if(k==='retainer')return !G.alive(s,n)||G.house(s,n)!==s.fid||!s.staff.includes(n)||s.retainers.includes(n)||s.bonds[n]<30?'직속 부하 · 친밀도 30 필요':'';
+ if(k==='retainer')return G.Kin.refusal(s,n)||(!G.alive(s,n)||G.house(s,n)!==s.fid||!s.staff.includes(n)||s.retainers.includes(n)||s.bonds[n]<30?'직속 부하 · 친밀도 30 필요':'');
  if(train[k]&&s.stats[k]>=100)return '최고 단계입니다';
  if(train[k]||['rest','treat','work','finance','search'].includes(k))return '';
  if(k==='career')return canCareer(s,a.to);
@@ -3824,6 +3873,7 @@ function issue(s,a){
  if(k==='freeCaptive')return '포로 처리에서 상관에게 보고하세요';
  if(k==='freeCaptive'&&!p.prisoner)return '포로가 아닙니다';
  if(k==='mentor')return G.teacherIssue(s,p)||(!G.fields52(s,p).includes(a.field)?'수련 분야를 선택하세요':'');
+ if(k==='oath'&&!G.Kin.oathOK(s,n))return '성인 · 신뢰와 동의 · 최대 다섯 명';
  if(k==='oath'&&p.str>=90&&s.stats.fame<60&&!s.count.giant)return '명장과의 결의는 명성 60 또는 명장 상대 1승 필요';
  if(k==='oath'&&(p.bond<75||p.trust<45||p.oath))return '친밀도 75 · 신뢰 45 필요';
  if(k==='pupil'&&(p.teacher||p.pupil||p.bond<42||Math.max(...G.K.map(x=>s.stats[x]-p[x]))<15))return '친구이며 한 분야에서 15 이상 앞서야 합니다';
@@ -3865,7 +3915,7 @@ function direct(s,a,r=Math.random){
  }else{
   s.practice={};
   switch(k){
-  case 'retainer':s.retainers.push(n);G.bond(s,n,8,10);c.notes.push('개인 가신 · '+n);break;
+  case 'retainer':G.Kin.join(s,n);G.bond(s,n,8,10);c.notes.push('개인 가신 · '+n);break;
   case 'rest':{
    const severe=Object.keys(s.conditions).some(x=>['중상','전염병','만성질환'].includes(x));
    if(s.streak>=3&&!a.second55)c.ticks=2;
@@ -3908,7 +3958,7 @@ function direct(s,a,r=Math.random){
    c.notes.push(n+' 문하 · '+t.lessons+'회');
    if(t.lessons>=8)G.addTrait(s,G.mentorTrait[field],c.notes);break;
   }
-  case 'oath':G.patch(s,n).oath=true;s.count.oaths++;if(n==='여포')s.flags.lubu=true;c.fx.fame=5;break;
+  case 'oath':G.Kin.swear(s,n);if(n==='여포')s.flags.lubu=true;c.fx.fame=5;break;
   case 'pupil':G.patch(s,n).pupil=true;s.count.pupils++;c.fx.fame=4;break;
   case 'consult':c.fx.hp=17;c.fx.stress=-13;G.bond(s,n,3,2);G.cure(s,1);s.medicine++;break;
   case 'heal':c.fx.hp=32;c.fx.stress=-6;G.cure(s,6);s.medicine++;G.bond(s,n,3,3);break;
@@ -4371,7 +4421,7 @@ function complete(s,c,r=Math.random){
   const rollover=!s.phase;
   if(rollover){s.turn++;months++}
   if(s.war?.ordered)for(const j of [s.quest,s.contract])if(j)j.due++;
-  G.tickRealm(s,c);
+  G.tickRealm(s,c);if(s.kin8)G.Kin.tick(s,c);
   if(rollover)G.payroll(s,c);
   if(rollover&&!c.cause&&p.hp>0)G.healthTick(s,c,r);
   if(rollover&&G.age(s)===32&&G.month(s)===1&&s.talent==='대기만성')G.addTrait(s,'늦게 핀 꽃',notes);
@@ -4403,7 +4453,7 @@ function complete(s,c,r=Math.random){
   s.card=draw(s,r,!c.card);
   s.showCard=G.required(s)||!!G.catalog54[s.card]||(!s.war&&(G.current(s).group==='돌발'||G.current(s).group==='특수')&&r()<.48);
  }
- G.H.after(s,c,ticks);G.L.after(s,c,ticks);return log;
+ G.H.after(s,c,ticks);G.L.after(s,c,ticks);G.Kin.after(s,c,ticks);return log;
 }
 function duration(e,o){
  if(o.months>1)return o.months*3;
@@ -4462,7 +4512,7 @@ function apply(s,index,target,r=Math.random,token){
  if(a==='assassin'&&win){G.patch(s,'동탁').dead=true;if(!s.lost.includes('dong'))s.lost.push('dong')}
  if(a==='spar'&&great)flag(s,'duelist');
  if(a==='lubu'||a==='kin'){
-  const x=G.patch(s,n);if(!x.oath){x.oath=true;s.count.oaths++}
+  const x=G.patch(s,n);if(!x.oath&&G.Kin.oathOK(s,n))G.Kin.swear(s,n);else if(!x.oath)c.notes.push('결의 대신 우정을 이어갑니다.')
   if(n==='여포')flag(s,'lubu');
  }
  if(['clinic','charity'].includes(a)){c.ticks=a==='clinic'?2:3;G.cure(s,8);s.medicine++;notes.push('진료 완료')}
@@ -4583,7 +4633,7 @@ function stock(s,r){
 }
 function add(s,n){
  if(heirlooms[n]){if(s.owners[n]==='나')return false;s.owners[n]='나'}
- s.pack[n]=(s.pack[n]||0)+1;G.L.record(s,n);
+ s.pack[n]=(s.pack[n]||0)+1;G.L.record(s,n);G.Kin.addItem(s,n);
  if(s.acquired){s.acquired[n]=++s.serial}
  return true;
 }
@@ -4641,13 +4691,13 @@ function deal(s,op,n){
   if(s.market[k]?.turn!==s.turn)s.market[k]={turn:s.turn,sold:0};
   s.market[k].sold++;s.stats.gold-=cost;add(s,n);s.sources[n]=G.date(s)+' · '+s.city+' 시장';return true;
  }
- if(!owned)return false;
+ if(!owned||a&&!G.Kin.available(s,n))return false;
  if(op==='wear'&&a){if(s.equip[a.t]===n)delete s.equip[a.t];else s.equip[a.t]=n;return true}
  if(op!=='sell'||a?.custom||s.forge7?.fav[n]||heirlooms[n]||s.locks[n]||a&&s.equip[a.t]===n)return false;
  s.stats.gold=clamp(s.stats.gold+price(s,n,true),0,999999999);
  const key=s.city+'_'+n;if(!s.demand)s.demand={};
  if(s.demand[key]?.turn!==s.turn)s.demand[key]={turn:s.turn,qty:0};s.demand[key].qty++;
- if(!--s.pack[n]){delete s.pack[n];if(s.forge7)delete s.forge7.levels[n]}return true;
+ if(!--s.pack[n]){delete s.pack[n];if(s.forge7)delete s.forge7.levels[n]}if(a)G.Kin.sold(s,n);return true;
 }
 function trade(s,op,n){
  if(!deal(s,op,n))return false;
@@ -5033,7 +5083,7 @@ const milestones={
  first:['첫 임무',1,s=>Object.keys(s.done).length],arm:['첫 장비',1,s=>countGrade(s,0)],muscle:['무력 50',50,s=>s.stats.str],duel:['대련 첫 승',1,s=>s.count.duels],friend:['장수와 벗이 되기',1,friends],
  centurion:['백인장',2,s=>G.career(s)==='army'?s.rank:0],troop:['병력 500명',500,s=>s.unit.size],rare:['희귀 이상 장비 세 종류',3,s=>countGrade(s,2)],teacher:['명장에게 배우기',1,s=>s.count.lessons],three:['세 인재 등용',3,s=>s.count.recruits],
  legend:['전설 명품 획득',1,s=>countGrade(s,4)],craft:['직업 숙련 5단계',5,level],war:['첫 출정 승리',1,s=>s.wonWars],war5:['다섯 전역 제패',5,s=>s.wonWars],hero:['영웅 임무',1,s=>Object.keys(s.done).filter(id=>G.quests[id].level>=4).length],
- rescue:['열 번의 의뢰',10,s=>Object.keys(s.done).length],sub:['개인 가신',1,s=>s.retainers.length],student:['기술 수집가',10,s=>Object.keys(s.skills).length],master:['숙련 30',30,s=>Math.max(0,...Object.values(s.skills))],
+ rescue:['열 번의 의뢰',10,s=>Object.keys(s.done).length],sub:['개인 가신',1,s=>s.kin8?G.Kin.list(s).length:s.retainers.length],student:['기술 수집가',10,s=>Object.keys(s.skills).length],master:['숙련 30',30,s=>Math.max(0,...Object.values(s.skills))],
  heal:['명의의 길',20,s=>s.count.patients],traveler:['다섯 번의 탐험',5,s=>s.explored],sages:['설전 10승',10,s=>s.count.debates],heroic:['명장과 세 번 겨루어 승리',3,s=>s.count.giant]
 };
 Object.assign(G.goals,milestones);
@@ -5329,6 +5379,7 @@ function deploy(s){
  w.hostile=Math.min(s.nations[w.enemy]?.total??12000,Math.max(w.foes,Math.floor((s.nations[w.enemy]?.total||w.friendly*3)*.35)));
 }
 function place(s,n,fid=G.house(s,n)){
+ if(s.kin8?.ties[n]?.job)return s.kin8.ties[n].job.city;
  if(s.npcs[n]?.prisoner||s.war?.officer===n&&fid===s.war.enemy||s.unit.deputy===n&&s.war||s.battle?.name===n||s.retainers.includes(n))return s.city;
  const w=s.realm;
  if(w?.npcPrison[n])return w.npcPrison[n].city;
@@ -5753,6 +5804,7 @@ function initRealm(s,r=Math.random,legacy=false){
  if(!s.war)G.issueOrder?.(s,true);
 }
 function busy(s,n){
+ if(s.kin8?.ties[n]?.job)return '가신 임무';
  const w=s.realm;if(!w)return '';
  if(w.npcPrison[n])return '투옥';
  if(w.columns.some(a=>a.leader===n)||s.war?.grid?.units.some(u=>u.leader===n&&u.size>0)||s.war&&(n===s.war.officer||n===s.war.general||n===s.unit.deputy))return '출정 중';
@@ -6326,6 +6378,7 @@ function court(s,arg,r){
   return G.free51(s,G.context(s,'정청','자원 신청'));
  }
  if(!o||o.fid!==s.fid||s.war)return err('현재 집행할 군령이 없습니다.');
+ if(o.delegate8)return err('가신이 수행 중입니다.');
  const [name,,key]=G.L.jobs?.[o.elite7]||jobs61[o.job61]||[duties[o.type][0],null,duties[o.type][1]],city=s.land[o.city],t=s.nations[s.fid];
  const c=G.context(s,name,'명령 수락');
  if(['work','yes'].includes(arg)&&G.plan53(s).slack<0)return err('기한 연장이나 다른 대응을 선택하세요.');
@@ -6380,7 +6433,7 @@ const paths={
  minister:['명재상','정치',75,s=>s.stats.pol,'군령 완수',12,s=>s.realm.ordersWon],
  gracious:['인덕의 장수','친구',5,s=>Object.keys(s.bonds).filter(n=>s.bonds[n]>=40).length,'영입',3,s=>s.count.recruits],
  tycoon:['천하의 거상','재산',1400,s=>s.stats.gold,'상인 활동',25,s=>s.labor.trade||0],
- contender:['난세의 패왕','사병',15,s=>s.guards,'개인 가신',3,s=>s.retainers.length]
+ contender:['난세의 패왕','사병',15,s=>s.guards,'개인 가신',3,s=>s.kin8?G.Kin.list(s).length:s.retainers.length]
 };
 for(const [id,[title,k,t,f,l,u,g]] of Object.entries(paths)){
  G.goals[id]=[title,100,s=>Math.floor(50*Math.min(1,f(s)/t)+50*Math.min(1,g(s)/u)),s=>k+' '+f(s)+'/'+t+' · '+l+' '+g(s)+'/'+u];
@@ -6949,7 +7002,12 @@ function plan(s,u,style='균형'){
  if(style==='생존'&&!u.side){
   const risk=foes.filter(v=>dist(g,u.pos,v.pos)<=(type(v)===2?2:1));
   const escape=own.some(a=>a!==u&&a.size>0&&dist(g,a.pos,u.pos)<=2)||u.pos>=g.n*(g.n-2);
-  if(!g.detail&&u.player&&u.id===g.control&&w.round>2&&escape&&
+  // At Xiapi and Yijing a viable siege thrust can still open the way. Never override a rout.
+  const siege8=['h_lu','h_zan'].includes(w.id)&&!w.defending;
+  const close8=siege8&&(g.wall<=40||dist(g,u.pos,g.point56)<=2||own.some(v=>v!==u&&v.ram53&&v.size&&dist(g,v.pos,u.pos)<=3));
+  const hold8=close8&&(w.id!=='h_zan'||g.wall<=50||u.det7?.grade>=3)&&risk.length<=1&&u.food>=12&&u.morale>=42&&u.size>u.max*(u.det7?.grade>=3?.40:.52)&&w.friendly>w.first*.47;
+  if(hold8&&options(s,1,u).includes(g.point56))return [1,g.point56];
+  if(!hold8&&!g.detail&&u.player&&u.id===g.control&&w.round>2&&escape&&
      (w.round>=3&&w.friendly<w.first*.74&&w.hostile>w.friendly*1.25&&w.hostile/w.second>w.friendly/w.first+.1||u.size<=u.max*.28||u.morale<19||!u.food&&w.friendly<w.hostile*.75||
       w.round>=5&&w.friendly<w.hostile*.58&&w.friendly<w.first*.54&&(!w.defending||!g.wall)))return choose(11);
   const isolated=own.filter(a=>a!==u&&a.size<a.max*.6&&foes.some(v=>dist(g,v.pos,a.pos)<=2)).sort((a,b)=>(a.size/a.max-(a.leader===w.general?.18:0))-(b.size/b.max-(b.leader===w.general?.18:0)))[0];
@@ -7227,7 +7285,7 @@ function settle(s,w,c,r){
   if(w.story==='you54')G.finishNorth54(s,'장기 대치',true);else G.closeStory(s,w.story,'무승부')
  }else if(w.story||G.campaigns[w.id])G.worldResult(s,{story:w.story||w.id,fid:atk.fid,target:def.fid},attackWon,c);
  if(!won&&!w.draw55&&!saveLu&&!s.captive&&w.reason!=='자진 퇴각'){
-  const helper=s.retainers.concat(w.general||[]).find(n=>G.alive(s,n)&&s.bonds[n]>=34);
+  const helper=s.retainers.concat(w.general||[]).find(n=>G.alive(s,n)&&s.bonds[n]>=34&&!G.Kin.suspended(s,n));
   if(helper){c.notes.push(helper+'의 엄호로 탈출');G.bond(s,helper,8,4)}
   else if(r()<.22)G.capture(s,w.enemy,c);
   else if(r()<.37)G.afflict(s,'가벼운부상',c);
@@ -7484,13 +7542,14 @@ const cache=new Map();
 function sd(name,group='',s=G.view,mood=-1){
  const player=name==='검객'&&s,gear=player?s.equip:{},a=player?s.look.slice():look51(name),sp=player?null:specs[name],p=G.people[name];
  const age=player?G.age(s):s&&p?G.npcAge(s,name):name==='황충'||name==='황개'?64:33;
+ const juvenile=player&&s.kin8?.born!=null&&age<18;
  const stage=age<20?0:age<40?1:age<60?2:3;
  const missing=!player&&s&&({관우:'청룡언월도',여포:'방천화극',장비:'장팔사모',제갈량:'백우선'})[name];
  const handed=!!(missing&&s.owners[missing]==='나');
- const key=JSON.stringify([name,stage,a,gear,mood,group,G.low,!!player,handed]);
+ const key=JSON.stringify([name,stage,juvenile&&age<6,juvenile,a,gear,mood,group,G.low,!!player,handed]);
  if(cache.has(key))return cache.get(key);
  let [face,hair,eyes,beard,tone,robe,col,brow,helm,plate,hat,exp]=a;
- const woman=/^(초선|왕이|채염|손상향|축융부인|신헌영|미부인|황월영|손노반|오국태|대교|소교)$|여인|어머니|소녀|아가씨/.test(name);
+ const woman=G.Kin?.women?.has(name)||/^(초선|왕이|채염|손상향|축융부인|신헌영|미부인|황월영|손노반|오국태|대교|소교)$|여인|어머니|소녀|아가씨/.test(name);
  let heavy=player?!!gear[1]&&gear[1]!=='마포옷':p?p.str>=72:/병|무사|장수|무장|장군|위사/.test(name);
  let head=player?'knot':woman?'bloom':heavy?'silver':p&&p.int>=70?'wing':/농|노인|어부/.test(name)?'reed':'band',w=player?weaponId(gear[0]):heavy?1+helm%4:0;
  if(sp){
@@ -7501,6 +7560,7 @@ function sd(name,group='',s=G.view,mood=-1){
  if(handed)w=w===5?6:1;
  if(mood>=0)exp=mood;
  if(player&&heavy){plate=hash(gear[1])%20;head='silver';helm=plate}
+ if(juvenile){beard=0;head=age<6?"twins":age<12?"band":"knot";w=0}
  if(!player&&(woman||stage===0))beard=0;
  if(!player&&!woman&&stage>1&&!beard)beard=3;
  const c=colors[col],d=colors[(col+4+robe%3)%14],sk=skin[tone],hairC=stage===3?'#e1ded0':stage===2?'#615258':name==='손권'?'#92432a':['#352631','#382d3a','#4a2f2c','#27283b'][hair%4];
@@ -7555,6 +7615,7 @@ function sd(name,group='',s=G.view,mood=-1){
  top+=path('M45 29L60 34L65 14L70 34L85 29L65 50Z',trim)+oval(65,37,4,head==='lion'?ink:gem,5,1.5)
  }
  if(woman)top+=at(87,34,[0,72,144,216,288].map(i=>at(0,0,oval(0,-7,5,d,6,1),1,i)).join('')+oval(0,0,4,gold));
+ if(juvenile&&age<6)body='<g transform="translate(13 16) scale(.8)">'+body+"</g>";
  const sword=at(98,106,weapon(w),.87,w===5?18:14)+pair(oval(33,110,6,sk,6,2));
  let html=`<span class="portrait ${group}"><svg viewBox="0 0 130 152" aria-hidden="true" stroke="${ink}" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">${oval(65,142,42,'#59342430',6)}${pair(path('M28 49Q26 83 16 93L42 88L44 48Z',hairC))}${body}${top}${sword}</svg></span>`;
  if(cache.size>=144)cache.delete(cache.keys().next().value);cache.set(key,html);return html
@@ -7875,7 +7936,8 @@ function single(s,plan,left,r){
   else G.court(s,'request',r);
  }
  const o=q.order,d=G.plan53(s);
- if(o&&(groups[k]||d.slack<=0)){
+ if(o?.delegate8&&groups[k])return s.streak>=3&&left<2?err("가신이 군령 수행 중"):rest();
+ if(!o?.delegate8&&o&&(groups[k]||d.slack<=0)){
   if(only||!groups[k]&&a.delegate===false||!(groups[k]||groups.jobs).includes(o.type)||o.story)return err('군주 명령 확인 · '+G.orderName61(o));
   if(!o.stage){const take=G.court(s,'yes',r);if(take.error)return take}
   if(s.city!==o.city){
@@ -7939,7 +8001,7 @@ G.step55=(s,b,r=Math.random)=>{
  for(const [k,v] of Object.entries(log.exp||{}))b.exp[k]=(b.exp[k]||0)+v;
  b.actions.push(log.choice);
  const fresh=(list,point)=>list.slice(0,point?Math.max(0,list.indexOf(point)):list.length);
- b.news.push(...fresh(q.feed,head),...fresh(s.news,bulletin).map(x=>x.date+' · '+(G.byId[x.id]?.tag||'전령')), ...log.notes.filter(v=>/^월 봉록/.test(v)));
+ b.news.push(...fresh(q.feed,head),...fresh(s.news,bulletin).map(x=>x.date+' · '+(G.byId[x.id]?.tag||'전령')), ...log.notes.filter(v=>/^(월 봉록|가신 |가족 |혼인 기념일)|가신 연병|세 · (유년기|기초 교육|재능 발견|진로 준비|성인)/.test(v)));
  if(q.ordersWon>b.before.orders&&log.deltas.some(x=>x.key==='merit'))b.news.push(log.title+' · 공적 갱신');
  if(b.news.length>100)b.news.splice(0,b.news.length-100);
  collect();
@@ -7960,6 +8022,7 @@ G.step55=(s,b,r=Math.random)=>{
    }
   }
  }
+ if(!stop&&G.H.safe(s)){const event=G.Kin.pending(s);if(event?.urgent)stop=event.title}
  if(stop||s.showCard)b.special++;
  if(!stop&&s.fid!==f)stop='소속 변경';
  if(!stop&&s.rank!==rank)stop='승진';
@@ -8498,7 +8561,7 @@ function checkAdventure(s){
 }
 function validate(s){
  try{
-  if(!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
+  if(!SG.Kin.valid(s)||!SG.Kin.checkItems(s)||!SG.L.checkArc(s)||!SG.L.checkCup(s)||!SG.L.checkGear(s)||!SG.L.valid(s)||!SG.valid51(s)||!SG.validBatch55(s))return false;
   if(!record(s)||!str(s.name)||!s.name.trim()||s.name.length>12||!validId(SG.factions,s.fid)||!validId(SG.origins,s.origin)||
     !['army','civil','strategist'].includes(s.path)||!['history','fiction'].includes(s.mode)||!integer(s.start)||!SG.valid4(s)||!SG.valid41(s)||!SG.validRealm(s)||
     !(s.era===s.start||s.era==='chaos'&&s.mode==='fiction'&&s.start===184)||!integer(s.turn)||!integer(s.age,22,15)||!integer(s.rank,SG.ranks(s).length-1)||
@@ -8626,7 +8689,7 @@ function vault(storage,warning=()=>{}){
    }
    if(data.version===55){data.version=56;data.migrated=data.migrated||55}
    if(data.version===56&&validate(data.state)){SG.H.init(data.state);data.version=60;data.migrated=data.migrated||56}
-   if(data.version===VERSION&&SG.H.valid(data.state)&&integer(data.time,1e14)&&validate(data.state)){SG.H.init(data.state);return data;}
+   if(data.version===VERSION&&SG.H.valid(data.state)&&integer(data.time,1e14)&&validate(data.state)){SG.H.init(data.state);SG.Kin.migrate(data.state);return data;}
   }catch{}
   throw Error('저장 파일이 손상되었거나 지원하지 않는 버전입니다.');
  };
@@ -8664,6 +8727,7 @@ function vault(storage,warning=()=>{}){
   if(storage.getItem(k)!==raw)throw Error('저장 확인 실패');
  }
  function save(i,s){
+  if(s&&s.pack&&s.retainers&&s.npcs&&!s.armory8&&validate(s)){try{SG.Kin.migrate(s)}catch(e){delete s.armory8;warning(e.message);return false}}
   const k=key+'.'+i,data={version:VERSION,time:Date.now(),state:s};
   const raw=JSON.stringify(data);memory.set(k,raw);
   if(!validate(s)||!SG.H.valid(s)){warning('저장 검증 실패');return false}
@@ -9412,6 +9476,7 @@ H.choices=s=>{
  if(!H.safe(s))return [];
  const h=H.init(s),out=[],e=H.pending(s);
  const scene=G.L.pending?.(s);
+ const life8=G.Kin.pending(s);if(life8)out.push(['house8',life8.title,life8.urgent]);
  if(scene)out.push(['story7',scene.title,scene.urgent]);
  if(G.L.cupActive(s))out.push(['cup7','대회 속행 · '+G.L.cups[s.cup7.i],true]);
  if(e)out.push(['scene',e.title,H.important(e)]);
@@ -9565,7 +9630,7 @@ H.ui=(s,raw,dialog,save,outcome)=>{
   const rows=H.choices(s),notes=h.inbox.splice(0);
   if(notes.length){h.readAt=G.ticks(s);delete h.unlock;delete h.legend;save(true)}
   if(!rows.length&&!notes.length)return go('home');
-  return page('영웅 소식',rows.map(([link,name,urgent])=>row(esc(name),urgent?'중요 선택':'선택 대기',link==='story7'||link==='cup7'?b(link==='story7'?'v7:story':'v7:cup','확인','primary'):tab(link,'확인',urgent))).join('')+
+  return page('영웅 소식',rows.map(([link,name,urgent])=>row(esc(name),urgent?'중요 선택':'선택 대기',link==='house8'?b('k8:story','확인','primary'):link==='story7'||link==='cup7'?b(link==='story7'?'v7:story':'v7:cup','확인','primary'):tab(link,'확인',urgent))).join('')+
    notes.map(n=>row(esc(n),'확인한 소식')).join(''),'home')
  }
  if(op==='queued'){
@@ -9848,7 +9913,7 @@ L.earn=(s,u,n,reason,c)=>{
  c.notes.push(u.name+' · '+reason+' +'+n+' EXP')
 };
 L.train=(s,c)=>{
- for(const u of L.sync(s).units)if(u.size)L.earn(s,u,clamp(14-Math.floor((L.types[u.spec]?.req||60)/10)+(s.stats.cmd>=75?4:0)+(L.art?.(s,'교련')?2:0),5,15),'합동 훈련',c)
+ for(const u of L.sync(s).units)if(u.size){u.trained8=T(s);L.earn(s,u,clamp(14-Math.floor((L.types[u.spec]?.req||60)/10)+(s.stats.cmd>=75?4:0)+(L.art?.(s,'교련')?2:0),5,15),'합동 훈련',c)}
 };
 L.manage=(s,op,id,arg,value,r=Math.random)=>{
  const m=L.sync(s),a=m.units,u=a.find(x=>x.id===id),v=a.find(x=>x.id===arg);
@@ -9961,11 +10026,12 @@ L.deploy=s=>{
    v.type=t?G.troops[t.base]:i||u.base!==s.unit.type?u.base:v.type;
    if(t?.id===20)v.ram53=true;
    if(t?.id===9)w.scout=Math.min(100,w.scout+6);
-   v.morale=C(v.morale+(L.art(s,'선무')?10:0)+grade*3+Math.floor(u.trust/10)+(traits.includes(6)?7:0));
-   v.drill=C(v.drill+Math.floor(u.skill/8));
+   v.morale=C(v.morale+(u.spirit||0)+(L.art(s,'선무')?10:0)+grade*3+Math.floor(u.trust/10)+(traits.includes(6)?7:0));
+   v.drill=C(v.drill+(u.exercise||0)+Math.floor(u.skill/8));
    if(role!==1)v.form=[1,0,2,2,5,4,0,5,3,3][role]
   }
  }
+ G.Kin.front(s,w);
 };
 L.type=u=>L.types[u.det7?.spec];
 L.has=(u,i)=>!!u.det7?.traits.includes(i);
@@ -10096,15 +10162,15 @@ L.give=(s,n,c)=>{
  if(!G.items[n]||s.pack[n]||n===custom||!G.receive7(s,n))return false;
  s.sources[n]=G.date(s)+' · '+c.title;s.foundGear++;c.notes.push(G.rarity[G.items[n].grade]+' · '+n);return true
 };
-L.price=(s,n)=>{
+L.price=(s,n,level)=>{
  const a=L.item(s,n),smith=Math.min(5,(s.forge7?.craft||0)+(s.location==='관중'||s.location==='익주'?1:0));
- return Math.max(2,Math.ceil((a.grade+2)*(a.level+1)*(s.stats.gold<60?.7:1)*(1-smith*.08)))
+ return Math.max(2,Math.ceil((a.grade+2)*((level??a.level)+1)*(s.stats.gold<60?.7:1)*(1-smith*.08)))
 };
 L.temper=(s,n,prev)=>{
- if(!G.H.safe(s)||!s.pack[n]||!Object.hasOwn(G.items,n))return false;
+ if(!G.Kin.available(s,n)||!G.H.safe(s)||!s.pack[n]||!Object.hasOwn(G.items,n))return false;
  const a=L.item(s,n),cost=L.price(s,n);
  if(a.level!==prev||prev>=5||s.stats.gold<cost)return false;
- s.stats.gold-=cost;L.work(s).levels[n]=prev+1;s.locks[n]=true;return true
+ s.stats.gold-=cost;L.work(s).levels[n]=prev+1;s.locks[n]=true;G.Kin.capture(s,n);return true
 };
 L.craftable=s=>G.H.safe(s)&&!s.pack[custom]&&Math.max(...G.K.map(k=>s.stats[k]))>=85&&s.stats.fame>=15&&s.stats.merit>=30&&s.stats.gold>=65;
 L.make=(s,c)=>{
@@ -10113,6 +10179,8 @@ L.make=(s,c)=>{
 };
 L.warLoot=(s,w,c)=>{
  if(!w.new7)return;
+ if(w.damage>0)for(const x of G.Kin.inventory(s).list)if(G.Kin.worn(s,x))x.credit++;
+ if(s.kin8)G.Kin.battle(s,w,c);
  if(s.equip[0]===custom&&w.damage>0)L.work(s).fame++;
  if(w.win&&w.heroics>=3){
   const options=L.gearList.filter(n=>!s.pack[n]&&G.items[n].grade<=(w.heroics>=10?4:3));
@@ -10567,12 +10635,12 @@ L.ui=(s,raw,{dialog,save,ask,act,render,outcome,select,toast,sound,$})=>{
    b('types:'+id+':0:'+Math.floor(num/6),'목록')+(u&&u.spec!==num&&L.open(s,t)?b2('do:'+id+':convert:'+num,'전환 · 10일'):''))
  }
  if(op==='detail'&&u){
-  const t=L.types[u.spec],g=L.grade(u);
+  const t=L.types[u.spec],g=L.grade(u),aide=G.Kin.list(s).find(n=>s.kin8.ties[n].unit===u.id&&G.Kin.ready(s,n));
   return page('정예 부대 상세',head(e(u.name),squad(u)+' · '+L.roles[u.role]+' · '+e(u.lead)+' 지휘',L.flag(u,true))+
    row(L.grades[g]+' · '+u.xp+' EXP',g===5?'최고 등급':'다음 등급까지 '+(L.gates[g+1]-u.xp)+' EXP')+
    '<progress max="'+(L.gates[g+1]||800)+'" value="'+u.xp+'"></progress>'+
-   grid(['병력 '+u.size+' / '+(G.cap(s)-z.size+u.size),'신뢰 '+u.trust,'공통 훈련 '+z.drill,'사기 '+z.morale,'숙련 '+u.skill,'무장 '+z.arms].map(n=>'<span>'+n+'</span>').join(''))+
-   row(u.title?e(u.title):'부대 기록',u.wars+'전 '+u.wins+'승 · 전공 '+u.merit+'<br>'+u.traits.map(i=>L.traits[i]).join(' · '))+
+   grid(['병력 '+u.size+' / '+(G.cap(s)-z.size+u.size),'신뢰 '+u.trust,'훈련 '+G.clamp(z.drill+(u.exercise||0)),'사기 '+G.clamp(z.morale+(u.spirit||0)),'숙련 '+u.skill,'무장 '+z.arms].map(n=>'<span>'+n+'</span>').join(''))+
+   row('부상병 '+L.sum(m.wounds.filter(v=>v.id===u.id),'n')+'명 · 공용 보급 '+z.food,'배속 가신 · '+(aide?e(G.Kin.name(s,aide)):'없음'))+row(u.title?e(u.title):'부대 기록',u.wars+'전 '+u.wins+'승 · 전공 '+u.merit+'<br>'+u.traits.map(i=>L.traits[i]).join(' · '))+
    row(t?.text||'기본 병종',t?.source||'특수 병종으로 전환 가능',b('types:'+u.id,'병종 변경'))+
    grid(b('do:'+u.id+':recruit:0',u.size?'신병 충원':'부대 재건')+b('do:'+u.id+':recruit:1','숙련병 · 군비 6'))+
    '<p>충원 10일 · 세력 예비대와 국고 사용</p>'+u.history.slice().reverse().map(e).join('<br>'),back+b2('form:'+u.id,'편성 · 깃발'))
@@ -10625,7 +10693,7 @@ L.ui=(s,raw,{dialog,save,ask,act,render,outcome,select,toast,sound,$})=>{
 (()=>{
 const G=SG,L=G.L;
 L.workUI=(s,{op,arg,value,num,detail,e,b,b2,grid,sel,select,foot,book,back,row,page,head,v,ok,issue,ask,act,sound,save})=>{
- const f=L.work(s),owned=Object.keys(s.pack).filter(n=>G.items[n]);
+ const f=L.work(s),owned=Object.keys(s.pack).filter(n=>G.items[n]&&G.Kin.available(s,n));
  const name=n=>{const a=L.item(s,n);return G.itemIcon(n)+'<span class="g'+a.grade+'">'+e(a.display)+' +'+a.level+'</span>'};
  const info=a=>G.rarity[a.grade]+' · '+G.labels[a.key]+' +'+a.value+(a.sub?'　'+G.labels[a.sub]+' +'+a.extra:'')+'<br>'+(L.powers[a.power]||G.slots[a.t]+' 기본 효과');
  if(op==='shop'){
@@ -10673,10 +10741,1091 @@ L.workUI=(s,{op,arg,value,num,detail,e,b,b2,grid,sel,select,foot,book,back,row,p
   if(op==='fav')f.fav[arg]=!f.fav[arg];
   else if(op==='protect'&&arg!==L.signature)s.locks[arg]=!s.locks[arg];
   else if(op==='up'&&L.temper(s,arg,num))sound('up');else return issue('재산과 강화 단계를 확인하세요.');
-  return ok('item:'+arg,'장비 변경 저장')
+  G.Kin.capture(s,arg);return ok('item:'+arg,'장비 변경 저장')
  }
 };
 })();
+;
+// Legacy pack counts include the entire household. The active copy supplies the legacy gear view.
+(()=>{
+const G=SG,K=G.Kin={},L=G.L;
+K.inventory=s=>{
+ if(s.armory8)return s.armory8;
+ const a=s.armory8={next:0,list:[],pick:{},history:[]};
+ for(const [name,n] of Object.entries(s.pack)){
+  if(!Object.hasOwn(G.items,name))continue;
+  for(let i=0;i<n;i++)K.addItem(s,name,true);
+ }
+ return a
+};
+K.addItem=(s,name,old=false)=>{
+ const a=s.armory8;if(!a||!G.items[name])return;
+ const id=++a.next;
+ a.list.push({id,name,level:old?s.forge7?.levels[name]||0:0,lock:old?!!s.locks[name]:!!G.items[name].custom,
+  fav:old&&!!s.forge7?.fav[name],owner:null,credit:old&&G.items[name].custom?s.forge7?.fame||0:0});
+ if(!a.pick[name])a.pick[name]=id;
+ if(!old)K.project(s,name)
+};
+K.current=(s,n)=>s.armory8?.list.find(x=>x.id===s.armory8.pick[n]&&!x.owner&&x.name===n);
+K.available=(s,n)=>!s.armory8||!!K.current(s,n);
+K.project=(s,n)=>{
+ const a=s.armory8,f=L.work(s);
+ let x=K.current(s,n)||a.list.find(t=>!t.owner&&t.name===n);
+ if(x)a.pick[n]=x.id;else delete a.pick[n];
+ if(x?.level)f.levels[n]=x.level;else delete f.levels[n];
+ f.fav[n]=!!x?.fav;s.locks[n]=!!x?.lock;
+};
+K.capture=(s,n)=>{
+ const x=K.current(s,n);
+ if(x){x.level=s.forge7?.levels[n]||0;x.fav=!!s.forge7?.fav[n];x.lock=!!s.locks[n]}
+};
+K.sold=(s,n)=>{
+ if(!s.armory8)return;
+ const a=s.armory8,x=K.current(s,n);
+ a.list=a.list.filter(i=>i!==x);K.project(s,n)
+};
+K.worn=(s,x)=>!x.owner&&s.equip[G.items[x.name].t]===x.name&&K.current(s,x.name)===x;
+K.gear=(s,op,id,key,confirm=false)=>{
+ const a=K.inventory(s),x=a.list.find(t=>t.id===id);
+ if(!x||!K.open(s))return false;
+ const n=x.name,t=G.items[n].t;
+ if(op==='give'){
+  const p=s.kin8?.ties[key];
+  if(!p?.swornIn||!K.ready(s,key)||K.worn(s,x)||x.owner||G.items[n].custom||a.list.some(y=>y.owner===key&&G.items[y.name].t===t))return false;
+  if((x.lock||x.fav)&&!confirm)return false;
+  x.owner=key;if(!x.given){p.loyal=G.clamp(p.loyal+2);x.given=true}
+ }else if(op==='return'){
+  if(!x.owner||x.owner!==key||!K.ready(s,key))return false;
+  x.owner=null
+ }else if(op==='lock'&&!G.items[n].custom)x.lock=!x.lock;
+ else if(op==='fav')x.fav=!x.fav;
+ else if(op==='temper'){
+  if(key!==x.level||x.level>=5)return false;
+  const price=L.price(s,n,x.level);
+  if(s.stats.gold<price)return false;
+  s.stats.gold-=price;x.level++;x.lock=true
+ }else if(op==='wear'&&!x.owner){
+  if(K.worn(s,x))delete s.equip[t];else{a.pick[n]=id;s.equip[t]=n}
+ }else if(op==='sell'&&!x.owner&&!K.worn(s,x)&&!x.lock&&!x.fav&&!G.heirlooms[n]&&!G.items[n].custom){
+  const active=K.current(s,n);
+  if(!(s.equip[t]===n)){
+   a.pick[n]=id;K.project(s,n);if(!G.trade(s,'sell',n))return false
+  }else{
+   a.list.splice(a.list.indexOf(x),1);s.pack[n]--;s.stats.gold=G.clamp(s.stats.gold+G.price(s,n,true),0,999999999);
+   if(!active)throw Error('착용 기록 불일치')
+  }
+ }else return false;
+ K.project(s,n);a.history.unshift(G.date(s)+' · #'+id+' '+n+' · '+({give:'지급',return:'회수',lock:'잠금 변경',fav:'관심 변경',wear:'착용 변경',sell:'판매',temper:'강화'}[op])+(typeof key==='string'?' · '+K.name(s,key):''));a.history.length=Math.min(a.history.length,80);
+ return true
+};
+K.returnAll=(s,key)=>{
+ const a=s.armory8;if(!a)return;
+ for(const x of a.list)if(x.owner===key){x.owner=null;K.project(s,x.name);a.history.unshift(G.date(s)+' · #'+x.id+' 자동 회수')}
+ a.history=a.history.slice(0,80)
+};
+K.checkItems=s=>{
+ const a=s.armory8;if(!a)return true;
+ const ids=new Set(),slots=new Set(),count={},available=new Set();
+ if(!Number.isSafeInteger(a.next)||a.next<0||!Array.isArray(a.list)||!Array.isArray(a.history)||!a.history.every(x=>typeof x==='string'))return false;
+ for(const x of a.list){
+  const n=x.name;
+  if(!Object.hasOwn(G.items,n)||!Number.isSafeInteger(x.id)||x.id<1||x.id>a.next||ids.has(x.id)||!Number.isInteger(x.level)||x.level<0||x.level>5||typeof x.lock!=='boolean'||typeof x.fav!=='boolean'||!Number.isSafeInteger(x.credit)||x.credit<0)return false;
+  ids.add(x.id);count[n]=(count[n]||0)+1;
+  if(x.owner!==null){
+   const slot=x.owner+'/'+G.items[n].t;
+   if(!s.kin8?.ties[x.owner]?.swornIn||slots.has(slot)||G.items[n].custom)return false;
+   slots.add(slot)
+  }else available.add(n)
+ }
+ for(const n of new Set([...Object.keys(count),...Object.keys(s.pack)]))if(G.items[n]&&s.pack[n]!==count[n])return false;
+ for(const n of available){
+  const x=K.current(s,n);if(!x||x.level!==(s.forge7?.levels[n]||0)||x.lock!==!!s.locks[n]||x.fav!==!!s.forge7?.fav[n])return false
+ }
+ return Object.keys(a.pick).every(n=>available.has(n))&&Object.values(s.equip).every(n=>available.has(n))
+};
+})();
+
+;
+// Fictional adults. Portrait seeds belong to the local SD renderer.
+(()=>{
+const K=SG.Kin;
+K.fields=['무장','책사','지휘관','문관','인덕','장인'];
+K.people={};
+const rows=`윤설 허창 북문에서 검 한 자루로 역졸들의 퇴로를 열었다
+민강 계 끊어진 다리 아래로 내려가 얼음에 갇힌 기병을 구했다
+곡난 평원 적의 활시위 소리만 듣고 복병의 수를 셌다
+하소 낙양 무예 시합의 상금을 전부 부상병에게 내놓았다
+연교 하비 불탄 객점의 칼자국을 따라 범인을 찾아냈다
+임준 북해 부두를 지키다 왜구의 갈고리를 쳐낸 쌍도객
+추령 성도 등짐을 멘 채 산적과 맞서던 염상 출신
+우형 진양 칼을 버리고 긴 삿대로 도적선을 밀어냈다
+양휘 무위 귀순한 기수의 누명을 벗기려 혼자 사막을 건넜다
+유단 강릉 옛 주인이 남긴 창의 주인을 찾고 있다
+채영 여남 성루의 밧줄을 타고 갇힌 아이들을 업어 날랐다
+심호 업 군영마다 잃어버린 스승의 검법을 묻는다
+명주 진류 조운선을 위장한 적의 횃불 간격을 간파했다
+신겸 장안 패한 장수의 기록만 모아 병법서를 쓰고 있다
+갈미 양양 물새가 낮게 나는 날에 강을 건널 때를 맞힌다
+나윤 오 바둑판에 돌 대신 기병 편제를 놓는다
+육채 허창 장터 곡물 값으로 대군의 이동을 알아냈다
+채석 한중 나무 모형으로 계곡의 낙석을 재현했다
+마온 진창 가짜 군령의 인장에 묻은 흙을 알아보았다
+공언 수춘 역참들의 말발굽 수를 기록해 매복을 찾아냈다
+단우 진류 포로에게 배운 노래로 경계병의 교대를 읽었다
+두현 건업 수채의 물때를 숨겨 둔 대나무 자를 복원했다
+여람 업 창고에 쌓인 짚신의 크기로 허병을 간파했다
+미정 서성 경전을 암송하는 척하며 첩자의 보고를 외웠다
+서금 허창 오합지졸 열 명으로 마을의 순찰망을 만들었다
+한필 남피 서로 말이 통하지 않는 기병대를 깃발로 통솔했다
+풍연 계 후미를 맡아 피란민을 끝까지 보호했다
+황곤 합비 수몰된 진지에서 노를 묶어 뗏목 진형을 세웠다
+진담 성도 좁은 잔도에서 수레를 돌리는 명령을 고안했다
+오산 건녕 짙은 안개 속에 징 소리만으로 진을 바꿨다
+장운 소패 매복에 흩어진 신병을 성 밖 우물에 모았다
+신무 무위 버려진 봉수대를 이어 국경 초소를 세웠다
+주린 북평 기병의 회전 반경에 맞게 장창대를 배치했다
+방택 낙양 창고지기를 훈련해 보급대의 자위군을 만들었다
+서경 낙양 빈 호적을 모아 흩어진 가족을 찾아 주었다
+염기 진류 군량의 습기만큼 세금을 돌려주었다
+두채 신야 돌에 새긴 수위표로 제방 공사를 설득했다
+유송 장사 뱃사공의 밀린 품삯을 관청에서 받아 냈다
+손명 천수 폐광의 목재를 헐어 백성에게 나누었다
+강하연 업 위조 전표에 찍힌 두 가지 도장을 구분했다
+황소운 오 해안의 빈터를 공동 염전으로 바꿨다
+수안 한중 수확을 포기한 밭에 군마를 먹일 풀을 심었다
+정호연 평원 떠도는 유민을 위한 곡식 대여 장부를 만들었다
+박정 하비 길드 간에 엇갈린 저울추의 무게를 통일했다
+고은 허창 패잔병의 편지를 들고 고향 마을을 찾아다닌다
+소윤 북해 원한 깊은 두 어촌의 그물을 함께 고쳤다
+전비 양평 열 개의 다른 방언으로 전사자의 유언을 전했다
+채윤 여강 잔칫날 원수 집안의 아이를 손님으로 초대했다
+명선 강하 큰길에서 길 잃은 노인의 이름을 노래로 알렸다
+금령 회계 수적과 어부가 함께 쓸 포구의 규약을 세웠다
+은강 진양 양 떼를 돌려주고 두 부족의 인질을 데려왔다
+심지 여남 기근에 절의 쌀독을 열도록 승려를 설득했다
+하진경 허창 부러진 창촉을 녹여 수술용 칼을 만들었다
+고묵 장안 숯의 색으로 강철의 뜨거움을 판단한다
+제비연 성도 대나무로 가벼운 마구를 엮는다
+장평하 양양 비에 젖어도 번지지 않는 군용 먹을 만들었다
+임솔 무위 달리는 말 위에서 안장을 고친다
+단청 건업 돛 천에 바닷바람을 읽는 문양을 그린다
+백서 한중 폐허에서 찾은 노의 방아쇠를 복원했다
+허안 업 상처가 덧나지 않는 갑옷 안감을 고안했다`.split('\n');
+rows.forEach((row,i)=>{
+ const [name,city,...text]=row.split(' '),field=[12,24,34,44,52,60].findIndex(x=>i<x);
+ const first=184+(i%4)*4+Math.floor(i/12)*2,tier=i%13===0?4:i%9===0?3:i%3;
+ const values=SG.K.map((_,j)=>j===(field===5?i%5:field)?65+tier*6+i%6:32+(i*13+j*17+i*j)%34);
+ K.people['p'+i]={name,city,first,birth:first-18-i%12,field,tier,sex:i%2?'남':'여',values,cap:Math.min(100,Math.max(...values)+7+i%5),
+ persona:['온화','침착','호방','신중','강직','야심','소탈'][i%7],value:['인의','용기','약속','학문','공명'][i%5],trait:['식견','인내','재치','강단','통찰','솔선','신의','기민','관찰'][i%9],
+ prefers:['무술','병법','진법','치수','교섭','세공'][field],friend:'p'+(i^1),story:text.join(' '),look:SG.look51(name)}
+});
+K.women=new Set(Object.values(K.people).filter(x=>x.sex==='여').map(x=>x.name));
+})();
+
+;
+(()=>{
+const K=SG.Kin;
+K.groups=['인재 방문','가신 성장','신뢰','우정','만남','배우자','자녀','저택','세력'];
+// Each row is a dilemma with two explicit actions. Effects are interpreted in journal.js.
+K.scenes=`장마에 끊긴 역로|나루 안내를 청한다:교정|길손에게 방을 내준다:심친
+이름을 지운 추천장|필적을 함께 감정한다:지신|익명을 존중한다:친민
+새벽의 빈 연무장|창법을 겨룬다:무친|부대 동작을 시연한다:통신
+북문에 놓인 북|군호를 새로 짠다:통지|아이들에게 돌려준다:민친
+지도를 거꾸로 든 길손|산등성이를 짚어 본다:정지|마을 길을 안내한다:교친
+부서진 저울|상단과 중재한다:교돈|증거를 관청에 보낸다:정공
+흩어진 무기 장부|재고를 함께 센다:정신|감독관에게 이의를 전한다:공민
+무명객의 묘수|포석을 검토한다:지친|사관에게 소개한다:명신
+짐꾼의 방진|공터에서 진을 시험한다:통기|객점의 일자리를 잇는다:친돈
+낯선 고장의 억양|통역을 청한다:교신|옛 노래를 배운다:심친
+부상병을 업은 나그네|상처를 살핀다:약친|수레를 마련한다:민신
+물 위에 띄운 등불|배를 찾아 나선다:무정|신호를 읽어 준다:지교
+초소에 도착한 목패|암구호를 대조한다:정지|길을 열어 준다:친심
+긴 칼 대신 삽|해자를 함께 판다:무민|방어선을 의논한다:통신
+신병의 고향 선배|군영 사정을 들려준다:교친|이력서를 다듬는다:정명
+시장에서 만난 산사람|약초를 감별한다:약지|고갯길을 확인한다:정신
+수수께끼의 경고문|먹 자국을 따라간다:지정|소문부터 가라앉힌다:민교
+경비대가 막은 마차|직접 마부를 보증한다:신명|수레를 함께 조사한다:정친
+비바람 속의 활시위|마른 시위를 건넨다:무신|바람 읽는 법을 묻는다:지친
+낡은 배의 주인|운송로를 계약한다:돈정|뱃사람을 소개받는다:교명
+첫 야간 순찰|선두를 맡긴다:용충|함께 야영한다:신심
+독자적인 군량 산법|계산을 시험한다:행공|계산법을 가르치게 한다:책명
+도주하는 말|고삐 잡기를 맡긴다:용공|울타리를 닫는다:장민
+화살 없는 사격장|목궁 자세를 교정한다:용신|거리를 재게 한다:책정
+병사들의 합창|선창을 부탁한다:덕기|새 행진을 맞춘다:장충
+포로의 편지|글을 대신 쓰게 한다:덕민|통역 기록을 남긴다:행신
+숲길의 표식|암호를 풀게 한다:책공|표지판을 옮긴다:장정
+부러진 수레 축|수리를 주도하게 한다:행돈|병사들을 모아 옮긴다:장기
+비어 버린 의무소|치료를 돕는다:약덕|대피 순서를 맡긴다:장신
+가신의 첫 강의|전술 토론을 연다:책친|병법을 문서로 남긴다:행가
+길 잃은 정찰대|횃불을 든다:용기|발자국을 추적한다:책정
+시장 질서 회복|가격표를 공시한다:행민|상인 대표를 불러 모은다:덕공
+도장 앞 도전자|합을 맞춰 본다:용무|심판을 맡긴다:신덕
+비밀 보고서 초안|장단점을 첨삭한다:책신|이름을 함께 올린다:충공
+귀환 행렬의 기수|깃발을 맡긴다:장가|시민을 맞이하게 한다:덕명
+빼앗긴 공훈|공적을 돌려준다:충신|상관의 뜻을 따른다:공섭
+가신의 휴가 청원|고향에 다녀오게 한다:충심|약조를 깨고 남긴다:돈섭
+모진 소문|공개적으로 변호한다:명충|둘이서 사실을 가린다:신책
+약속한 상금|몫을 떼어 둔다:충친|장부에서 지운다:돈섭
+남몰래 생긴 빚|중재인을 부른다:교충|일을 나눠 맡는다:행신
+상처 난 명패|새 이름을 새긴다:가충|낡은 것을 직접 고친다:친신
+불편한 직언|반대를 수용한다:신충|회의에서 내보낸다:공섭
+영문 앞의 침묵|과오를 함께 감당한다:충덕|책임을 떠넘긴다:명섭
+빈 숙소의 등불|사정을 듣는다:친심|근무표를 조정한다:충행
+몰래 맡겨 둔 봉서|봉인한 채 전한다:신충|전령에게 사정을 묻는다:책교
+친구의 찻잔|오랜 오해를 푼다:친신|가문 이야기를 전한다:가교
+나룻배의 마지막 자리|양보한다:신명|강을 함께 건넌다:무친
+귀향길의 갈림목|호위한다:무신|안전한 역로를 찾는다:정지
+주막에서의 논쟁|중재한다:교민|벗의 논리를 보탠다:지친
+고장 난 비파|연주자를 모은다:명교|나무를 깎아 고친다:심친
+먼 전선의 안부|정찰 기록을 보여준다:정신|가족 편지를 건넨다:친가
+초소에서 나눈 죽|부상자를 살핀다:약민|야경을 대신한다:신기
+옛 스승의 목간|병법을 주석한다:지신|문하생을 불러 모은다:명친
+산길에서 만난 맹수|창으로 몰아낸다:무기|발길을 돌린다:심신
+오래된 술빚|장부를 대조한다:정돈|웃으며 옛일을 회상한다:친심
+고향 사람의 탄원|상서를 고쳐 준다:정신|백성의 말을 듣는다:민교
+서로의 검집|단점을 지적한다:무신|합동 검무를 선보인다:명친
+동문들의 연회|뛰어난 후배를 소개한다:교공|사라진 동문을 찾는다:정친
+허술한 보초 교대|빈틈을 알려준다:통신|밤새 자리를 지킨다:기친
+기념일의 약속|기록을 남긴다:가신|나무를 심는다:민심
+빗속의 우산|처마 아래서 기다린다:친심|안전한 골목으로 이끈다:신정
+등불 축제|서로의 소원을 묻는다:친교|떨어진 등을 다시 단다:신민
+잃어버린 향낭|발자국을 따라 찾는다:정신|새 문양을 그려 준다:친지
+첫 초대장|정중한 답장을 쓴다:교신|직접 꽃을 꺾어 간다:심친
+봄날의 연|끊긴 줄을 잇는다:친민|바람의 방향을 읽는다:지심
+갈대밭의 시회|시 한 수를 보탠다:명친|조용히 낭송을 듣는다:심신
+뜨거운 찻물|찻잎을 나눈다:친약|찻집 노인을 돕는다:민교
+혼서의 초안|서로의 일을 존중하자고 쓴다:신교|함께 살 곳을 의논한다:친가
+무너진 담장 사이|이웃을 모아 고친다:민신|공사를 설계한다:정지
+고향의 노랫말|뜻을 배우고 따라 한다:친명|사연을 적어 둔다:가신
+두 개의 목걸이|마음에 든 색을 묻는다:교친|서로 문양을 새긴다:신가
+늦은 밤의 책방|책을 골라 권한다:지친|동행을 자청한다:무신
+강가의 연꽃|배를 저어 간다:무심|작은 그림을 그린다:친신
+상단이 떠난 거리|흩어진 물품을 정리한다:정민|상인의 소식을 전한다:돈교
+서로 다른 꿈|미래의 진로를 응원한다:신명|공동의 목표를 찾는다:친통
+귀환한 날의 저녁|둘이 식사한다:심친|전우들을 초대한다:기명
+배우자의 장부|공동 금고를 만든다:금신|지출을 조사한다:정돈
+문중의 초청|배우자를 대표로 보낸다:교가|함께 찾아간다:친명
+담 너머의 소문|사실을 따져 본다:정지|이웃에게 손을 내민다:민신
+가족의 피난 연습|집결지를 정한다:통정|비상 약을 챙긴다:약친
+안뜰의 편지함|가족의 말을 듣는다:친신|답장을 함께 쓴다:교가
+묵은 곡식|마을에 나눈다:민명|종자로 바꾼다:금정
+배우자의 옛 직장|복귀를 응원한다:신금|기술을 배운다:지친
+가문 행사 접대|손님 맞이를 나눈다:교심|공훈을 소개한다:가명
+작은 서재의 등불|군략을 검토한다:지통|시를 돌려 읽는다:친심
+처음 잡은 붓|가족 이름을 쓴다:학친|창밖 산을 그린다:창심
+작은 목검|기본 자세를 익힌다:검신|호신 원칙을 논한다:학친
+모래밭 진법|진형을 짜 본다:진지|협동 놀이를 한다:화친
+길고양이의 상처|치료법을 익힌다:화약|관찰일지를 쓴다:학신
+장터에서 낸 셈|거스름돈을 센다:셈친|가격 흥정을 본다:화교
+종이배 실험|물길을 그린다:학정|노를 맞춰 젓는다:진심
+친구와의 다툼|화해를 권한다:화신|서로의 말을 적는다:셈친
+낡은 연대기|사료를 대조한다:학가|영웅을 연기한다:창명
+그림자 놀이|대사를 맡긴다:화친|무대 배치를 맡긴다:진신
+새로 지은 정자|치수를 재게 한다:셈지|나무를 다듬는다:검심
+정원의 달리기|자세를 지도한다:검친|팀을 나눈다:진기
+아이가 쓴 탄원서|논지를 다듬는다:학교|사례를 조사한다:셈민
+두 권의 교본|지리서를 펴 준다:학정|활쏘기 예절을 배운다:검신
+스승 없는 하루|스스로 과목을 고른다:창신|동생뻘 이웃을 돕는다:화민
+진로 발표회|입장을 설명하게 한다:화명|가계 예산을 짠다:셈금
+문장에 담긴 뜻|전통을 기록한다:가명|동네 화공을 부른다:금교
+새로 난 샛문|출입 기록을 둔다:정가|이웃에게 열어 둔다:민심
+서까래 속 장부|가문 재산을 회수한다:금돈|기록을 공개한다:가민
+정원에 든 새|둥지를 보호한다:심민|그림으로 남긴다:가친
+말을 보러 온 상인|혈통 기록을 보인다:명금|마구를 고친다:기돈
+종가의 옛 족자|가주 이름을 잇는다:가교|서체를 연구한다:지심
+쌓여 가는 문서|가계 기록을 정리한다:가정|사본을 팔아 비용을 댄다:돈금
+전공 전시실의 빈 칸|백성의 글을 받는다:민가|부대 깃발을 건다:기명
+지붕에서 샌 물|직접 보수한다:무금|이웃과 수로를 판다:민정
+저택을 찾은 학자|기록을 대조한다:지가|후학을 모은다:명교
+사적인 군사에 대한 질문|명부를 보고한다:임신|가신의 공을 보인다:공충
+군주의 추천 요청|인재 평가를 보낸다:임덕|현지 조사에 동행한다:정공
+가신에게 온 관청 서찰|본인의 뜻을 묻는다:신충|예법을 가르친다:행임
+주군의 잔칫상|가신의 무예를 알린다:용명|동료들의 자리를 맡는다:임교
+출정 명부의 빈자리|지원 계획을 제출한다:통임|정찰만 지원한다:정책
+급히 열린 군의|참모를 소개한다:책공|적의 보급을 논한다:지임
+금고를 열라는 부탁|회계를 보고한다:행임|가문 예산을 분리한다:금신
+장군의 사절단|접대를 맡긴다:덕공|경호를 책임진다:용임
+군영과 사저의 경계|공무 규약을 만든다:임행|휴식일을 보장한다:충심
+두 개의 인장|공적인 지휘를 확인한다:임장|동행 의사를 묻는다:신가`.split('\n').map((line,id)=>{
+ const [title,...routes]=line.split('|');return {id,title,group:[20,35,45,60,75,85,100,110,120].findIndex(n=>id<n),routes:routes.map(x=>x.split(':'))}
+});
+})();
+
+;
+// Stage two follows the first decision. The last choice resolves the prior decision.
+SG.Kin.arcs=`처음으로 나를 따르는 자|첫 길을 함께 걸을까|대련을 청한다|포부를 듣는다|부러진 목검|말 못 한 꿈|시험을 맡긴다|스스로 고르게 한다|첫 호위의 맹세:용충|나란히 걷는 동료:신덕
+이름 없는 천재|서명 없는 병법 풀이|작성자를 찾는다|해법을 시험한다|서고의 작은 발자국|풀려 버린 모의 포위망|후원한다|사사한다|인재의 이름을 알리다:명친|사제의 약속:지신
+은혜를 잊지 않는 장수|구조한 전우의 선물|편지를 받는다|환자를 살핀다|봉투 속 군사 지도|빈 병상의 온기|함께 순찰한다|군의관을 돕는다|길잡이의 보은:정장|생명을 잇다:약충
+충성스러운 호위장|수상한 문지기|교대를 늦춘다|출입을 확인한다|한밤의 그림자|두 장의 출입증|곁을 지키게 한다|밖을 살피게 한다|가주의 방패:용충|사저의 눈:책정
+천하의 인재들이 모이다|객사의 방이 모자란다|마당을 연다|추천을 받는다|마당에 늘어선 장정|선배가 고른 세 사람|재주를 겨룬다|글을 모은다|사람이 모이는 집:명교|인재록 첫 장:가신
+생사를 함께하는 의형제|나눈 술 한 잔|지난 싸움을 떠올린다|훗날을 묻는다|남겨진 옛 상처|먼 길을 약속하다|목숨을 맡긴다|각자의 길을 지킨다|같은 하늘의 맹세:무친|서로의 이정표:신교
+서로 다른 깃발 아래|옛 벗의 군기|사신을 보낸다|거리를 둔다|서찰 속의 평화|멀어지는 행군 소리|백성을 보호한다|연락을 남긴다|민가의 안전 통로:민명|닫지 않은 문:신정
+군주와 가신 사이|상관의 부름|장부를 연다|가신 의견을 묻는다|사라진 한 줄|뜻밖의 자원자|군령을 우선한다|공로를 나눈다|공사 구분:임공|가신단의 합의:충행
+나를 믿는 사람들|긴 밤을 지키는 이|상처를 맡긴다|사정을 밝힌다|서툰 붕대 매듭|묵묵히 내민 손|쉬어 간다|힘을 모은다|전우의 치료:약충|흩어지지 않는 진:장기
+떠나려는 가신|짐을 싼 가신|이유를 듣는다|먼저 사과한다|묵혀 둔 불만|처음으로 흘린 눈물|새 임무를 약속한다|선택을 존중한다|다시 쌓는 신뢰:충신|자유로운 작별:별친
+난세에서 만난 인연|장터의 우연|이름을 묻는다|조용히 돕는다|글씨에 남은 온기|돌아온 작은 선물|마음을 전한다|함께 일한다|다음 만남의 약속:친신|함께 만든 가교:교명
+영웅의 혼례|혼례 날을 정하다|고향의 풍습을 따른다|전우를 초대한다|잊었던 혼례복|도착한 군기|식솔을 챙긴다|마을을 초대한다|두 집안의 기록:금친|축하가 번진 거리:민명
+전장에서 돌아온 날|대문 앞의 등불|전황을 이야기한다|먼저 안부를 묻는다|찢긴 깃발|기다리던 밥상|전우를 위로한다|함께 쉬기로 한다|귀환의 노래:기신|따뜻한 아침:심친
+현명한 배우자의 조언|풀리지 않는 장부|새는 비용을 찾는다|사람 문제를 묻는다|두 번 적힌 지출|상인의 사정|비용을 다시 정한다|고용을 유지한다|튼튼한 살림:금정|믿고 찾는 집:민교
+새로운 생명의 탄생|아이가 잠든 밤|손도장을 찍는다|자장가를 부른다|첫 장의 붉은 자국|새벽의 옹알이|탄생을 기록한다|이웃과 나눈다|가보가 된 한 장:가친|마을의 축복:민심
+천재의 재능|아이의 기발한 질문|자료를 건넨다|실험해 보게 한다|죽간 사이의 답|모래 위에 그린 해답|글을 익히게 한다|지도력을 키운다|서재의 독학자:학가|놀이마당의 대장:진신
+명장을 스승으로|스승의 문답|무예를 논한다|병법을 청한다|명장의 시범|천막 안의 지도|실기를 익힌다|기록을 남긴다|창끝에 담은 가르침:무친|한 권의 병서:지신
+천하의 명문가|종가에 모인 발자취|전공을 정리한다|사람을 소개한다|빛바랜 훈장|은퇴한 공신의 방문|후학에게 남긴다|세상에 알린다|문중의 가르침:가신|아홉 고을의 명성:명교
+다음 세대의 영웅|성인이 된 아이의 말|먼 길을 격려한다|가업을 물려준다|먼 고을의 초청|가문에서의 첫 일|직접 맡긴다|함께 준비한다|홀로 서는 인재:창명|두 세대의 지혜:학가
+새로운 천하를 꿈꾸다|앞으로 걸을 길|가신들의 뜻을 묻는다|천하 형세를 읽는다|조심스러운 찬성|아직 이른 시기|독립 준비를 기록한다|현 군주를 지지한다|미래를 위한 약속:뜻가|지켜 낸 신의:임충`.split('\n').map((x,id)=>{
+ const [title,start,l,r,one,two,a,b,good,other]=x.split('|');return {id,title,start,l,r,one,two,a,b,ends:[good.split(':'),other.split(':')]}
+});
+
+;
+(()=>{
+const G=SG,K=G.Kin,C=G.clamp,T=G.ticks;
+const blank=()=>({bond:0,trust:0,loyal:0,role:0,focus:6,study:[0,0,0,0,0],xp:[0,0,0,0,0],merit:0,skills:[],attitude:'유보'});
+K.init=s=>{
+ if(s.kin8)return s.kin8;
+ const k=s.kin8={v:8,id:'h0',seq:0,seed:(s.start*5009+T(s)+s.name.charCodeAt(0))>>>0,ties:{},pairs:{},oaths:{},kids:{},elders:{},home:0,wealth:0,glory:0,credit:0,history:[],notes:[],auto:{gold:0,budget:0},birth:0,frequency:1,opened:{},next:T(s)+5,arcs:{},seen:{},serial:0,counts:{jobs:0,success:0,left:0},visited:{}};
+ for(const n of s.retainers||[])if(!G.factions[s.fid].free)Object.assign(K.tie(s,n),{swornIn:true,loyal:C(s.npcs[n]?.trust||50,40,100),since:T(s),legacy:true});
+ for(const n in s.npcs)if(s.npcs[n]?.oath)K.link(k,n);
+ return k
+};
+K.link=(k,n)=>{for(const [x,y] of [[k.id,n],[n,k.id]]){const a=k.oaths[x]??=[];if(!a.includes(y))a.push(y)}};
+K.tie=(s,n)=>K.init(s).ties[n]??=blank();
+K.migrate=s=>{K.inventory(s);if(s.retainers.length||Object.values(s.npcs).some(x=>x.oath))K.init(s)};
+K.rand=s=>{const k=s.kin8;return (k.seed=(Math.imul(1664525,k.seed)+1013904223)>>>0)/4294967296};
+K.open=s=>!s.end&&!s.captive&&!s.war&&!s.battle&&!s.trip&&!s.roadEvent;
+K.list=s=>Object.keys(s.kin8?.ties||{}).filter(n=>s.kin8.ties[n].swornIn);
+K.cap=s=>!G.cap(s)||G.factions[s.fid].free||!s.rank?0:([0,1,3,5,8,12,20][Math.min(s.rank,6)]+(s.kin8?.home>=3?1:0)+(s.stats.fame>=85?1:0));
+K.name=(s,n)=>n===s.kin8?.id?s.name:K.people[n]?.name||s.kin8?.kids[n]?.name||s.kin8?.elders[n]?.name||n;
+K.note=(s,msg,points=0)=>{
+ const k=K.init(s);k.history.unshift(G.date(s)+' · '+msg);k.history.length=Math.min(180,k.history.length);if(k.clan)k.glory+=points
+};
+K.profile=(s,n)=>{
+ const k=s.kin8,t=k?.ties[n]||{},a=K.people[n],kid=k?.kids[n],old=k?.elders[n];
+ if(!n||n===k?.id)return null;
+ if(Object.hasOwn(G.people,n)){
+  const p=G.person(s,n);
+  return {...p,age:G.npcAge(s,n),cap:Math.max(...G.K.map(x=>p[x])),hist:true,alive:p.alive&&!p.prisoner&&G.year(s)>=p.first}
+ }
+ if(old)return {...old,age:old.age+Math.floor((T(s)-old.date)/36),place:s.city,bond:90,trust:75};
+ if(!a&&!kid)return null;
+ const age=kid?Math.floor((T(s)-kid.born)/36):G.year(s)-a.birth;
+ const alive=kid?true:age>=18&&age<=94&&G.year(s)>=a.first&&!!(k?.opened[n]||k?.frequency&&k.frequency!==2&&a.city===s.city);
+ const place=t.job?.city||(t.swornIn||k?.pairs[n]===k?.id||kid||t.travel>=T(s)?s.city:a.city);
+ return {name:K.name(s,n),age,alive,place,fid:kid?.fid||null,bond:t.bond||0,trust:t.trust||0,personality:(a||kid).persona,trait:a?.trait||kid?.talent,cap:(a||kid).cap,
+ ...Object.fromEntries(G.K.map((x,i)=>[x,C((a||kid).values[i]+(t.study?.[i]||0))]))}
+};
+K.local=(s,n)=>{const p=K.profile(s,n);return !!(p?.alive&&p.place===s.city&&p.age>=18&&!p.hurt&&(!p.hist||!G.busy(s,n)))};
+K.ready=(s,n)=>{const t=s.kin8?.ties[n];return !!(t?.swornIn&&(!G.people[n]||(!G.house(s,n)||G.house(s,n)===s.fid)&&!G.person(s,n).lord)&&!t.away&&!t.job&&!(t.hurt>T(s))&&K.local(s,n))};
+K.suspended=(s,n)=>!!(s.kin8?.ties[n]?.job||s.kin8?.ties[n]?.hurt>T(s));
+K.mark=(s,n)=>{if(K.people[n])s.kin8.opened[n]=true};
+K.bond=(s,n,b,r,l=0)=>{
+ const t=K.tie(s,n);K.mark(s,n);
+ if(G.people[n])G.bond(s,n,b,r);else{t.bond=C(t.bond+b);t.trust=C(t.trust+r)}
+ if(t.swornIn){t.loyal=C(t.loyal+l);if(!s.kin8.future)t.attitude=t.loyal>=85?'우호':t.loyal<40?'반대':'유보'}
+};
+K.score=(s,n)=>{
+ const p=K.profile(s,n),a=K.people[n],m=s.stats,match=['cha','str','cmd','int','pol'][['인의','용기','약속','학문','공명'].indexOf(a?.value)]||'cha';
+ return Math.floor(m.fame*.24+m.cha*.18+Math.max(...G.K.map(x=>m[x]))*.1+m[match]*.12+s.rank*2+Math.min(6,m.gold/25)+Math.min(7,s.wonWars+(s.hero60?.badges?.length||0))+p.bond*.5+p.trust*.35+K.grade(s)*2+(s.kin8?.ties[a?.friend]?.swornIn?8:0))
+};
+K.refusal=(s,n)=>{
+ const p=K.profile(s,n),t=s.kin8?.ties[n];
+ if(!K.open(s)||p?.hist&&s.unit.deputy===n||!K.local(s,n)||p.lord||s.kin8?.elders[n])return '현재 만날 수 없는 인물';
+ if(t?.swornIn)return '이미 합류한 가신';
+ if(K.list(s).length>=K.cap(s))return '지휘 직책 또는 가신 자리 필요';
+ if(p.fid&&(p.fid!==s.fid||!s.staff.includes(n)||s.favor<35||p.loyalty>=80))return '재야 또는 직속 부하 · 신임 35 · 기존 충성 80 미만 필요';
+ if(t?.decline>T(s))return '다음 만남을 기다리는 중';
+ if(p.hist&&(p.bond<45||p.trust<30))return '서로의 친밀도 45 · 신뢰 30 필요';
+ const min=p.hist?75:46+(K.people[n]?.tier||0)*5;
+ if(K.score(s,n)<min)return '합류 의사 '+K.score(s,n)+' / '+min+' · 함께 교류하거나 명성을 높이세요';
+ return ''
+};
+K.join=(s,n)=>{
+ if(K.refusal(s,n))return false;
+ const k=K.init(s),p=K.profile(s,n),t=K.tie(s,n);
+ Object.assign(t,{swornIn:true,loyal:C(48+Math.round(p.trust*.42)),since:T(s),fid:p.fid,attitude:p.trust>=60?'우호':'유보',focus:G.K.findIndex(x=>p[x]===Math.max(...G.K.map(y=>p[y])))});
+ if(p.hist&&!s.retainers.includes(n))s.retainers.push(n);
+ K.bond(s,n,6,6);K.note(s,p.name+' 가신 합류',4);k.first??=T(s);return true
+};
+K.leave=(s,n)=>{
+ const k=s.kin8,t=k.ties[n];if(!t?.swornIn)return false;
+ K.returnAll(s,n);t.swornIn=false;if(s.realm.order?.delegate8===n)delete s.realm.order.delegate8;t.job=null;t.unit=null;t.decline=T(s)+36;delete k.auto[n];k.counts.left++;
+ s.retainers=s.retainers.filter(x=>x!==n);K.note(s,K.name(s,n)+'와 주종 관계 종료');return true
+};
+K.oathOK=(s,n)=>{
+ const k=s.kin8,p=K.profile(s,n);
+ return G.age(s)>=18&&K.local(s,n)&&!k?.kids[n]&&!k?.elders[n]&&k?.promise!==n&&!k?.pairs[n]&&!s.npcs[n]?.oath&&!(k?.oaths[k.id]||[]).includes(n)&&(k?.oaths[k.id]?.length||s.count.oaths)<5&&p.bond>=75&&p.trust>=45&&(!p.rival||p.rival<50)&&(p.str<90||s.stats.fame>=60||s.count.giant>0)
+};
+K.swear=(s,n)=>{
+ if(!K.oathOK(s,n))return false;
+ const k=K.init(s);K.link(k,n);K.mark(s,n);if(G.people[n])G.patch(s,n).oath=true;
+ s.count.oaths++;K.note(s,K.name(s,n)+'와 의형제 결의',5);return true
+};
+K.train=(s,n,i,points)=>{
+ const t=K.tie(s,n),p=K.profile(s,n),x=G.K[i],v=p[x];if(v>=100)return;
+ if(p.hist)G.npcTrain(s,n,x,points);
+ else{
+  t.xp[i]+=Math.round(points*(v>=p.cap?.42:1)*(p.age<30?1.3:1)*(v>=80?1.2:1));
+  const cost=v>=95?410:v>=90?310:v>=80?205:v>=70?135:85;
+  if(t.xp[i]>=cost){t.study[i]++;t.xp[i]-=cost}
+ }
+ if(K.profile(s,n)[x]>v){
+  if(v===79||v===89)t.skills.push(G.labels[x]+(v===79?' 숙련':' 달인'));
+  return p.name+' '+G.labels[x]+' +1'
+ }
+};
+K.effective=(s,n,i)=>{
+ const p=K.profile(s,n),x=G.K[i];
+ return p[x]+Math.round((s.armory8?.list||[]).filter(a=>a.owner===n).reduce((v,a)=>{
+  const g=G.items[a.name];return v+(g.key===x?g.value:g.sub===x?g.extra:0)*[1,1.05,1.1,1.16,1.23,1.3][a.level]
+ },0))
+};
+})();
+(()=>{
+const G=SG,K=G.Kin,T=G.ticks;
+K.interact=(s,n,op,i=0)=>{
+ if(!K.open(s)||G.required(s))return false;
+ const k=K.init(s),p=K.profile(s,n),t=K.tie(s,n);
+ const names={study:'합동 수련',meet:'함께 길을 걷다',aid:'고민을 듣고 돕다',guide:'직접 지도',swear:'생사의 결의',gift:'공로 포상',promise:'혼인 약속',heal:'부상 치료'};
+ if(!names[op]||(!K.local(s,n)&&op!=='heal')||t.job||s.kin8.elders[n]||!G.K[i])return false;
+ if(op==='guide'&&(s.stats[G.K[i]]<85||!t.swornIn))return false;
+ if(op==='swear'&&!K.swear(s,n)||op==='promise'&&!K.propose(s,n))return false;
+ if(op==='heal'&&(!(t.hurt>T(s))||!K.local(s,n))||['heal','gift'].includes(op)&&(!t.swornIn||s.stats.gold<4))return false;
+ if(op==='study'&&p.bond<40)return false;
+ const c=G.context(s,p.name,names[op]);c.ticks=1;
+ if(op==='gift'||op==='heal'){s.stats.gold-=4;t.hurt=0;K.bond(s,n,6,5,op==='heal'?15:9)}
+ if(op==='meet'||op==='aid'){
+  K.bond(s,n,(op==='meet'?21:15)+K.assist(s,8,4),op==='meet'?11:21,4);
+  c.notes.push((K.people[n]?.story||p.trait)+' · 서로의 뜻을 들었다.');G.gain(s,'cha',12,c)
+ }
+ if(['study','guide'].includes(op)){
+  const oath=k.oaths[k.id]?.includes(n);
+  K.train(s,n,i,op==='guide'?s.stats[G.K[i]]>=95?160:95:oath?70:36);K.bond(s,n,14,14,4);
+  G.gain(s,G.K[i],oath?52:24,c)
+ }
+ if(op==='swear')c.notes.push('서로를 지키기로 했다. 각자의 관직과 병력은 그대로다.');
+ if(op==='promise')c.notes.push('두 사람 모두 혼인에 뜻을 모았다. 가족 탭에서 혼례를 준비할 수 있다.');
+ return c
+};
+K.lesson=(s,i)=>{
+ const a=K.list(s).filter(n=>K.ready(s,n));if(!K.open(s)||G.required(s)||!a.length||!G.K[i]||s.stats[G.K[i]]<85)return false;
+ const c=G.context(s,'가신 합동 지도',G.labels[G.K[i]]);c.ticks=1;
+ for(const n of a){K.train(s,n,i,s.stats[G.K[i]]>=95?100:60);K.bond(s,n,2,3,2);c.notes.push(K.name(s,n)+' 수료')}
+ return c
+};
+})();
+
+;
+(()=>{
+const G=SG,K=G.Kin,T=G.ticks,C=G.clamp;
+K.roles=['호위장','선봉장','부대 지휘관','군사 참모','훈련 담당','군량 담당','재정 담당','인재 담당','외교 담당','저택 관리인','교육 담당','정보 담당'];
+K.perks=['호위로 본대 사기 유지','본대 돌격 숙련 보조','지정 부대의 지휘 보정','계략 준비와 정찰','훈련 성공과 연병 경험','보급 성공과 군량 추가','행정 성과와 가계 수입','인재 방문 및 탐색','교류와 신뢰 상승','저택 관리 및 비용 절약','자동 교육 지원','지역 정보와 전장 정찰'];
+K.jobs=[
+ ['부대 훈련',2,4,2,0,2,'개별 훈련도·부대 경험'],['군량 보충',3,5,1,0,3,'공용 군량 +18'],['물자 구입',3,6,1,6,0,'약재 1개'],
+ ['인재 탐색',4,7,3,1,0,'재야 인연 소개'],['지역 정보 수집',1,11,2,0,0,'정찰 정보 90일'],['저택 관리',3,9,2,0,0,'가문 명성·스트레스 완화'],
+ ['정찰 군령',1,11,2,0,0,'군령 완수·정찰 보고',5],['호송 군령',2,5,2,0,0,'군령 완수·군량 수송',2],
+ ['행정 보조',3,6,2,0,0,'재산·도시 질서'],['자녀 교육',1,10,3,0,0,'자녀 심화 교육']];
+K.role=(s,n,i,id)=>{
+ if(!K.open(s)||!K.roles[i]||!K.ready(s,n))return false;
+ const t=s.kin8.ties[n];
+ if(i===2&&(!G.cap(s)||!s.legion?.units.some(u=>u.id===id&&u.size)||K.list(s).some(x=>x!==n&&s.kin8.ties[x].unit===id)))return false;
+ t.role=i;t.unit=i===2?id:null;return true
+};
+K.assist=(s,i,stat)=>Math.max(0,...K.list(s).filter(n=>s.kin8.ties[n].role===i&&K.ready(s,n)).map(n=>Math.floor(K.effective(s,n,stat)/16)));
+K.plan=(s,n,i)=>{
+ const j=K.jobs[i],t=s.kin8?.ties[n];
+ if(!j||!K.ready(s,n)||!K.open(s)||s.unit.deputy===n||s.legion?.units.some(u=>u.lead===n))return null;
+ const [title,x,role,time,gold,budget,desc,type]=j,o=s.realm.order;
+ if(i===0&&K.list(s).some(v=>s.kin8.ties[v].job?.i===0))return null;
+ if(i<2&&(!s.unit.size||!G.cap(s)||i===1&&s.unit.food>=100))return null;
+ if(i===9&&!K.young(s).length||i===8&&s.land[s.city].owner!==s.fid)return null;
+ if(type!=null&&(!o||o.type!==type||!o.stage||o.delegate8||o.column||o.story||o.job61!=null||o.elite7!=null||o.personal||o.fid!==s.fid||s.rank<2||s.favor<45||o.due<T(s)+time||s.land[o.city]?.owner!==s.fid))return null;
+ const level=K.effective(s,n,x),chance=C(29+Math.floor(level*.56)+Math.floor(t.loyal/10)+(t.role===role?14:0)+(s.kin8.home>=2?3:0)-(type?9:0),25,98);
+ return {title,x,desc,i,gold,budget,time,chance,city:type?o.city:s.city,fid:s.fid,due:T(s)+time,level,issuer:type?o.issuer:null}
+};
+K.dispatch=(s,n,i,auto=false)=>{
+ const k=s.kin8,j=K.plan(s,n,i);if(!j||j.gold>s.stats.gold||j.budget>s.budget)return false;
+ if(auto){
+  const a=k.auto;if(a.gold<j.gold||a.budget<j.budget)return false;
+  a.gold-=j.gold;a.budget-=j.budget
+ }
+ s.stats.gold-=j.gold;s.budget-=j.budget;k.ties[n].job=j;
+ if(j.issuer)s.realm.order.delegate8=n;
+ return true
+};
+K.finish=(s,n,c)=>{
+ const k=s.kin8,t=k.ties[n],j=t.job,o=s.realm.order,u=s.unit,i=j.i,r=K.rand(s)*100;
+ if(j.fid!==s.fid||j.issuer&&(o?.delegate8!==n||o.issuer!==j.issuer||o.type!==K.jobs[i][7]||s.land[o.city].owner!==s.fid)||i<2&&!u.size||i===8&&s.land[j.city].owner!==s.fid){
+  t.job=null;if(o?.delegate8===n)delete o.delegate8;c.notes.push(K.name(s,n)+' · 상황 변경으로 임무 종료');return
+ }
+ if(!j.delayed&&!j.issuer&&r>96){j.delayed=true;j.due++;c.notes.push(j.title+' · 10일 지연');return}
+ const ok=r<j.chance,big=ok&&r<j.chance*.2,partial=!ok&&r<j.chance+10&&!j.issuer;
+ t.job=null;k.counts.jobs++;if(ok)k.counts.success++;
+ let msg=K.name(s,n)+' · '+j.title+' '+(big?'대성공':ok?'성공':partial?'부분 성공':'실패');
+ if(ok){
+  const rate=big?2:1;
+  t.merit+=rate*3;K.bond(s,n,1,2,2);
+  if(i===0){
+   const a=G.L.sync(s).units.filter(v=>v.size).sort((a,b)=>(a.exercise||0)-(b.exercise||0)||a.xp-b.xp)[0];
+   if(a&&a.trained8!==T(s)){
+    a.trained8=T(s);a.exercise=C((a.exercise||0)+4*rate,0,35);a.spirit=C((a.spirit||0)+2,0,18);
+    G.L.earn(s,a,rate*(4+Math.floor(j.level/20)+(t.role===4?3:0)),'가신 연병',c)
+   }
+  }
+  if(i===1)u.food=C(u.food+18*rate+(t.role===5?5:0));
+  if(i===2)s.pack.약재=(s.pack.약재||0)+rate;
+  if(i===3){const a=K.findGuest(s);if(a)k.visited[a]=T(s)+36;if(a){K.bond(s,a,12,10);msg+=' · '+K.name(s,a)+' 소개'}else s.stats.fame=C(s.stats.fame+1)}
+  if(i===4||i===6){s.realm.intel=T(s)+9*rate;s.realm.recon53=j.city}
+  if(i===5){s.stats.stress=C(s.stats.stress-rate*5);if(k.clan)k.glory+=rate*(t.role===9?3:1)}
+  if(i===7){const city=s.land[j.city],m=Math.min(city.rice,30);city.rice-=m;s.nations[s.fid].grain+=m}
+  if(i===8){s.stats.gold=C(s.stats.gold+rate*(t.role===6?5:3),0,999999999);const city=s.land[j.city];city.order=C(city.order+rate*2)}
+  if(i===9)for(const a of K.young(s))K.educate(s,a,1);
+  if(j.issuer){s.stats.merit=C(s.stats.merit+Math.ceil((o.reward||10)/2),0,999999999);s.realm.ordersWon++;s.realm.order=null}
+  if(big&&k.clan)k.glory+=2;
+  if(big&&i===3&&r<3&&!s.pack.산술첩)G.receive7(s,'산술첩')
+ }else if(partial)K.bond(s,n,1,1);
+ else if(j.issuer){delete o.delegate8;if(r>91){t.hurt=T(s)+3;t.loyal=C(t.loyal-6);msg+=' · 부상 30일'}}
+ const growth=K.train(s,n,j.x,ok?28:7);if(growth)c.notes.push('가신 '+growth);
+ c.notes.push('가신 '+msg);t.last=msg;k.notes.unshift(msg);k.notes.length=Math.min(35,k.notes.length)
+};
+K.tick=(s,c)=>{
+ const k=s.kin8,now=T(s);
+ K.familyTick(s,c);
+ for(const n of K.list(s)){
+  const t=k.ties[n],p=K.profile(s,n);
+  if(!p.alive&&(!p.hist||!G.alive(s,n))){K.leave(s,n);c.notes.push(p.name+' · 활동 종료');continue}
+  if(t.job&&(!p.alive||p.hurt||p.lord||p.fid&&p.fid!==s.fid)){if(s.realm.order?.delegate8===n)delete s.realm.order.delegate8;t.job=null}
+  if(p.lord||p.fid&&p.fid!==s.fid){s.retainers=s.retainers.filter(x=>x!==n);t.away=true;continue}
+  t.away=false;t.fid=p.fid;if(p.hist&&!s.retainers.includes(n))s.retainers.push(n);
+  if(t.job&&t.job.due<=now)K.finish(s,n,c);
+  if(t.job||!K.ready(s,n))continue;
+  if(k.oaths[k.id]?.includes(n)&&s.stats.hp<32&&now>=(k.help||0)){s.stats.hp=C(s.stats.hp+5);k.help=now+36;c.notes.push('의형제 '+p.name+'의 응급 처치')}
+  if(now%3===0){
+   const i=t.focus===5?(now/3)%5:t.focus===6?Math.floor(K.rand(s)*5):t.focus;
+   const msg=K.train(s,n,i,14+Math.floor(s.stats[G.K[i]]/20)+(k.home>=2?4:0));
+   if(msg)c.notes.push('가신 '+msg);
+   if(now%18===0)K.bond(s,n,3,3,2)
+  }
+  const i=k.auto[n];
+  if(i!=null&&now%3===0)K.dispatch(s,n,i===10?(s.realm.order?.type===2?7:6):i,true)
+ }
+};
+K.front=(s,w)=>{
+ if(!s.kin8||!w.grid)return;
+ const g=w.grid,v=g.units[0];w.team8=[];
+ for(const u of g.units)if(!u.side&&u.leader&&s.kin8.oaths[s.kin8.id]?.includes(u.leader)){v.morale=C(v.morale+4);u.morale=C(u.morale+4);break}
+ for(const n of K.list(s)){
+  const t=s.kin8.ties[n];if(![0,1,2,3,11].includes(t.role)||!K.ready(s,n)||t.away)continue;
+  const a=t.role===2?g.units.find(u=>!u.side&&u.det7?.id===t.unit):v;
+  if(!a||t.role===2&&a.leader&&a!==v)continue;
+  const b=Math.floor(K.effective(s,n,[0,0,2,1][t.role]??1)/10);
+  if(t.role===2){a.drill=C(a.drill+b);a.morale=C(a.morale+b);if(a!==v)a.call=K.name(s,n);a.aide8=n}
+  if(t.role===1)a.drill=C(a.drill+b);
+  if(!t.role)a.morale=C(a.morale+b);
+  if([3,11].includes(t.role))w.scout=C(w.scout+b);
+  w.team8.push(n)
+ }
+};
+K.battle=(s,w,c)=>{
+ const k=s.kin8;k.returned=T(s)+6;if(w.rescued?.length)for(const n of w.rescued)if(G.people[n])K.tie(s,n).rescued=true;
+ if(w.win){k.credit++;if(k.clan)K.note(s,(w.id||'전장')+' 승전',9)}
+ for(const n of w.team8||[]){
+  const t=k.ties[n];if(!t?.swornIn||t.job)continue;
+  t.merit+=w.win?12:4;K.bond(s,n,5,4,w.win?6:3);K.train(s,n,t.role===3?1:t.role<2?0:2,46);
+  for(const x of s.armory8?.list||[])if(x.owner===n)x.credit++;
+  c.notes.push(K.name(s,n)+' 종군 · 전공 +'+(w.win?12:4))
+ }
+};
+})();
+
+;
+(()=>{
+const G=SG,K=G.Kin,T=G.ticks,C=G.clamp;
+K.crests=['鶴','虎','龍','蓮','月','山'];
+K.clans=['평범한 가문','지역 명문','유력 가문','명장 가문','천하 명문','전설의 가문'];
+K.homes=['작은 거처','일반 저택','대형 저택','장군 저택','명문가 저택','영웅의 저택'];
+K.grade=s=>s.kin8?.clan?[15,40,80,150,250].filter(x=>s.kin8.glory>=x).length:0;
+K.price=s=>Math.max(1,([18,35,60,95,140][s.kin8.home]||0)-K.assist(s,9,3));
+K.establish=(s,name,crest)=>{
+ const k=K.init(s);
+ if(!K.open(s)||k.clan||!G.L.clean(name.trim(),12)||!K.crests[crest])return false;
+ k.clan={name:name.trim(),crest,year:G.year(s)};K.note(s,k.clan.name+' 창설');return true
+};
+K.expand=(s,level)=>{
+ const k=s.kin8;if(!K.open(s)||k.home!==level||level>=5||s.stats.gold<K.price(s))return false;
+ s.stats.gold-=K.price(s);K.note(s,K.homes[++k.home]+' 입주');return true
+};
+K.weddings=['소박한 혼례','마을 잔치','명문가 혼례','군주 축하 혼례'];
+K.fees=[0,10,32,18];
+K.spouse=s=>s.kin8?.pairs[s.kin8.id];
+K.match=(s,n)=>{
+ const k=s.kin8,p=K.profile(s,n);
+ // Conservative whitelist, a fictional branch, not a claim about historical marital status.
+ return K.open(s)&&G.age(s)>=18&&K.local(s,n)&&!k.pairs[n]&&!K.spouse(s)&&!k.kids[n]&&!k.elders[n]&&!k.oaths[k.id]?.includes(n)&&
+ (!p.hist||['여령기','관은병','포삼랑','하후패','강유','서서'].includes(n)&&!p.fid)&&!p.lord&&p.bond>=70&&p.trust>=55&&!(k.ties[n]?.decline>T(s))
+};
+K.propose=(s,n)=>{
+ const k=s.kin8;if(k.promise||!K.match(s,n))return false;
+ const p=K.profile(s,n),t=K.tie(s,n);
+ if(p.trust+(p.personality==='신중'?0:9)+Math.floor(p.bond/5)<76){t.decline=T(s)+9;return false}
+ K.mark(s,n);k.promise=n;return true
+};
+K.wed=(s,n,i)=>{
+ const k=s.kin8,cost=K.fees[i];
+ if(k.promise!==n||!K.match(s,n)||!Number.isInteger(cost)||s.stats.gold<cost||i===3&&(!G.ruler(s)||s.favor<70))return false;
+ s.stats.gold-=cost;s.stats.fame=C(s.stats.fame+[0,2,4,5][i]);k.promise=null;k.pairs[k.id]=n;k.pairs[n]=k.id;
+ k.married=T(s);k.birth=0;k.spouseRole=0;K.bond(s,n,12,16);K.note(s,K.name(s,n)+' · '+K.weddings[i],3);return true
+};
+K.birth=(s,mode)=>{
+ const k=s.kin8;if(!K.spouse(s)||![0,1,2].includes(mode)||!K.open(s))return false;
+ k.birth=mode;if(!mode){delete k.due;delete k.baby}
+ else k.due??=T(s)+(mode===1?27:36+Math.floor(K.rand(s)*55));
+ return true
+};
+K.childIDs=s=>Object.keys(s.kin8?.kids||{}).filter(n=>s.kin8.kids[n].parents.includes(s.kin8.id));
+K.young=s=>K.childIDs(s).filter(n=>K.profile(s,n).age<18);
+K.welcome=(s,name)=>{
+ const k=s.kin8,n=K.spouse(s),p=K.profile(s,n);
+ if(!K.open(s)||!k.baby||!k.birth||!G.L.clean(name.trim(),12)||!p?.alive||p.age<18||G.age(s)<18)return false;
+ const id='c'+(++k.seq),r=()=>K.rand(s);
+ const parents=G.K.map(x=>(s.stats[x]+p[x])/2),gift=r()+Math.max(...parents)/270>1.1;
+ const talent=G.talents[gift?9:Math.floor(r()*9)][0];
+ k.kids[id]={name:name.trim(),born:T(s),year:G.year(s),parents:[k.id,n],persona:['신중','호방','침착','온화'][Math.floor(r()*4)],talent,cap:C(Math.round(Math.max(...parents)*.28+52+12*r()+(gift?14:0))),focus:6,tutor:'teacher',values:parents.map(x=>Math.floor(x/6+4+r()*8)),career:'가족'};
+ K.bond(s,id,60,55);K.note(s,name.trim()+' 출생',4);delete k.baby;delete k.due;
+ if(k.birth===1)k.birth=0;else if(K.childIDs(s).length<4)k.due=T(s)+80+Math.floor(r()*50);else k.birth=0;
+ return id
+};
+K.stages=['유년기','기초 교육','재능 발견','진로 준비','성인'];
+K.stage=age=>K.stages[[6,12,16,18].filter(x=>age>=x).length];
+K.tutors=s=>['teacher',s.kin8.id,...(K.spouse(s)&&K.profile(s,K.spouse(s))?.alive?[K.spouse(s)]:[]),...K.list(s).filter(n=>K.ready(s,n)),...Object.keys(s.bonds).filter(n=>s.bonds[n]>=80&&K.local(s,n)&&G.person(s,n).trust>=60&&!G.house(s,n))];
+K.educate=(s,n,amount)=>{
+ const k=s.kin8,a=k.kids[n],p=K.profile(s,n);if(!a||p.age<6||p.age>=18)return;
+ const ix=a.focus===6?Math.floor(K.rand(s)*5):a.focus;
+ for(let i=0;i<5;i++){
+  const tutor=a.tutor===k.id?s.stats:K.tutors(s).includes(a.tutor)?K.profile(s,a.tutor):null;
+  const plus=(ix===i?1.6:ix===5?.55:0)+(a.talent==='시대의 천재'?.65:0)+(k.home>=2?.35:0)+(tutor?.[G.K[i]]>=80?.55:0)+(K.assist(s,10,1)||k.spouseRole===3?.4:0);
+  const base=amount===1?+(ix===i||ix===5&&K.rand(s)<.25):Math.floor(amount+plus+K.rand(s));
+  a.values[i]=Math.min(a.cap,Math.max(a.values[i],Math.min(24+p.age*4,a.values[i]+base)))
+ }
+};
+K.familyTick=(s,c)=>{
+ const k=s.kin8,now=T(s),n=K.spouse(s),p=K.profile(s,n);
+ if(n&&p?.alive){
+  if(k.birth&&now>=k.due)k.baby=true;
+  if((now-k.married)%36===0){
+   K.bond(s,n,4,4);
+   if(!k.ties[n]?.job){
+    if(k.spouseRole===1)s.stats.stress=C(s.stats.stress-Math.ceil(p.pol/10));
+    if(k.spouseRole===2)k.wealth+=Math.floor(p.pol/7);
+    if(k.spouseRole===4)s.stats.fame=C(s.stats.fame+Math.floor(p.cha/30))
+   }
+   c.notes.push('혼인 기념일 · '+p.name+'와의 신뢰 상승');if(k.clan)k.glory+=3
+  }
+ }
+ for(const id of K.childIDs(s)){
+  const a=k.kids[id];if((now-a.born)%36||now===a.born)continue;
+  const age=(now-a.born)/36;
+  if(age<18)K.educate(s,id,age>=12?4:3);
+  if(age<=18)c.notes.push(a.name+' '+age+'세 · '+K.stage(age));
+  if(age===18)K.note(s,a.name+' 성년',10)
+ }
+ if(k.clan&&now%36===0){
+  const score=(s.forge7?.special?5:0)+(s.legion?.units.some(u=>u.xp>=500)?8:0)+s.changes.length*3;
+  k.glory+=Math.max(0,score-(k.recognized||0));k.recognized=Math.max(score,k.recognized||0);
+ k.glory+=Math.max(0,s.rank-2)+K.childIDs(s).filter(id=>k.kids[id].career!=='가족').length}
+};
+K.career=(s,n,i)=>{
+ const k=s.kin8,a=k.kids[n],p=K.profile(s,n);
+ if(!K.open(s)||!K.childIDs(s).includes(n)||p.age<18||a.career!=='가족'||![0,1,2,3].includes(i))return false;
+ if(i===1&&!K.join(s,n)||i===2&&(p.pol<60||s.favor<40||!G.ruler(s))||i===3&&p.int<65)return false;
+ a.career=['가문 일원','가신','세력 문관','가문 책사'][i];if(i===2)a.fid=s.fid;
+ K.note(s,p.name+' · '+a.career,8);return true
+};
+})();
+(()=>{
+const G=SG,K=G.Kin,T=G.ticks;
+K.heirs=s=>!s?.kin8?.clan||s.war||s.battle||s.trip||s.captive||s.roadEvent||s.run55||G.expired(s)||s.realm.order?.column||K.list(s).some(n=>s.kin8.ties[n].job)?[]:K.childIDs(s).filter(n=>K.profile(s,n).age>=18);
+K.inherit=(s,id)=>{
+ if(!K.heirs(s).includes(id))return false;
+ const b=JSON.parse(JSON.stringify(s)),k=b.kin8,old=k.id,a=k.kids[id],p=K.profile(b,id);
+ k.elders[old]={name:b.name,age:G.age(b),alive:!b.end,date:T(b),look:b.look,...Object.fromEntries(G.K.map(x=>[x,b.stats[x]])),personality:b.talent,trait:b.traits.join(' '),legacy:{office:b.hero60.office,bonds:b.bonds,merit:b.stats.merit,badges:b.hero60.badges}};
+ if(k.ties[id]?.swornIn){K.leave(b,id);k.counts.left--}
+ for(const [n,t] of Object.entries(k.ties)){
+  if(t.swornIn){t.loyal=Math.floor(t.loyal*.62)+10;t.unit=null;t.role=0}
+  t.bond=t.swornIn?25:0;t.trust=t.swornIn?20:0
+ }
+ for(const v of Object.values(b.npcs)){delete v.oath;delete v.trust;delete v.rival;delete v.pupil;delete v.teacher}
+ k.parentsArchive??=[];k.parentsArchive.push({id:old,children:K.childIDs(b),representative:id,date:T(b)});
+ Object.assign(k,{id,born:a.born,birth:0,promise:null,baby:false,auto:{gold:0,budget:0},event:null,arcs:{},next:T(b)+9,returned:0});
+ delete k.due;k.generation=(k.generation||1)+1;
+ Object.assign(b,{name:p.name,look:G.look51(p.name),end:null,age:18,talent:a.talent,traits:[],conditions:{},injuries:0,habits:0,
+  bonds:{},staff:[],rank:0,favor:0,since:b.turn,hero60:null,guards:0,skills:{},activeSkills:{},practice:{},offers:[],hires:[],also:[],quest:null,contract:null,stories:{},treaty:null,showCard:false,flags:{},training:{},commendation:0,earned:0,renown:0,wonWars:0});
+ for(const key in b.count)b.count[key]=0;
+ for(const x of G.K){b.stats[x]=p[x];b.cap[x]=a.cap;b.xp[x]=0}
+ Object.assign(b.stats,{hp:90,stress:0,loy:55,fame:Math.min(20,K.grade(b)*3),merit:0});
+ if(b.nations[b.fid])b.nations[b.fid].cash+=b.budget;
+ b.budget=0;
+ b.realm.order=null;b.realm.lastIssue=T(b);b.realm.glory=0;b.realm.titles=[];
+ for(const u of b.legion?.units||[]){u.size=0;u.lead='간부'}
+ if(b.legion){b.legion.wounds=[];b.legion.auto={max:0}}
+ Object.assign(b.unit,{size:0,deputy:null,food:0,arms:0,type:'보병',fatigue:0,drill:0,morale:65,xp:0});
+ delete b.duelDue;delete b.cup7;
+ G.H.init(b);b.card=G.draw(b,()=>K.rand(b));
+ K.note(b,s.name+' → '+b.name+' · 가주 계승',12);
+ if(!G.validate(b))return false;
+ for(const key of Object.keys(s))if(!Object.hasOwn(b,key))delete s[key];
+ Object.assign(s,b);return true
+};
+K.valid=s=>{
+ const k=s.kin8;if(!k)return true;
+ if(!k.ties||!k.kids||!k.pairs||!k.oaths||!k.elders||!k.arcs||!k.opened||!k.auto||!k.seen||!k.visited||k.v!==8)return false;
+ const nat=(v,max=1e9)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+ const known=n=>typeof n==='string'&&(n===k.id||[K.people,G.people,k.kids,k.elders].some(obj=>Object.hasOwn(obj,n)));
+ if(k.v!==8||!(k.id==='h0'||Object.hasOwn(k.kids,k.id))||!nat(k.home,5)||!nat(k.glory)||!nat(k.birth,2)||!nat(k.seq)||!nat(k.auto.gold,999999)||!nat(k.auto.budget,999999)||!nat(k.frequency,2)||!nat(k.wealth)||!nat(k.serial)||!Array.isArray(k.notes)||!k.history.every(v=>typeof v==='string'))return false;
+ if(k.clan&&(!G.L.clean(k.clan.name,12)||!K.crests[k.clan.crest]))return false;
+ if(k.promise&&!known(k.promise)||Object.keys(k.elders).some(n=>!G.L.clean(k.elders[n].name,12))||!Object.entries(k.arcs).every(([id,a])=>K.arcs[id]&&known(a.n)&&nat(a.step,3)&&Array.isArray(a.route)&&a.route.length===a.step&&a.route.every(v=>nat(v,1))))return false;
+ if(k.event&&(!known(k.event.n)||!nat(k.event.token)||!['visit','warning','episode','arc'].includes(k.event.kind)))return false;
+ if(k.id!=='h0'&&k.kids[k.id].born!==k.born)return false;
+ for(const [n,t] of Object.entries(k.ties)){
+  if(!known(n)||!K.roles[t.role]||!nat(t.loyal,100)||!nat(t.focus,6)||!nat(t.trust,100)||!nat(t.bond,100)||t.study.length!==5||!t.study.every(x=>nat(x,100))||!nat(t.merit)||!Array.isArray(t.skills)||!t.skills.every(x=>typeof x==='string')||!t.xp.every(x=>nat(x)))return false;
+  const j=t.job;
+  if(t.swornIn&&k.kids[n]&&K.profile(s,n)?.age<18)return false;
+  if(j&&(!t.swornIn||!K.jobs[j.i]||!G.towns.includes(j.city)||!nat(j.due)||!nat(j.chance,98)||!nat(j.x,4)||j.title!==K.jobs[j.i][0]))return false
+ }
+ for(const [n,v] of Object.entries(k.pairs))if(!known(n)||!known(v)||v===n||k.pairs[v]!==n)return false;
+ for(const [n,a] of Object.entries(k.oaths))if(!known(n)||!Array.isArray(a)||a.length!==new Set(a).size||a.some(v=>n===v||!known(v)||!k.oaths[v]?.includes(n)))return false;
+ if(k.pairs[k.id]&&(!k.ties[k.pairs[k.id]]||G.age(s)<18||k.kids[k.pairs[k.id]]||!K.profile(s,k.pairs[k.id])||K.profile(s,k.pairs[k.id]).age<18))return false;
+ if(s.realm?.order?.delegate8&&!k.ties[s.realm.order.delegate8]?.job?.issuer)return false;
+ for(const [id,a] of Object.entries(k.kids))if(!/^c[1-9]\d*$/.test(id)||+id.slice(1)>k.seq||!G.L.clean(a.name,12)||!nat(a.born,T(s))||!a.parents.every(known)||!nat(a.cap,100)||!G.talents.some(t=>t[0]===a.talent)||a.parents.length!==2||a.parents.includes(id)||k.pairs[a.parents[0]]!==a.parents[1]||!nat(a.focus,6)||a.values.length!==5||!a.values.every(v=>nat(v,100)))return false;
+ return true
+};
+})();
+
+;
+(()=>{
+const G=SG,K=G.Kin,T=G.ticks,C=G.clamp;
+K.locals=s=>{
+ const k=s.kin8;
+ return [...new Set([...Object.keys(K.people),...Object.keys(k.ties),...Object.keys(s.bonds),...Object.keys(k.kids),...s.staff,...s.favorites])].filter(n=>K.local(s,n)&&!k.elders[n])
+};
+K.findGuest=s=>{
+ const k=s.kin8;
+ const good=n=>!k.ties[n]?.swornIn&&!k.pairs[n]&&!(k.ties[n]?.decline>T(s))&&!(k.visited[n]>T(s));
+ const hist=Object.keys(G.people).filter(n=>good(n)&&G.alive(s,n)&&!G.house(s,n)&&G.place(s,n)===s.city&&K.local(s,n)).sort((a,b)=>(s.bonds[b]||0)-(s.bonds[a]||0));
+ if(hist.length&&(s.stats.fame>50||!k.frequency||K.rand(s)<.35))return hist[0];
+ if(k.frequency){
+  const candidates=Object.keys(K.people).filter(n=>{
+   const a=K.people[n];return good(n)&&G.year(s)>=a.first&&G.year(s)-a.birth<=94&&(a.city===s.city||s.stats.fame+K.grade(s)*5+K.assist(s,7,4)>18+a.tier*4)
+  });
+  const n=candidates[Math.floor(K.rand(s)*candidates.length)];
+  if(n){K.mark(s,n);K.tie(s,n).travel=T(s)+18;return n}
+ }
+ return hist[0]
+};
+K.eligible=(s,n,g)=>{
+ const k=s.kin8,p=K.profile(s,n),t=k.ties[n];
+ if(!p?.alive||p.place!==s.city||K.suspended(s,n)||p.hurt||t?.away||p.hist&&G.busy(s,n))return false;
+ if(g===6)return p.age>=6&&p.age<18&&K.young(s).includes(n);
+ if(!K.local(s,n)||k.elders[n])return false;
+ switch(g){
+  case 0:return !p.fid&&!t?.swornIn&&!k.pairs[n]&&!k.kids[n]&&!(t?.decline>T(s));
+  case 1:case 2:return K.ready(s,n);
+  case 3:return p.bond>=60;
+  case 4:return G.age(s)>=18&&!k.pairs[n]&&!k.kids[n]&&!p.hist&&!K.spouse(s)&&!k.oaths[k.id]?.includes(n)&&p.bond>=15;
+  case 5:return K.spouse(s)===n;
+  case 7:return !!k.clan;
+  case 8:return !!(G.ruler(s)&&s.rank&&K.ready(s,n)&&G.exists(s,s.fid))
+ }
+ return false
+};
+K.canArc=(s,n,i)=>{
+ const k=s.kin8,t=k.ties[n],p=K.profile(s,n);
+ if(!p?.alive||p.place!==s.city||K.suspended(s,n)||p.hurt||k.elders[n]||p.hist&&G.busy(s,n))return false;
+ const ally=K.ready(s,n),spouse=K.spouse(s)===n,child=K.childIDs(s).includes(n);
+ return !![ally&&K.list(s)[0]===n,K.people[n]?.tier>=3&&p.age>=18,ally&&t.rescued,ally&&t.role===0,
+  ally&&K.list(s).length>=3,k.oaths[k.id]?.includes(n),p.fid&&p.fid!==s.fid&&p.bond>=60&&p.age>=18,
+  ally&&G.ruler(s),ally&&(s.stats.hp<60||s.stats.stress>=50||k.arcs[8]),ally&&t.loyal<40,
+  K.eligible(s,n,4),spouse&&(T(s)-k.married<36||k.arcs[11]),spouse&&(k.returned>=T(s)||k.arcs[12]),spouse,child&&p.age<6,
+  child&&p.age>=6&&p.age<18&&k.kids[n].talent.includes('천재'),p.hist&&Math.max(...G.K.map(x=>p[x]))>=85&&p.age>=18&&p.bond>=60,
+  K.grade(s)>=2&&p.bond>35&&p.age>=18,child&&p.age>=18,ally&&k.clan&&s.stats.fame>=60&&t.loyal>=65&&G.ruler(s)][i]
+};
+K.queue=(s,kind,n,id)=>{
+ const k=s.kin8;
+ K.mark(s,n);k.event={kind,n,id,token:++k.serial,fid:s.fid,city:s.city};return k.event
+};
+K.pending=s=>{
+ const k=s.kin8;if(!k||!K.open(s))return null;
+ if(k.baby&&k.birth&&K.profile(s,K.spouse(s))?.alive)return {title:'아이를 맞이하는 날',urgent:true,kind:'baby'};
+ const q=k.event;if(!q||q.city!==s.city||q.fid!==s.fid)return null;
+ const {kind,n,id}=q;
+ if(kind==='visit'&&K.eligible(s,n,0))return {...q,title:K.name(s,n)+'의 방문',urgent:!!G.people[n]||!K.refusal(s,n)&&(!K.list(s).length||K.people[n]?.tier>=3)};
+ if(kind==='warning'&&K.ready(s,n)&&k.ties[n].loyal<20)return {...q,title:'떠날 채비를 하는 '+K.name(s,n),urgent:true};
+ if(kind==='episode'&&!k.seen[id]&&K.scenes[id]&&K.eligible(s,n,K.scenes[id].group))return {...q,title:K.scenes[id].title,urgent:false};
+ if(kind==='arc'&&!k.arcs[id]?.done&&K.arcs[id]&&K.canArc(s,n,id)){
+  // A quiet invitation may wait unread. Always pause for a crisis, a time-sensitive
+  // meeting or the next decision once the player has committed to a story.
+  const urgent=!!k.arcs[id]||!!G.people[n]||[2,6,7,8,9,12,16,18,19].includes(id);
+  return {...q,title:K.arcs[id].title,urgent}
+ }
+ return null
+};
+K.after=(s,c,ticks)=>{
+ if(!ticks||!K.open(s))return;
+ if(!s.kin8){
+  if(!s.retainers.length&&(!s.rank||s.stats.fame<30||T(s)<9))return;
+  K.init(s)
+ }
+ const k=s.kin8,now=T(s);
+ if(k.promise&&!K.profile(s,k.promise)?.alive)k.promise=null;
+ if(K.pending(s))return;
+ delete k.event;
+ const upset=K.list(s).find(n=>K.ready(s,n)&&k.ties[n].loyal<20);
+ if(upset)return K.queue(s,'warning',upset);
+ if(k.next>now)return;
+ if(k.held&&now>=k.held.until){k.event=k.held;delete k.held;if(K.pending(s))return;delete k.event}
+ k.next=now+6+Math.floor(K.rand(s)*7);
+ const active=Object.entries(k.arcs).find(([i,a])=>!a.done&&a.due<=now&&K.canArc(s,a.n,+i));
+ if(active)return K.queue(s,'arc',active[1].n,+active[0]);
+ if(K.list(s).length<K.cap(s)&&s.stats.fame>=12&&(k.guest||0)<=now&&K.rand(s)<.55){
+  const n=K.findGuest(s);
+  if(n){k.guest=now+30;k.visited[n]=now+54;K.bond(s,n,12,10);return K.queue(s,'visit',n)}
+ }
+ const pool=[...K.locals(s),...K.young(s)];
+ if(K.rand(s)<.46){
+  const arcs=K.arcs.map(({id})=>[id,!k.arcs[id]&&pool.find(n=>K.canArc(s,n,id))]).filter(a=>a[1]);
+  const a=arcs[Math.floor(K.rand(s)*arcs.length)];if(a)return K.queue(s,'arc',a[1],a[0])
+ }
+ const options=K.groups.map((_,g)=>pool.filter(n=>K.eligible(s,n,g)));
+ const scenes=K.scenes.filter(e=>options[e.group].length&&!k.seen[e.id]);
+ const e=scenes[Math.floor(K.rand(s)*scenes.length)];
+ if(e){const a=options[e.group];K.queue(s,'episode',a[Math.floor(K.rand(s)*a.length)],e.id)}
+};
+K.routes=(s,q)=>{
+ if(q.kind==='visit')return ['가신으로 받아들인다','함께 실력을 가늠한다','군주에게 추천서를 올린다','다른 기회를 약속한다','정중히 거절한다'];
+ if(q.kind==='warning')return ['불만을 듣고 화해한다','작별을 허락한다'];
+ if(q.kind==='episode')return K.scenes[q.id].routes.map(a=>a[0]);
+ const e=K.arcs[q.id],a=s.kin8.arcs[q.id];
+ if(!a)return [e.l,e.r];
+ return a.step===1?[e.a,e.b]:e.ends.map(v=>v[0])
+};
+const effects=(s,n,code,c)=>{
+ const k=s.kin8,t=K.tie(s,n),m=s.stats;
+ for(const z of code){
+  const i='무지통정교'.indexOf(z),j='용책장행덕'.indexOf(z),a='검학진셈화창'.indexOf(z);
+  if(i>=0)G.gain(s,G.K[i],35,c);
+  if(j>=0)K.train(s,n,j,70);
+  if(a>=0&&k.kids[n]){const x=a===5?Math.floor(K.rand(s)*5):a;const child=k.kids[n];child.values[x]=Math.min(child.cap,child.values[x]+2)}
+  switch(z){
+   case '심':m.stress=C(m.stress-7);break;
+   case '친':K.bond(s,n,13,3);break;
+   case '신':K.bond(s,n,4,12);break;
+   case '충':K.bond(s,n,2,6,14);break;
+   case '섭':K.bond(s,n,-5,-12,-23);t.grievance=c.choice;break;
+   case '공':m.merit=C(m.merit+9,0,999999999);break;
+   case '돈':m.gold=C(m.gold+6,0,999999999);break;
+   case '명':m.fame=C(m.fame+3);break;
+   case '민':s.land[s.city].heart=C(s.land[s.city].heart+4);break;
+   case '기':s.unit.morale=C(s.unit.morale+7);break;
+   case '약':s.pack.약재=(s.pack.약재||0)+1;break;
+   case '임':s.favor=C(s.favor+5);break;
+   case '가':if(k.clan)k.glory+=6;else K.bond(s,n,5,6);break;
+   case '금':k.wealth+=7;break;
+   case '별':K.leave(s,n);break;
+   case '뜻':k.future={plan:true,fid:s.fid,date:T(s)};t.attitude='동행 의향';break
+  }
+ }
+};
+K.answer=(s,token,choice)=>{
+ const k=s.kin8,q=K.pending(s);
+ if(G.required(s)||!q||q.kind==='baby'||q.token!==token||!K.routes(s,q)[choice])return false;
+ const {n,id,kind}=q,t=K.tie(s,n),c=G.context(s,q.title,K.routes(s,q)[choice]);c.ticks=1;
+ let code='';
+ if(kind==='visit'){
+  if(!choice&&!K.join(s,n))return false;
+  if(choice===1){K.bond(s,n,28,24);code='지'}
+  if(choice===2){if(!G.ruler(s))return false;k.recommended=n;code='임신'}
+  if(choice>=3){t.decline=T(s)+(choice===4?90:24);code=choice===3?'친':'심'}
+ }else if(kind==='warning'){
+  if(choice)K.leave(s,n);else {t.loyal=45;t.grievance='';code='신'}
+ }else if(kind==='episode'){
+  if(k.seen[id])return false;k.seen[id]=choice+1;code=K.scenes[id].routes[choice][1]
+ }else{
+  const a=k.arcs[id]??={n,step:0,route:[]};
+  if(a.done||a.n!==n)return false;
+  a.route.push(choice);a.step++;a.due=T(s)+4;
+  if(a.step===3){
+   a.done=K.arcs[id].ends[choice][0];code=K.arcs[id].ends[choice][1]+(a.route[1]?'신':'명');
+   if(id===19&&choice){k.future={plan:false,fid:s.fid,date:T(s)};t.attitude='현 세력 잔류'}
+  }else code=a.step===1?(choice?'신':'친'):(choice?'교':'통')
+ }
+ effects(s,n,code,c);K.note(s,q.title+' · '+c.choice,k.arcs[id]?.done&&kind==='arc'?8:1);
+ c.notes.push(K.name(s,n)+' · '+c.choice);
+ k.event=null;k.next=T(s)+(kind==='arc'?5:8);return c
+};
+})();
+
+;
+(()=>{
+const G=SG,K=G.Kin,T=G.ticks,E=x=>G.escape(String(x??''));
+const roof='<svg viewBox="0 0 200 110" aria-hidden="true"><circle cx="145" cy="36" r="29" fill="#fbd784"/><path fill="#8fa593" d="M0 105L54 50l24 17 20-31 38 33 34-17 30 13v45H0"/><path fill="#082825" d="M0 101l21-11 19 3 26-12 35 9V67l-24-6q26 0 45-20l4-12 4 12q20 20 45 20l-24 6v21l24-4 25 10v16H0"/><path fill="#ffdb87" d="M108 68h9v18h-9zm13 0h9v18h-9zm13 0h9v18h-9z"/></svg>';
+const names=['무장형','책사형','지휘관형','문관형','인덕형','균형형','자율 성장'],edu=['무술','병법','지휘','정치','교섭','균형 교육','자율 성장'];
+const loyalty=x=>['이탈 위험','불안정','동행','신뢰','충성','생사 동행'][[20,40,60,80,95].filter(v=>x>=v).length];
+const friend=x=>['낯선 인물','아는 사이','동료','친구','절친','각별한 인연'][[20,40,60,80,95].filter(v=>x>=v).length];
+K.ui=(s,raw,{dialog,save,ask,act,render,outcome,select,toast,$})=>{
+ const k=K.init(s),[,op,n='',x='',y='']=raw.split(':'),id=Number(n),z=Number(x),m=s.stats;
+ const p=K.profile(s,n),t=k.ties[n],a=K.people[n],team=K.list(s),oath=k.oaths[k.id]||[],wife=K.spouse(s),children=K.childIDs(s),q=K.pending(s);
+ const b=(link,label,hi=false)=>G.btn('k8:'+link,label,hi?'primary':''),go=link=>act('k8:'+link),value=key=>$(key)?.value||'';
+ const sel=(key,arr,v)=>select(key,arr.map((label,i)=>[i,E(label)]),v);
+ const close=G.btn('close','닫기','dark'),back=(link='home')=>b(link,'돌아가기')+close;
+ const page=(title,html,nav=back())=>dialog(title,'<section class="v7 kin8 '+(op==='team'?'team8':'')+'">'+html+'</section>',nav);
+ const issue=(txt='조건이나 현재 위치가 바뀌었습니다.')=>toast(txt);
+ const done=(ok,next,msg='변경 기록을 저장했습니다.')=>{
+  if(!ok)return issue();
+  if(!save())return dialog('저장 실패','저장 공간을 확인하세요. 변경 내용은 현재 창에만 남아 있습니다.',G.btn('slots','저장 관리')+close);
+  render();if(next)go(next);if(msg)toast(msg)
+ };
+ const spend=c=>{if(c)outcome(G.complete(s,c),'인연');else issue('아직 상대의 동의나 행동 조건이 충분하지 않습니다.')};
+ const portrait=n=>n===k.id?G.sd('검객','',s):k.kids[n]?G.sd('검객','',{...s,name:k.kids[n].name,look:G.look51(k.kids[n].name),equip:{},kin8:{born:k.kids[n].born}}):G.portrait(K.name(s,n));
+ const head=(tag,title,sub,who,seal='緣')=>'<div class="mast8">'+roof+(who?portrait(who):'<i class="stamp8">'+seal+'</i>')+'<div><small>'+E(tag)+'</small><strong>'+E(title)+'</strong><span>'+E(sub)+'</span></div></div>';
+ const cell=(l,sub,button='',face='')=>'<div class="cell8">'+face+'<div><strong>'+l+'</strong><small>'+sub+'</small></div>'+button+'</div>';
+ const grid=h=>'<div class="grid8">'+h+'</div>',list=h=>'<div class="list8">'+h+'</div>',note=h=>'<div class="brief8">'+h+'</div>';
+ const meter=v=>'<div class="meter8"><i style="width:'+G.clamp(v)+'%"></i></div>';
+ const stats=who=>'<div class="strip8">'+G.K.map((v,i)=>'<div>'+G.labels[v]+'<b>'+K.effective(s,who,i)+'</b></div>').join('')+'</div>';
+ const buttons=[['home','전체 인맥'],['friends','친구'],['oaths','의형제'],['team','가신'],['family','가족'],['favorites','관심 인물']];
+ const tabs='<nav class="tabs8">'+buttons.map(([l,label])=>b(l,label,l===op)).join('')+'</nav>';
+ const foot=b('clan','가문 · 저택')+b('gear','장비 대장')+close;
+ const title=n=>E(K.name(s,n));
+ const job=t=>t?.job?t.job.title+' · '+Math.max(0,t.job.due-T(s))*10+'일 남음':t?.hurt>T(s)?'치료 중':t?.away?'다른 세력 근무':'대기';
+ const card=n=>{
+  const r=K.profile(s,n),v=k.ties[n];if(!r)return '';
+  const key=G.K.reduce((a,b)=>r[a]>=r[b]?a:b);
+  return cell(title(n)+'　'+G.labels[key]+' '+r[key],(!r.alive?'활동 불가':v?.swornIn?K.roles[v.role]+' · 충성 '+v.loyal+'　<br>'+E(job(v)):E(r.place)+' · '+r.age+'세 · '+friend(r.bond)+'<br>'+(r.hist?'역사 인물':K.people[n]?'창작 인재':'가족')),b('detail:'+n,'상세'),portrait(n))
+ };
+ const detail='detail:'+n;
+ if(['home','friends','oaths','team','favorites'].includes(op)){
+  const locals=K.locals(s),all=[...new Set([...locals,...Object.keys(k.ties),...Object.keys(s.bonds),...s.favorites])].filter(n=>n!==k.id&&!k.kids[n]&&!k.elders[n]&&K.profile(s,n)?.alive);
+  const ids=op==='friends'?all.filter(n=>K.profile(s,n).bond>=60):op==='oaths'?oath:op==='favorites'?[...s.favorites,...Object.keys(k.ties).filter(n=>k.ties[n].star)]:op==='team'?team:all;
+  const header=head(G.date(s)+'　·　'+s.city,op==='team'?'개인 가신단':op==='oaths'?'의형제 '+oath.length+' / 5':s.name+'의 인연록',G.rankName(s)+'　가신 '+team.length+' / '+K.cap(s)+'　명성 '+m.fame);
+  const empty={team:'십장부터 모집할 수 있습니다. 같은 도시에 있는 인재와 교류한 후 상세에서 합류를 제안하세요.',oaths:'성인 친구와 친밀도 75, 신뢰 45 이상을 쌓고 동의를 얻어 결의합니다. 소속은 바뀌지 않습니다.',friends:'친밀도 60부터 친구로 표시됩니다.'};
+  return page(op==='team'?'가신 '+team.length+' / '+K.cap(s):'인맥',header+tabs+(q?b('story','인연 소식 · '+E(q.title),q.urgent):'')+(op==='team'?grid(b('lesson','집단 지도')+b('auto','자동 위임')):op==='home'?grid(G.btn('social','역사 인물 찾기')+b('prefs','방문 설정')):'')+list(ids.map(card).join('')||note(empty[op]||'아직 기록된 인물이 없습니다.'))+(op==='home'?b('journal','인연 이야기 기록'):''),foot)
+ }
+ if(op==='detail'&&p){
+  const local=K.local(s,n),ready=K.ready(s,n),why=K.refusal(s,n);
+  const header=head(p.hist?'역사 인물 · '+(G.factions[p.fid]?.name||'재야'):a?'창작 인재 · '+K.fields[a.field]+'형':'가족',p.name+'　'+p.age+'세',p.place+' · '+p.personality+' · '+p.trait,n);
+  const bio=a?note(E(a.story)+'<small>'+a.city+' 출신 · '+a.sex+' · '+['일반','유망','뛰어난 인재','천재','희귀'][a.tier]+' · '+a.value+' 중시 · '+a.prefers+' 선호</small>'):'';
+  const status=cell(oath.includes(n)?'의형제':wife===n?'배우자':friend(p.bond),'친밀 '+p.bond+'　신뢰 '+p.trust+'　'+(a?'잠재력 '+p.cap:'')+(t?.swornIn?'<br>'+loyalty(t.loyal)+' · 충성 '+t.loyal+meter(t.loyal):''),!p.hist?b('star:'+n,t?.star?'★ 관심':'☆ 관심'):G.btn('npc:'+n,'인물 정보'));
+  const assigned=(s.armory8?.list||[]).filter(it=>it.owner===n).map(it=>E(it.name)+' +'+it.level);
+  const role=t?.swornIn?cell(K.roles[t.role]+' · '+E(job(t)),'전공 '+t.merit+' · '+names[t.focus]+' · 독립 '+E(t.attitude)+'<br>'+E(t.skills.join(' · ')||'습득 특기 없음')+'<br>'+'지급 장비 · '+(assigned.join(' / ')||'없음')+'<br>'+E(t.last||'')):'';
+  const actions=t?.swornIn?grid((ready?b('role:'+n,'역할 · 육성')+b('mission:'+n,'임무 위임',true):'')+b('gear:'+n,'장비 지급·회수')+(ready?b('interact:'+n+':gift','포상 4냥 · 10일'):'')+(t.hurt>T(s)?b('interact:'+n+':heal','치료 4냥 · 10일'):'')+(!t.job?b('leave:'+n,'가신 해제'):'')):(why?note(E(why)):b('join:'+n,'개인 가신 합류 제안',true));
+  const connect=local&&K.open(s)&&!t?.job&&!k.elders[n]?grid(b('interact:'+n+':meet','교류 · 10일')+b('interact:'+n+':aid','고민 상담 · 10일')+(p.bond>=40?b('study:'+n,'합동 수련'):'')+(K.oathOK(s,n)?b('pledge:'+n,'의형제 결의',true):'')+(K.match(s,n)&&!k.promise?b('promise:'+n,'혼인 제안',true):'')):'';
+  return page('인연 상세',header+'<div class="pane8"><div>'+stats(n)+status+bio+'</div><div>'+role+actions+connect+'</div></div>'+(local&&!wife&&!p.hist&&!k.kids[n]?'<small>혼인은 두 성인의 친밀 70 · 신뢰 55 이상과 상호 동의가 필요합니다.</small>':''),back(t?.swornIn?'team':'home'))
+ }
+ if(op==='star'){K.mark(s,n);const v=K.tie(s,n);v.star=!v.star;return done(true,'favorites')}
+ if(['join','pledge','promise','leave'].includes(op)&&p){
+  const lines={join:['가신 합류',p.name+' · 저도 함께 걷고 싶습니다. 정식 관직이나 병력 지휘권은 별도입니다.','받아들인다'],pledge:['의형제 결의','한쪽이 위기에 처하면 서로 돕고 각자의 주군을 존중합니다. 10일이 지납니다.','결의한다'],promise:['혼인 제안','두 사람이 모두 동의하면 혼례를 준비합니다. 10일이 지납니다.','뜻을 전한다'],leave:['가신 해제','지급 장비가 돌아오고 개인 가신 관계가 끝납니다.','해제한다']};
+  const [h,desc,ok]=lines[op];
+  return page(h,head('인연 · '+s.city,p.name,friend(p.bond)+' · 신뢰 '+p.trust,n)+note(E(desc))+(op==='pledge'?'<small>결의를 맺어도 지휘권이나 재산은 바뀌지 않습니다.</small>':''),b(detail,'취소')+b(op==='join'?'take:'+n:op==='leave'?'release:'+n:'interact:'+n+':'+(op==='pledge'?'swear':'promise'),ok,true))
+ }
+ if(op==='take')return done(K.join(s,n),'team','가신이 합류했습니다.');
+ if(op==='release')return done(K.leave(s,n),'team');
+ if(op==='interact')return spend(K.interact(s,n,x,+y));
+ if(op==='study'||op==='lesson'){
+  const single=op==='study';
+  return page('합동 지도',note('한 번에 10일이 지납니다. 주인공의 기본 능력치 85부터 지도할 수 있으며 95부터 효과가 향상됩니다.')+G.K.map((v,i)=>cell(G.labels[v]+' '+m[v],single?'함께 수련':'임무 중인 가신 제외',(single?b('interact:'+n+':study:'+i,'수련'):'')+(m[v]>=85&&(single?t?.swornIn:true)?b(single?'interact:'+n+':guide:'+i:'teach:'+i,'지도',true):''))).join(''),back(single?detail:'team'))
+ }
+ if(op==='teach')return spend(K.lesson(s,id));
+ if(op==='role'&&t?.swornIn){
+  const units=G.L.sync(s).units.filter(u=>u.size);
+  return page('역할 배정',head('개인 가신 · '+K.roles[t.role],p.name,'충성 '+t.loyal+' · 전공 '+t.merit,n)+stats(n)+'<label>가신 역할'+sel('role8',K.roles,t.role)+'</label><label>부대 지휘관으로 배정할 때'+select('unit8',units.length?units.map(u=>[u.id,E(u.name)+' · '+u.size+'명']):[[0,'직속 부대 없음']],t.unit)+'</label><label>육성 방향'+sel('focus8',names,t.focus)+'</label><details><summary>역할별 효과 12종</summary>'+K.roles.map((r,i)=>cell(r,K.perks[i])).join('')+'</details>',b(detail,'취소')+b('set:'+n,'배정 확정',true))
+ }
+ if(op==='set'){
+  if(!K.role(s,n,+value('role8'),+value('unit8')))return issue('직속 부대와 다른 지휘관의 배정 상태를 확인하세요.');
+  t.focus=+value('focus8');return done(true,detail)
+ }
+ if(op==='mission'){
+  const jobs=K.jobs.map((_,i)=>K.plan(s,n,i)).filter(Boolean);
+  return page('임무 위임',head(K.roles[t.role],p.name,'재산 '+m.gold+'냥 · 배정 군비 '+s.budget+'냥',n)+list(jobs.map(j=>cell(E(j.title)+' · '+j.time*10+'일',E(j.city)+' · '+j.chance+'% · '+(j.issuer?'부상 위험':'저위험')+'<br>'+j.desc+'<br>재산 '+j.gold+'냥 / 군비 '+j.budget+'냥',b('send:'+n+':'+j.i,'위임'))).join(''))+note('수락한 일반 정찰·호송만 위임 가능 · 백인장과 신임 45 이상, 임지와 남은 기한을 확인합니다.'),back(detail))
+ }
+ if(op==='send')return done(K.dispatch(s,n,z),detail,'임무 배정 완료');
+ if(op==='auto')return page('가신 자동 위임',note('매월 가신별로 하나씩 배정합니다. 허용액은 누적 잔액이며 자동으로 충전되지 않습니다.')+grid('<label>개인 재산 한도<input type="number" min="0" id="cash8" value="'+k.auto.gold+'"></label><label>배정 군비 한도<input type="number" min="0" id="budget8" value="'+k.auto.budget+'"></label>')+team.map(n=>'<label>'+title(n)+select('auto8'+n,[[-1,'위임 안 함'],[0,'부대 훈련'],[1,'군량 보충'],[3,'인재 탐색'],[5,'저택 관리'],[9,'자녀 교육'],[10,'허가된 일반 군령']],k.auto[n]??-1)+'</label>').join('')+'<details><summary>최근 보고</summary>'+k.notes.map(E).join('<br>')+'</details>',back('team')+b('autoSave','저장',true));
+ if(op==='autoSave'){
+  const cash=v=>G.clamp(Math.floor(+value(v)||0),0,999999);k.auto={gold:cash('cash8'),budget:cash('budget8')};
+  for(const n of team)if(+value('auto8'+n)>=0)k.auto[n]=+value('auto8'+n);
+  return done(true,'team')
+ }
+ if(op==='gear'){
+  const arm=K.inventory(s),only=t?.swornIn?n:'',destination='gear:'+only;
+  const cards=arm.list.filter(i=>!only||!i.owner||i.owner===only).sort((a,b)=>Number(b.owner===only)-Number(a.owner===only)).map(i=>{
+   const g=G.items[i.name],worn=K.worn(s,i),price=G.L.price(s,i.name,i.level);
+   const label=E(G.L.item(s,i.name).display)+' +'+i.level+'　#'+i.id;
+   const r=(key,label,hi)=>b('item:'+i.id+':'+key+':'+(only||i.owner||'')+':'+i.level,label,hi);
+   const wear=i.owner?title(i.owner):worn?'주인공':'보관 중';
+   return '<div>'+cell(label,wear+' · 전공 '+i.credit+' · '+(i.lock?'잠김 ':'')+(i.fav?'★ 관심':'')+'<br>'+G.labels[g.key]+' +'+Math.round(g.value*[100,105,110,116,123,130][i.level])/100,
+    i.owner?r('return','회수'):only&&!worn&&!g.custom?r('give','지급',true):r('wear',worn?'해제':'장착'),G.itemIcon(i.name))+
+    '<details><summary>개별 관리 · '+(i.level===5?'강화 완료':'강화 '+price+'냥')+'</summary>'+grid((!g.custom?r('lock',i.lock?'잠금 해제':'잠금'):'')+r('fav',i.fav?'관심 해제':'즐겨찾기')+(i.level<5?r('temper','강화 '+price+'냥'):'')+(!i.owner&&!worn&&!g.custom&&!G.heirlooms[i.name]&&!i.lock&&!i.fav?r('sell','판매 '+G.price(s,i.name,true)+'냥'):''))+'</details></div>'
+  }).join('');
+  return page('개별 장비 대장',head('보유 '+arm.list.length+'점 · 재산 '+m.gold+'냥',only?p.name+'에게 지급':'장비 보관실',only?'같은 부위는 먼저 회수하세요.':'가신 상세에서 지급할 수 있습니다.',only,'庫')+list(cards||'보관 중인 장비가 없습니다.')+'<details><summary>지급 · 회수 기록</summary>'+arm.history.map(E).join('<br>')+'</details>',back(only?detail:'home')+G.btn('gear','기존 장비'))
+ }
+ if(op==='item'){
+  const item=s.armory8.list.find(i=>i.id===id);if(!item)return issue();
+  const dest='gear:'+y,apply=()=>done(K.gear(s,x,id,x==='temper'?+raw.split(':')[5]:y,true),dest);
+  if(x==='sell'||x==='give'&&(item.fav||item.lock))return ask('개별 장비 확인',E(item.name)+' #'+id+' · '+(x==='sell'?'판매하면 되돌릴 수 없습니다.':'잠금 또는 관심 장비입니다. '+title(y)+'에게 지급할까요?'),apply,'k8:'+dest,x==='sell'?'판매':'지급');
+  return apply()
+ }
+ if(op==='prefs')return page('인연 설정',note('이미 만난 인물과 맺은 관계는 유지됩니다. 새로운 창작 인재의 출현을 조절합니다.')+sel('freq8',['등장 안 함','지역 등장 및 방문','방문만'],k.frequency),back()+b('frequency','저장',true));
+ if(op==='frequency'){k.frequency=+value('freq8');return done(true,'home')}
+ const duo=n=>'<div class="photo8"><div>'+portrait(k.id)+title(k.id)+'</div><i>結</i><div>'+portrait(n)+title(n)+'</div></div>';
+ if(op==='family'){
+  const spouse=wife&&K.profile(s,wife);
+  return page('가족',tabs+(wife?duo(wife)+cell(title(wife)+' · '+spouse.age+'세',spouse.alive?'혼인 '+Math.floor((T(s)-k.married)/36)+'년 · 신뢰 '+spouse.trust:'활동 종료',b('detail:'+wife,'상세')):k.promise?duo(k.promise)+b('wedding','혼례 준비',true):note('혼인은 선택 사항입니다. 성인과 인연을 쌓으면 인물 상세에서 제안할 수 있습니다.'))+
+   (spouse?.alive?'<details open><summary>가족 생활</summary>'+grid('<label>배우자 활동'+sel('spouse8',['기존 활동','저택 관리','가문 재정','교육','교류'],k.spouseRole||0)+'</label><label>자녀 계획'+sel('birth8',['비활성화','자녀 희망','자연스러운 성장'],k.birth)+'</label>')+b('familySave','함께 결정하기')+'</details>'+(k.baby?b('baby','출생 · 이름 정하기',true):k.due?'<small>가족을 맞이할 준비 중입니다.</small>':''):'')+
+   '<h3>자녀 '+children.length+'명</h3>'+list(children.map(n=>{const child=K.profile(s,n);return cell(title(n)+' · '+child.age+'세',K.stage(child.age)+' · '+E(child.age<18?edu[k.kids[n].focus]:k.kids[n].career),b('child:'+n,child.age<18?'교육':'진로'),portrait(n))}).join('')||'자녀가 없습니다.')+grid(b('tree','가족 관계도')+b('heirs','계승')),foot)
+ }
+ if(op==='familySave'){
+  const v=+value('spouse8'),p=K.profile(s,wife);if(!p?.alive||!K.open(s))return issue();
+  if((v===3&&p.int<45)||(v===2&&p.pol<45)||(v===4&&p.cha<45))return issue('배우자가 자신의 적성에 맞는 다른 일을 원합니다.');
+  k.spouseRole=v;return done(K.birth(s,+value('birth8')),'family')
+ }
+ if(op==='tree')return page('가족 관계도',Object.keys(k.pairs).filter(n=>n==='h0'||k.kids[n]).map(n=>cell(title(n)+(k.elders[n]?(k.elders[n].alive?' (은퇴)':' (작고)'):'')+'　♡　'+title(k.pairs[n]),'자녀　'+(Object.entries(k.kids).filter(([,a])=>a.parents.includes(n)).map(([id])=>title(id)).join(' · ')||'없음'))).join('')||title(k.id),back('family'));
+ if(op==='wedding'&&k.promise)return page('두 사람의 혼례',duo(k.promise)+note('혼인 후에도 각자의 일과 소속을 유지합니다. 자녀 계획은 기본적으로 꺼져 있습니다.')+list(K.weddings.map((h,i)=>cell(h,K.fees[i]+'냥 · 명성 +'+[0,2,4,5][i]+(i===3?' · 신임 70 필요':''),b('wed:'+k.promise+':'+i,'선택',!i))).join('')),b('break','약속 취소')+b('family','나중에'));
+ if(op==='break'){k.promise=null;return done(true,'family')}
+ if(op==='wed')return ask('혼인 확인',title(n)+'와 '+K.weddings[z]+'를 올립니다. 재산 '+K.fees[z]+'냥을 사용합니다.',()=>done(K.wed(s,n,z),'family','혼례를 마쳤습니다.'),'k8:wedding','혼인한다');
+ if(op==='baby'||op==='story'&&q?.kind==='baby')return page('새로운 가족',head('가족 · '+G.date(s),'아이의 첫 이름','이름을 정하면 가문 기록에 남습니다.',null,'福')+'<label>자녀 이름<input id="name8" maxlength="12" value="'+E(Array.from(s.name)[0]+['하연','서진','유하','윤재','은호'][k.seq%5])+'"></label>',back('family')+b('welcome','이름 확정',true));
+ if(op==='welcome')return done(K.welcome(s,value('name8')),'family');
+ if(op==='child'&&children.includes(n)){
+  const a=k.kids[n],tutors=K.tutors(s);
+  return page('자녀 · '+K.stage(p.age),head(a.year+'년생 · '+p.age+'세',p.name,a.persona+' · '+a.talent,n)+stats(n)+note('부모 '+a.parents.map(title).join(' · ')+'　잠재력 '+p.cap)+
+   (p.age<18?'<label>교육 방향'+sel('direction8',edu,a.focus)+'</label><label>지도자'+select('tutor8',[...new Set(tutors)].map(id=>[id,id==='teacher'?'일반 교사':title(id)]),a.tutor)+'</label><small>6세부터 생일마다 성장합니다. 지도자가 자리를 비우면 교사가 대신합니다. 성인이 되기 전에는 전투에 참여할 수 없습니다.</small>'+b('educate:'+n,'교육 설정 저장',true):
+    a.career==='가족'?grid(['가문 일원','가신으로 합류','세력 문관','가문 책사'].map((v,i)=>b('career:'+n+':'+i,v)).join(''))+note('문관은 정치 60 · 신임 40, 책사는 지력 65가 필요합니다.'):note(a.career)+b('detail:'+n,'인물 상세')),back('family'))
+ }
+ if(op==='educate'&&K.young(s).includes(n)){
+  const a=k.kids[n];a.focus=+value('direction8');a.tutor=value('tutor8');return done(true,'family')
+ }
+ if(op==='career')return done(K.career(s,n,z),'family');
+ if(op==='clan'){
+  const c=k.clan;
+  return page('가문과 저택',(c?head(K.clans[K.grade(s)]+'　·　'+c.year+'년 창설',c.name+'　가주 '+s.name,'가문 명성 '+k.glory+' · 승전 '+k.credit,null,K.crests[c.crest]):head('가문 창설','나의 문장과 이름','가족이나 가신 없이도 창설할 수 있습니다.',null,'家')+grid('<label>가문 이름<input id="clan8" maxlength="12" value="'+E(Array.from(s.name)[0])+'씨"></label><label>문장'+sel('crest8',K.crests,0)+'</label>')+b('establish','무료 창설',true))+
+  cell(K.homes[k.home],'가신 '+team.length+'명 · 자녀 '+children.length+'명 · 개인 '+m.gold+'냥<br>가문 금고 '+k.wealth+'냥 · 군비 '+s.budget+'냥',b('estate','저택'))+(k.wealth?b('withdraw','가문 금고에서 '+k.wealth+'냥 인출'):'')+grid(b('family','가족')+b('team','가신')+b('heirs','후계자')+b('journal','가문 역사'))+note('직속대 '+(s.legion?.units.map(v=>E(v.name)).join(' · ')||'없음')+'<br>가보 '+Object.values(s.equip).map(E).join(' · ')+(k.future?'<br>훗날의 선택 · '+(k.future.plan?'독립 준비':'주군 지지'):'')),back())
+ }
+ if(op==='withdraw'&&K.open(s)&&k.wealth&&m.gold+k.wealth<=999999999){m.gold+=k.wealth;k.wealth=0;return done(true,'clan')}
+ if(op==='establish')return done(K.establish(s,value('clan8'),+value('crest8')),'clan');
+ if(op==='estate'){
+  const facilities=[['가족 거처','family','가족과 교육'],['장비 보관실','gear','보관 · 지급'],['가신 숙소','team','역할 관리'],['회의실','auto','자동 위임'],['무술 수련장','lesson','수련 경험 증가'],['병법 서재','family','연간 교육 향상'],['정원','friends','우정 관리'],['교육실','family','강사 선택'],['마구간','gear','명마 관리'],['전공 전시실','journal','가문 기록']];
+  return page('개인 저택',head('거처 '+(k.home+1)+'단계',K.homes[k.home],'개인 재산 '+m.gold+'냥 · 유지비 없음',null,'宅')+(k.home<5?b('expand:'+k.home,K.homes[k.home+1]+' 확장 · '+K.price(s)+'냥',true):'')+list(facilities.map(([l,r,d],i)=>cell(l,d,i<2+k.home*2?b(r,'이동'):'확장 필요')).join('')),back('clan'))
+ }
+ if(op==='expand')return ask('저택 확장',K.price(s)+'냥을 사용합니다.',()=>done(K.expand(s,id),'estate'),'k8:estate','확장');
+ if(op==='heirs')return page('가문 계승',head('가주 · '+s.name,k.clan?.name||'가문 미창설','성인 자녀만 선택할 수 있습니다.',null,'承')+note('계승 후 개인 재산 전액과 장비, 저택, 부대 전통을 이어받습니다. 병력과 군비를 반납하고 계급은 처음부터 시작합니다. 가신과의 신뢰도 새로 쌓습니다.')+K.heirs(s).map(n=>cell(title(n),K.profile(s,n).age+'세 · '+E(k.kids[n].talent),b('inherit:'+n,'계승',true),portrait(n))+stats(n)).join('')+'<small>가문 창설 후 전투, 긴급 소집, 위임 임무와 여행이 끝나면 계승할 수 있습니다.</small>',s.end?close:back('clan'));
+ if(op==='inherit')return ask('가주를 바꿀까요?',title(n)+'의 능력과 재능으로 이어갑니다. 이 선택은 되돌릴 수 없습니다.',()=>done(K.inherit(s,n),'clan','새로운 가주가 되었습니다.'),'k8:heirs','계승 확정');
+ if(op==='journal')return page('가문 역사',note('독립 사건 '+Object.keys(k.seen).length+' / 120　·　이야기 '+Object.values(k.arcs).filter(x=>x.done).length+' / 20')+K.arcs.map(a=>{const v=k.arcs[a.id];return v?cell(a.title,E(v.done||v.step+' / 3 · 다음 만남을 기다리는 중')):''}).join('')+'<h3>연대기</h3>'+k.history.map(E).join('<br>'),back('clan'));
+ if(op==='story'&&q){
+  const e=K.arcs[q.id],arc=q.kind==='arc'&&k.arcs[q.id],t=k.ties[q.n];
+  const hint=q.kind==='visit'?(K.people[q.n]?.story||'이곳에서 새 길을 찾고 있습니다.')+' · '+(K.refusal(s,q.n)||'뜻을 함께하고 싶습니다.'):q.kind==='warning'?(t.grievance||'신뢰가 흔들리고 있습니다.'):q.kind==='episode'?K.groups[K.scenes[q.id].group]:!arc?e.start:arc.step===1?arc.route[0]?e.two:e.one:'지난 결정 · '+(arc.route[1]?e.b:e.a);
+  return page('인연 이야기',head(q.kind==='arc'?'연속 이야기　'+((arc?.step||0)+1)+' / 3':G.date(s),q.title,K.name(s,q.n)+' · '+s.city,q.n)+note(E(hint))+K.routes(s,q).map((l,i)=>q.kind==='visit'&&(!i&&K.refusal(s,q.n)||i===2&&!G.ruler(s))?'':b('answer:'+q.token+':'+i,E(l),!i)).join('')+'<small>선택에 10일이 걸립니다.</small>',(k.kids[q.n]&&K.profile(s,q.n).age<18?b('child:'+q.n,'자녀 정보'):b('detail:'+q.n,'인물 상세'))+b('defer:'+q.token,'보류'))
+ }
+ if(op==='defer'&&q&&id===q.token){k.held={...k.event,until:T(s)+9};k.event=null;k.next=T(s)+9;return done(true,'home')}
+ if(op==='answer')return spend(K.answer(s,id,z));
+ issue()
+};
+})();
+
 </script>
 <script>(()=>{
 let ctx;
@@ -10749,7 +11898,7 @@ function titleScreen(sound){
    ${[['new','new','새 인생 시작'],['slots','save','이어하기'],['book','book','엔딩 도감']].map(([a,i,l])=>`<button class="brush" data-act="${a}">${icon(i)}<span>${l}</span><b></b></button>`).join('')}
   </nav></section>
   <button class="how" data-act="help">${icon('help')}게임 방법</button>
-  <small class="version">V0.7 · 천하무쌍</small>`;
+  <small class="version">V0.8 · 난세의 인연</small>`;
 }
 function portrait(name,group=''){return SG.sd(name,group)}
 function effect52(c){
@@ -10896,7 +12045,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
  }
  function social(reset=true){
   if(reset){filter='active';query=''}
-  dialog('인맥',`<div class="row"><input id="query" type="text" placeholder="이름, 자, 세력" aria-label="인물 찾기" value="${esc(query)}">${select('filter',[['active','활동 인물'],['local','현재 도시'],['friend','아군'],['enemy','적군'],['neutral','중립'],['free','재야'],['known','지인'],['here','같은 세력'],['out','영입 후보'],['master','스승 후보'],['staff','직속 부하'],['rival','라이벌'],['prisoner','포로'],['fav','관심 인물']],filter)}</div><div id="people"></div>`);
+  dialog('인맥',btn('k8:home','인연록 · 가신 · 가족 · 저택','primary')+`<div class="row"><input id="query" type="text" placeholder="이름, 자, 세력" aria-label="인물 찾기" value="${esc(query)}">${select('filter',[['active','활동 인물'],['local','현재 도시'],['friend','아군'],['enemy','적군'],['neutral','중립'],['free','재야'],['known','지인'],['here','같은 세력'],['out','영입 후보'],['master','스승 후보'],['staff','직속 부하'],['rival','라이벌'],['prisoner','포로'],['fav','관심 인물']],filter)}</div><div id="people"></div>`);
   showList();$('query').oninput=e=>{query=e.target.value.trim();showList()};$('filter').onchange=e=>{filter=e.target.value;showList()};
  }
  function npc(n,via=false){
@@ -10904,7 +12053,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
   const s=get(),p=G.person(s,n),isStaff=s.staff.includes(n),fav=s.favorites.includes(n);
   const buttons=keys=>keys.map(key=>command({name:n,key})).join('');
   const mentor=G.fields52(s,p),same=p.fid===s.fid;
-  dialog(n+' · '+p.relation,`<div class="identity">${portrait(n)}<div><b>${p.name}</b> ${p.courtesy==='-'?'':p.courtesy} · ${esc(p.post)}<small>${F[p.fid]?.name||'재야'} · ${p.place} · ${status(p)}${isStaff?' · 직속':''}${s.retainers.includes(n)?' · 가신':''}</small></div></div>
+  dialog(n+' · '+p.relation,btn('k8:detail:'+n,'인연 맺기 · 가신 · 결의')+`<div class="identity">${portrait(n)}<div><b>${p.name}</b> ${p.courtesy==='-'?'':p.courtesy} · ${esc(p.post)}<small>${F[p.fid]?.name||'재야'} · ${p.place} · ${status(p)}${isStaff?' · 직속':''}${s.retainers.includes(n)?' · 가신':''}</small></div></div>
    <div class="note">${G.alive(s,n)?G.npcAge(s,n)+"세 · ":""}현재 활동 · ${G.busy(s,n)||G.escape(s.realm.posts[n]?.job||'휴식')}<br>${p.personality} · ${p.trait} · ${p.signature||p.reason}<br>잠재력 · ${G.K.map(k=>G.labels[k]+' '+G.ceiling(n,k)).join(' · ')}${Object.keys(s.owners).filter(k=>s.owners[k]===n).map(k=>' · '+k).join('')}<br>${G.K.map(k=>G.labels[k]+' '+p[k]).join(' · ')}</div>
    <div class="grid2 pairs">${[['친밀도',p.bond],['신뢰',p.trust],['경쟁심',p.rival],['야심',p.ambition],['충성',p.loyalty],['만족',p.sat],['공적',p.merit],['문하 수련',(p.lessons||0)+'회']].map(([k,v])=>pair(k,v)).join('')}</div>
    ${p.alive?btn('map:'+p.place,p.place===s.city?'현재 위치 · 지도':p.place+' 이동 경로 · '+(G.routes(s)[p.place]?.time||'–')+'순','dark'):''}
@@ -10945,7 +12094,7 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
 const G=SG,{btn,items,gear,slots}=G;
 const effect=(t,v)=>!v?'없음':['강공·반격·필살 피해 +'+3*v+'%','전투 피해 −'+3*v+'%','험로 시간 단축 · 후퇴 +'+v*6+'%p','지력 경험 +'+v*6+'%','회유 +'+v*2+'%p'][t];
 function recommend(s,k){
- const options=Object.keys(s.pack).map(n=>G.L.item(s,n)).filter(Boolean);
+ const options=Object.keys(s.pack).filter(n=>G.Kin.available(s,n)).map(n=>G.L.item(s,n)).filter(Boolean);
  const weight={str:[4,2,1,0,0],int:[0,0,0,5,1],cmd:[1,3,3,1,0],pol:[0,0,1,2,4],cha:[0,0,0,1,5]};
  const score=a=>a.value*((a.key===k?5:1)+(weight[k]?.[a.t]??2))+(a.extra||0)*(a.sub===k?5:1);
  const out={};
@@ -10962,13 +12111,13 @@ G.compareKit=(s,n)=>{
 G.kitView=({dialog,get,save,back,select,sound,toast})=>{
  let type='all',sort='grade',focus='all';
  function show(s,shop=false){
-  let rows=shop?G.shelf(s):Object.keys(s.pack).reverse().filter(n=>type==='all'||(items[n]?String(items[n].t):'goods')===type);
+  let rows=shop?G.shelf(s):Object.keys(s.pack).filter(n=>G.Kin.available(s,n)).reverse().filter(n=>type==='all'||(items[n]?String(items[n].t):'goods')===type);
   if(!shop)rows.sort((a,b)=>(s.acquired[b]||0)-(s.acquired[a]||0));
   if(sort==='grade')rows.sort((a,b)=>(items[b]?.grade??-1)-(items[a]?.grade??-1));
   const slot=t=>`<button class="socket" data-act="kitType:${t}">${G.itemIcon(s.equip[t],t)}<span>${slots[t]}<b class="g${items[s.equip[t]]?.grade}">${G.L.item(s,s.equip[t])?.display||'미착용'}</b></span></button>`;
   const gearScore=G.K.map(k=>`<tr><th>${G.labels[k]}</th><td>${s.stats[k]}</td><td>+${G.gearBonus(s,k)}</td><th>${G.effective(s,k)}</th></tr>`).join('');
   const selector=(id,list,val)=>select(id,Object.entries(list),val);
-  dialog(shop?'시장 · '+s.city:'장비와 소지품',`<div class="row"><b>개인 재산 ${s.stats.gold}냥</b>${btn(shop?'gear':'shop',shop?'보유품 판매':'시장으로')}</div>
+  dialog(shop?'시장 · '+s.city:'장비와 소지품',`${shop?'':btn('k8:gear','개별 장비 · 가신 지급','primary')}<div class="row"><b>개인 재산 ${s.stats.gold}냥</b>${btn(shop?'gear':'shop',shop?'보유품 판매':'시장으로')}</div>
    ${shop?'<p>지역 수요와 전황에 따라 시세가 바뀝니다. 월 '+G.loadLimit(s)+'개 한정입니다. 교역품 판매 경험은 다음 시간이 흐르는 행동에 한 번 반영됩니다.</p>':`<div class="loadout">${slot(0)+slot(1)+G.portrait('검객')+slot(2)+slot(3)+slot(4)}</div>
    <table class="boost"><tr><th>능력</th><th>기본</th><th>장비</th><th>현재</th></tr>${gearScore}</table>
    <p>현재 수치는 부상과 피로를 포함합니다.<br>${slots.map((_,t)=>gear(s,t)&&effect(t,gear(s,t))).filter(Boolean).join(' · ')||'장비 효과 없음'}</p>
@@ -11000,7 +12149,7 @@ G.kitView=({dialog,get,save,back,select,sound,toast})=>{
    dialog(slots[items[b].t]+' 비교',`<div class="grid2">${item(p.old,'착용 중')}${item(b,'교체 후보')}</div><table class="boost"><tr><th>능력</th><th>기본</th><th>현재</th><th>교체 후</th><th>차이</th></tr>${p.stats.map(line).join('')}</table><p>기존 효과 해제 · ${p.remove}</p><p>새 효과 · ${p.add}</p><small>부상과 상한을 반영했습니다. 구매 후 장착은 별도로 선택합니다.</small>`,btn(shop?'shop':'gear','취소')+btn((shop?'buy:':'wear:')+b,shop?'구매 '+G.price(s,b)+'냥':'이 장비 장착','primary grow'),shop?'shop':'gear');
    return true;
   }
-  if(a==='lock41')s.locks[b]=!s.locks[b];
+  if(a==='lock41'){s.locks[b]=!s.locks[b];G.Kin.capture(s,b)}
   else if(a==='kitType')type=b;
   else if(a==='best41'){return G.L.recommend7(s,focus,dialog,save,show)}
   else return false;
@@ -11659,7 +12808,7 @@ G.learn54=(s,dialog)=>dialog('수련 상세',`<p>${s.talent} · ${G.age(s)}세 �
 })();
 (()=>{
 const G=SG,{btn,escape:esc}=G;
-G.autoPrefs=s=>`<details class="opts54"><summary>자동 진행 · 위임과 정지 조건</summary>${SG.btn("v7:auto","군단 자동 관리")}<label>특별 보직 알림<select id="office61">${[['upper','상위 보직만 알림'],['new','모든 신규 보직 알림'],['off','보직 제안 알림 끄기']].map(([k,n])=>'<option value="'+k+'" '+(G.H.init(s).alert===k?'selected':'')+'>'+n+'</option>').join('')}</select></label><label>정지 기준<select id="stop55">${['중요 사건만 정지','모든 개인 사건 정지','모든 사건 정지'].map((v,i)=>{const code=['key','personal','all'][i];return `<option value="${code}" ${s.stop55===code?'selected':''}>${v}</option>`}).join('')}</select></label><label>이동 대응<select id="travel56">${Object.entries(G.travelModes56).map(([id,name])=>`<option value="${id}" ${s.travel56===id?'selected':''}>${name}</option>`).join('')}</select></label><small>안전은 20일 우회, 빠른 이동은 안전한 길 우선, 적극 대응은 경미한 부상 위험을 감수합니다. 고위험·기연은 직접 결정합니다.</small>${Object.entries(G.autoFields).map(([id,v])=>`<label><input type="checkbox" data-opt54="${id}" ${s.auto54?.[id]===false?'':'checked'}>${v}${['alert','rare','notice'].includes(id)?'에 정지':''}</label>`).join('')}<small>긴급 군령, 결단이 필요한 역사, 전투, 승진, 포로와 건강 위험은 항상 멈춥니다.</small></details>`;
+G.autoPrefs=s=>`<details class="opts54"><summary>자동 진행 · 위임과 정지 조건</summary>${SG.btn("v7:auto","군단 자동 관리")+SG.btn("k8:auto","가신 자동 위임")}<label>특별 보직 알림<select id="office61">${[['upper','상위 보직만 알림'],['new','모든 신규 보직 알림'],['off','보직 제안 알림 끄기']].map(([k,n])=>'<option value="'+k+'" '+(G.H.init(s).alert===k?'selected':'')+'>'+n+'</option>').join('')}</select></label><label>정지 기준<select id="stop55">${['중요 사건만 정지','모든 개인 사건 정지','모든 사건 정지'].map((v,i)=>{const code=['key','personal','all'][i];return `<option value="${code}" ${s.stop55===code?'selected':''}>${v}</option>`}).join('')}</select></label><label>이동 대응<select id="travel56">${Object.entries(G.travelModes56).map(([id,name])=>`<option value="${id}" ${s.travel56===id?'selected':''}>${name}</option>`).join('')}</select></label><small>안전은 20일 우회, 빠른 이동은 안전한 길 우선, 적극 대응은 경미한 부상 위험을 감수합니다. 고위험·기연은 직접 결정합니다.</small>${Object.entries(G.autoFields).map(([id,v])=>`<label><input type="checkbox" data-opt54="${id}" ${s.auto54?.[id]===false?'':'checked'}>${v}${['alert','rare','notice'].includes(id)?'에 정지':''}</label>`).join('')}<small>긴급 군령, 결단이 필요한 역사, 전투, 승진, 포로와 건강 위험은 항상 멈춥니다.</small></details>`;
 G.timePanel54=(s,dialog)=>{
  const entry=G.tasks54(s),auto=s.auto54||{};
  dialog('시간 진행 · '+s.city,`<div class="time54"><b>${G.date(s)} · 건강 ${s.stats.hp} · ${s.stats.gold}냥</b>
@@ -11859,7 +13008,7 @@ function slots(){
   const d=vault.load(i),a=d?.state;
   return `<section class="box">
   <div class="row"><h3>슬롯 ${i} ${s&&i===slot?'· 현재':''}</h3><small>${d?.time?esc(new Date(d.time).toLocaleString('ko-KR')):''}</small></div>
-  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.7 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
+  ${a?`${d.recovered?'<p class="note">저장 손상 · 직전 정상본을 불러옵니다.</p>':d.migrated?'<p class="note">이전 원본 보존 · 이어서 플레이하면 V0.8 버전으로 저장됩니다.</p>':''}<b>${esc(a.name)} · ${G.date(a)} · ${F[a.fid].name}</b><p>${a.end?'완결 · '+G.endings[a.end][0]:G.rankName(a)+' · '+G.age(a)+'세'}</p>`:`<p>${d?.error?'저장 데이터 손상 · 백업으로 복구하세요.':'비어 있는 슬롯입니다.'}</p>`}
   <div class="row">${a?btn('load:'+i,a.end?'결말 보기':'이어하기','dark grow')+btn('export:'+i,'내보내기')+(d.recovered?btn('raw:'+i,'원본 보관'):''):d?.error?btn('raw:'+i,'손상 원본 보관'):''}${btn('import:'+i,'가져오기')}</div></section>`;
  }).join('')+'<p>선택할 때마다 현재 슬롯에 자동 저장합니다. 파일에는 이 슬롯과 엔딩 도감, 소리 설정이 포함됩니다.</p>',back+btn('new','새 인생 시작','primary grow'));
 }
@@ -11934,7 +13083,7 @@ function showEnd(){
  ${s.also.length?'<h3>함께 달성한 업적</h3>'+summary(s.also.map(k=>G.endings[k][0])):''}
  ${G.identity(s)}
  <div class="pairs">${pair('최종 소속',F[s.fid].name)+pair('최고 능력치',G.labels[best]+' '+s.stats[best])+pair('누적 공적',s.earned)+pair('획득 명성',s.renown)}</div>
- ${s.log[0]?`<div class="box">${G.feedback(s.log[0])}</div>`:''}${record()}`,btn('home','처음')+btn('book','엔딩 도감')+btn('new','다시 태어나기','primary grow'),'home');
+ ${s.log[0]?`<div class="box">${G.feedback(s.log[0])}</div>`:''}${record()}`,(G.Kin.heirs(s).length?btn('k8:heirs','가문 계승'):'')+btn('home','처음')+btn('book','엔딩 도감')+btn('new','다시 태어나기','primary grow'),'home');
 }
 function targetPanel(i,enlist=false){
  const c=enlist?G.byId.refuge.choices[0]:G.current(s).choices[i];
@@ -12073,7 +13222,7 @@ function act(raw,approved=false){
 
  if(!approved&&s?.realm.order&&!s.war&&!s.captive&&!s.end&&!G.required(s)){
   const d=G.plan53(s),job=s.realm.order;
-  let span=/^(h60:(use|plan|answer):|do:|run:(unit:|letter:|envoy:|contract:progress|quest:|profession|explore|guards:))/.test(raw)?1:0;
+  let span=/^(k8:(interact|lesson|answer):|h60:(use|plan|answer):|do:|run:(unit:|letter:|envoy:|contract:progress|quest:|profession|explore|guards:))/.test(raw)?1:0;
   if(raw==='run:unit:지원')span=0;
   if(raw.endsWith(':favor')||raw.startsWith('run:envoy:')||raw.startsWith('do:rest:')&&s.streak>=3)span=2;
   if(raw.startsWith('do:treat:'))span=s.conditions.중상||s.conditions.만성질환?3:s.conditions.전염병?2:1;
@@ -12088,6 +13237,7 @@ function act(raw,approved=false){
  if(raw==='xiapi')return start(true);
  if(settings.music)G.music(settings);
  const [action,arg]=raw.split(':'),i=Number(arg);
+ if(s&&action==='k8'&&!s.war&&!s.battle)return G.Kin.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
  if(s&&action==='v7'&&!s.end&&!s.war&&!s.battle)return G.L.ui(s,raw,{dialog,save:()=>vault.save(slot,s),ask,act,render,outcome,select,toast,sound,$});
  root.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('chosen',b.dataset.act===action));
  if(s&&raw.startsWith('h60:held:')){
