@@ -1,6 +1,17 @@
-# 삼국지 생존기 · 난세의 인생 V1.0.1
+# 삼국지 생존기 · 난세의 인생 V1.1 (픽셀아트 그래픽 리뉴얼)
 
-[GitHub Pages에서 실행](https://sillygold.github.io/3king/) · [이번 성장 검사 보기](https://sillygold.github.io/3king/reports.html)
+[GitHub Pages에서 V1.1 바로 실행](https://sillygold.github.io/3king/) · [기존 V1.0.1 클래식판 실행](https://sillygold.github.io/3king/SamgukjiSurvival-v1.0.1-WebFinal.html) · [V1.1 그래픽 전환 보고서](reports_v11/GRAPHICS-MIGRATION-REPORT.md)
+
+`SamgukjiSurvival-v1.1.html` (및 `index.html`)은 기존 **Web V1.0.1의 모든 게임 로직, 영웅 성장 밸런스, UI 배치 및 저장 데이터를 100% 유지**하면서 유명 장수 25인 · 주인공 전용 픽셀아트 초상화/스프라이트와 접기/펼치기 가능한 **생활 공간(초가집 · 동양풍 저택)**을 추가한 오프라인 단일 HTML 버전입니다.
+
+- **설정 → V1.1 픽셀아트 그래픽**에서 픽셀아트 켜기/끄기, 생활 애니메이션 켜기/끄기, 품질(높음/절전)을 언제든 전환할 수 있습니다.
+- 기존 Web V1.0.1 저장 슬롯 및 내보내기 데이터를 그대로 이어서 플레이할 수 있으며, 그래픽 설정은 별도 키(`samgukji.v11.gfx`)에 분리 저장됩니다.
+
+---
+
+## 기존 V1.0.1 안내 (보존)
+
+[이번 성장 검사 보기](https://sillygold.github.io/3king/reports.html)
 
 `SamgukjiSurvival-v1.0.1-WebFinal.html`을 브라우저로 열면 인터넷 연결 없이 플레이할 수 있다. 새 인물의 추천 방식은 **영웅 성장**이다. V1.0과 같은 속도를 원하면 초고속 성장을 선택한다. 이미 키운 인물은 원래 방식으로 계속 진행한다. **이어하기 → 설정 → 성장 방식**에서 해당 인물의 이후 성장 방식만 바꿀 수 있다.
 
