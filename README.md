@@ -1,8 +1,20 @@
-# 삼국지 생존기 · 난세의 인생 V1.1 (픽셀아트 그래픽 리뉴얼)
+# 삼국지 생존기 · 난세의 인생 Web V1.1.1
 
-[GitHub Pages에서 V1.1 바로 실행](https://sillygold.github.io/3king/) · [기존 V1.0.1 클래식판 실행](https://sillygold.github.io/3king/SamgukjiSurvival-v1.0.1-WebFinal.html) · [V1.1 그래픽 전환 보고서](reports_v11/GRAPHICS-MIGRATION-REPORT.md)
+[바로 플레이](https://sillygold.github.io/3king/) · [V1.1.1 전용 주소](https://sillygold.github.io/3king/SamgukjiSurvival-v1.1.1.html)
 
-`SamgukjiSurvival-v1.1.html` (및 `index.html`)은 기존 **Web V1.0.1의 모든 게임 로직, 영웅 성장 밸런스, UI 배치 및 저장 데이터를 100% 유지**하면서 유명 장수 25인 · 주인공 전용 픽셀아트 초상화/스프라이트와 접기/펼치기 가능한 **생활 공간(초가집 · 동양풍 저택)**을 추가한 오프라인 단일 HTML 버전입니다.
+본진에서 생활 공간을 접거나 소형·일반·확대로 볼 수 있습니다. 진행 임무의 남은 기한과 기본 보상을 확인하고 **임무 계속 · 상세보기**를 눌러 진행하세요.
+
+**설정 → 게임 방법 → 장수 도감**에서 새로 추가한 원화 20종을 볼 수 있습니다. 이 중 19명은 기존 게임 인물과 연결되고 견희는 도감에서만 볼 수 있습니다.
+
+기존 저장은 같은 기기와 브라우저에서 이어갈 수 있습니다. 다른 기기로 옮길 때는 **저장 → 내보내기**로 파일을 보관하고 새 기기의 빈 슬롯으로 가져오세요.
+
+---
+
+## Web V1.1 · 픽셀아트 그래픽 리뉴얼
+
+[GitHub Pages에서 V1.1 바로 실행](https://sillygold.github.io/3king/SamgukjiSurvival-v1.1.html) · [기존 V1.0.1 클래식판 실행](https://sillygold.github.io/3king/SamgukjiSurvival-v1.0.1-WebFinal.html) · [V1.1 그래픽 전환 보고서](reports_v11/GRAPHICS-MIGRATION-REPORT.md)
+
+`SamgukjiSurvival-v1.1.html`은 기존 **Web V1.0.1의 모든 게임 로직, 영웅 성장 밸런스, UI 배치 및 저장 데이터를 100% 유지**하면서 유명 장수 25인 · 주인공 전용 픽셀아트 초상화/스프라이트와 접기/펼치기 가능한 **생활 공간(초가집 · 동양풍 저택)**을 추가한 오프라인 단일 HTML 버전입니다.
 
 - **설정 → V1.1 픽셀아트 그래픽**에서 픽셀아트 켜기/끄기, 생활 애니메이션 켜기/끄기, 품질(높음/절전)을 언제든 전환할 수 있습니다.
 - 기존 Web V1.0.1 저장 슬롯 및 내보내기 데이터를 그대로 이어서 플레이할 수 있으며, 그래픽 설정은 별도 키(`samgukji.v11.gfx`)에 분리 저장됩니다.
