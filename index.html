@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff3d6">
-<title>삼국지 생존기 : 난세의 인생 · Web V1.1.1</title>
+<title>삼국지 생존기 : 난세의 인생 · Web V1.1.2</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1632,6 +1632,147 @@ main.home.v11-title-bg{background-size:cover;background-position:center}
 #v11LivingBox.small .bar111 b{align-self:flex-start;padding-top:6px}
 #v11LivingBox.small:not(.closed) .bar111{background:linear-gradient(#1d1109da,transparent 84%)}
 
+</style>
+<style>/* The tactical board, campaign and world map own their viewports. */
+#modal[open]:not(.boardDialog,.fieldDialog,.mapDialog){
+ --edge-x:max(7px,env(safe-area-inset-left),env(safe-area-inset-right));
+ --edge-y:max(6px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+ width:min(94vw,880px);max-width:calc(100vw - 2 * var(--edge-x));
+ max-height:calc(100vh - 2 * var(--edge-y));max-height:calc(100dvh - 2 * var(--edge-y));
+ overflow:hidden;
+}
+#modal[open]:not(.boardDialog,.fieldDialog,.mapDialog) :is(.dialog-head,.dialog-foot){
+ flex:none;padding:3px 12px;gap:6px;min-height:44px
+}
+#modal .dialog-head h2 {font-size:clamp(17px,2.3vw,21px);line-height:1.25;overflow-wrap:anywhere}
+#modal .dialog-head button{flex:none;min-width:44px;min-height:44px}
+#modal[open]:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body{
+ min-height:0;padding:9px 13px;gap:8px;align-content:start;grid-auto-rows:max-content;
+ overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere
+}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .btn{
+ min-height:44px;padding:6px 8px;line-height:1.32;white-space:normal
+}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body :is(.grid2,.box,.wares){gap:6px}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body .box{padding:9px}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body p{line-height:1.45}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body .box .row{margin-bottom:0}
+#modal .dialog-foot .btn{min-width:44px;min-height:44px;padding:5px 10px}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body select{min-height:44px}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body .row{flex-wrap:wrap;gap:6px}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body .row>*{max-width:100%}
+#modal:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body .row>.btn{min-width:44px}
+
+.hall112,.hall112 #royal,.mandate,.mandate-actions,.hall-links,.inn112,.waiting112{
+ display:grid;gap:7px;align-content:start;min-width:0
+}
+.hall112 #royal{background:#fff9ec;border:1px solid #d6b58a;border-radius:12px;padding:10px;align-items:center}
+.mandate-title{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:14px}
+.mandate-title span{background:#8a301f;color:#fff6e1;padding:3px 7px;border-radius:5px;font-weight:bold}
+.mandate-title h3{font-size:17px;line-height:1.25;flex:1 1 auto}
+.mandate-title strong{color:#935111}
+.mandate-times{background:#e9f1e7;color:#154e49;padding:6px 8px;border-radius:6px;display:grid;gap:2px;font-size:14px;line-height:1.35}
+.mandate-times .late,#royal .decline{color:#982c18}
+#royal small,.hall-links span{font-size:13px;line-height:1.35;color:#6c503c;text-align:center}
+#royal small{grid-column:1/-1}
+.mandate-actions,.hall-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#modal .hall112 .btn{padding:4px;letter-spacing:0;margin:0;min-width:0;word-break:keep-all}
+.mandate-actions .btn:first-child:nth-last-child(odd){grid-column:span 2}
+.hall-links{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.hall-links span{grid-column:span 2;align-self:center}
+.hall-links .btn{background:#fffbf1}
+.hall-links .btn:hover{background:#f2dfbf}
+.inn112 :is(p,h3){grid-column:1/-1}
+#modal .prize{gap:6px}
+#modal .final51{width:min(100%,320px)}
+#modal .final51 .portrait{height:78px;width:74px}
+.rounds112 summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:bold;color:#7a391d}
+#modal .rounds112 .summary{max-height:none;overflow:visible}
+#modal .dialog-body:has(>.storyline) .identity .portrait{max-height:62px;width:62px}
+@media(min-width:560px){
+ #modal .camp112+.grid2,.inn112{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .study54,#modal .wares,#modal #people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+ .study54>:is(.period54,small),#people>:is(p,.row,h3){grid-column:1/-1}
+ #modal .wares .kitcmd{align-self:end}
+}
+@media(min-width:680px){
+ .hall112 #royal{grid-template-columns:1.1fr 1fr;gap:6px 14px}
+ .hall-links{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hall-links span{grid-column:auto}
+ #modal .dialog-body:has(>.prefs111){grid-template-columns:repeat(6,minmax(0,1fr));align-items:center}
+ #modal .dialog-body:has(>.prefs111)>*{grid-column:span 3}
+ #modal .dialog-body:has(>.prefs111)>:is(.row,.field:has(#volume)){grid-column:span 2}
+ #modal .dialog-body:has(>.prefs111)>small{grid-column:1/-1;line-height:1.4}
+ #modal .dialog-body .prefs111{margin:0}
+ #modal .dialog-body:has(>.prefs111)>.field:not(:has(#volume)){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+ #modal .dialog-body:has(>.prefs111)>.field select{width:auto;min-width:120px;flex:1}
+ #modal .dialog-body:has(>.prefs111)>.row{padding:0 6px;background:#f1e1c261;border-radius:6px}
+ #modal .dialog-body:has(>[data-act^="run:contract:take"]){grid-template-columns:1fr 1fr}
+ #modal .dialog-body:has(>[data-act^="run:contract:take"])>:is(p,h3){grid-column:1/-1}
+ #modal .dialog-body:has(>.prefs111)>:is(.prefs111,.opts54,p,h3,details){grid-column:1/-1}
+}
+@media(max-height:665px),(max-width:430px){
+ #modal[open]:not(.boardDialog,.fieldDialog,.mapDialog){width:min(98vw,900px)}
+ #modal[open]:not(.boardDialog,.fieldDialog,.mapDialog) :is(.dialog-head,.dialog-foot){padding:1px 8px}
+ #modal[open]:not(.boardDialog,.fieldDialog,.mapDialog) .dialog-body{padding:5px 7px;gap:5px}
+ .hall112,.hall112 #royal,.mandate,.mandate-actions,.hall-links{gap:4px}
+ .hall112 #royal{padding:5px}
+ .mandate-times{padding:4px}
+ #modal .hall112 .btn{padding:3px 1px}
+ #modal .study54 .studyrow .btn{padding:4px 1px}
+}
+@media(min-width:700px) and (max-height:480px){
+ .hall112{grid-template-columns:1.55fr 1fr;gap:8px}
+ .hall112 #royal{grid-template-columns:1fr;gap:3px;padding:4px}
+ .mandate-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hall-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hall-links span{grid-column:auto}
+ .mandate-times{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 5px}
+ #modal .dialog-body:has(>.storyline){grid-template-columns:1.12fr 1fr;align-items:start}
+ #modal .dialog-body:has(>.storyline)>:not(.box){grid-column:1}
+ #modal .dialog-body:has(>.storyline)>.box{grid-column:2;grid-row:4}
+ #modal .dialog-body:has(>.storyline)>.grid2+.box{grid-row:1/4}
+ #modal .study54{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px 10px}
+ #modal .study54 .period54{grid-column:1/3}
+ #modal .study54 small{grid-column:3;align-self:center}
+ #modal .study54 .studyrow{padding:0}
+ #modal .prize:has(.final51){grid-template-columns:140px 1fr;align-items:center}
+ #modal .prize .final51{grid-row:1/6}
+ #modal .prize .final51+.icon{display:none}
+}
+@media(max-height:665px){
+ #modal.book54 .studyrow{padding:2px 0}
+}
+@media(min-width:700px) and (max-height:370px){
+ #modal[open]:not(.boardDialog,.fieldDialog,.mapDialog):has(.hall112) .dialog-body{padding-block:2px}
+ .hall112{grid-template-columns:1.8fr 1fr}
+ .mandate{grid-template-columns:1fr 1.08fr;gap:2px 5px;align-items:center}
+ .mandate-times{grid-column:2;grid-row:1/3;display:block}
+ .mandate-times span{display:block}
+ #modal .hall112 .mandate-title{gap:3px}
+ #modal .hall112 .mandate-title span{padding:2px 3px}
+ #modal .dialog-body:has(>.storyline) .identity .portrait{max-height:44px;width:44px}
+ #modal .dialog-body:has(>.storyline) .identity{gap:4px;justify-content:start}
+ #modal .dialog-body:has(>.storyline) .identity small{display:inline}
+ #modal .dialog-body:has(>.storyline)>.row{grid-column:2;grid-row:1}
+ #modal .dialog-body:has(>.storyline)>.grid2+.box{grid-row:2/4}
+ #modal .dialog-body:has(>.storyline)>.grid2+.box+.box{grid-row:4;grid-column:1/-1}
+}
+
+.profile112,.profile112>section{display:grid;align-content:start;gap:7px;min-width:0}
+@media(min-width:680px){
+ .profile112{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+ .profile112>section+section{border-left:1px solid var(--line);padding-left:12px}
+ #modal .dialog-body:has(>.loadout){grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
+ #modal .dialog-body>.loadout{margin:0}
+ #modal .dialog-body>.loadout~.row select{flex:1;min-width:105px;width:auto}
+ #modal .dialog-body>.loadout~.wares{grid-column:1/-1}
+ #modal .boost td,#modal .boost th{padding:3px 0}
+ #modal .loadout~.wares>.box:only-child{
+  grid-column:1/-1;grid-template-columns:minmax(0,1fr) 1.4fr minmax(0,1fr);align-items:center
+ }
+ #modal .loadout~.wares>.box:only-child .kitcmd{align-self:center}
+}
 </style>
 </head>
 <body>
@@ -14716,7 +14857,7 @@ function titleScreen(sound){
    ${[['new','new','새 인생 시작'],['slots','save','이어하기'],['book','book','엔딩 도감']].map(([a,i,l])=>`<button class="brush" data-act="${a}">${icon(i)}<span>${l}</span><b></b></button>`).join('')}
   </nav></section>
   <button class="how" data-act="help">${icon('help')}게임 방법</button>
-  <small class="version">Web V1.1.1 · 난세의 인생</small>`;
+  <small class="version">Web V1.1.2 · 난세의 인생</small>`;
 }
 function portrait(name,group=''){return SG.sd(name,group)}
 function effect52(c){
@@ -14813,18 +14954,18 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
  function character(){
   const s=get(),next=G.ranks(s)[s.rank+1],job=G.careers[G.career(s)],g=G.goals[s.goal];
   const promotion=next?G.criteria(s):[],missing=promotion.filter(([,v,n])=>v<n).map(([k])=>k);
-  dialog('인물 · 성장',G.identity(s)+btn('h60:home','영웅 정보 · 보직과 위명','primary')+`<p>${esc(s.home)} · ${esc(s.tale)}</p>${btn('skills','기술과 숙련도')}${btn('ranks54','천하 명장 순위','dark')}${G.storyPanel54(s)}<div class="note">건강 ${s.stats.hp} / ${G.maxHP(s)} · ${info(s)}<br>재산 ${s.stats.gold}냥 · 스트레스 ${s.stats.stress} · 누적 부상 ${s.injuries}회</div>
+  dialog('인물 · 성장','<div class="profile112"><section>'+G.identity(s)+btn('h60:home','영웅 정보 · 보직과 위명','primary')+`<p>${esc(s.home)} · ${esc(s.tale)}</p>${btn('skills','기술과 숙련도')}${btn('ranks54','천하 명장 순위','dark')}${G.storyPanel54(s)}<div class="note">건강 ${s.stats.hp} / ${G.maxHP(s)} · ${info(s)}<br>재산 ${s.stats.gold}냥 · 스트레스 ${s.stats.stress} · 누적 부상 ${s.injuries}회</div>
    <div class="row"><h3>인생 목표</h3>${btn('goals',g?'목표 변경':'목표 선택')}</div>
    ${g?`<div>${g[0]} · ${g[2](s)} / ${g[1]} ${g[2](s)>=g[1]?'달성':''}${meter(g[2](s),g[1])}</div>`:''}
    <h3>${s.talent} · ${s.city||s.location}</h3><p>나이 배율 ×${G.ageRate(s,`str`)} · 통솔, 지력, 정치 ×${G.ageRate(s,`int`)}</p><div class="tags">${s.traits.map(n=>`<span class="${G.traits[n].bad?'loss':'gain'}">${n} · ${G.traits[n].info}</span>`).join('')}</div>
-   <div class="box"><h3>성장 경험치</h3>${G.K.map(k=>{
+  </section><section><div class="box"><h3>성장 경험치</h3>${G.K.map(k=>{
     const v=s.stats[k],need=G.need(v,s),eff=G.effective(s,k);
     return `<div><div class="row"><b>${G.labels[k]} ${v}${G.gearBonus(s,k)?' +장비 '+G.gearBonus(s,k):''}${eff!==v?' (현재 '+eff+')':''}</b><small>${need?s.xp[k]+' / '+need+' · 남은 '+Math.max(0,need-s.xp[k]):'완성'} · 잠재력 ${s.cap[k]} · 재능 ×${G.aptitude(s,k)}</small></div>${meter(s.xp[k],need||1)}</div>`;
    }).join('')}</div>
    <div class="pairs">${['loy','merit','fame'].map(k=>pair(G.labels[k],s.stats[k])).join('')+pair('주군 신임',s.favor)}</div>
    <h3>${job[0]}의 길</h3><p>${G.ranks(s).join(' → ')}</p><p>현재 · ${G.rankPerk(s)}${next?'<br>다음 해금 · '+G.rankPerk(s,s.rank+1):''}</p>
    ${next?`<div class="pairs"><b>다음 직책 · ${next}</b>${promotion.map(([k,v,n])=>pair(k,(v>=n?'✓ ':'')+(k==='공석'?(v?'있음':'없음'):v+' / '+n))).join('')}</div><p class="note">${missing.length?'승진에 부족한 항목 · '+missing.join(', '):'승진 요건을 갖췄습니다. 인사 발령을 기다리세요.'}</p>`:F[s.fid].free?'세력에 들어가면 관직을 받을 수 있습니다.':'현 세력의 최고 직책입니다.'}
-   <p>칭호 · ${s.realm.titles.map(esc).join(" / ")||"아직 없음"}<br>전공 ${s.realm.glory} · 군령 완수 ${s.realm.ordersWon}건</p><p>누적 공적 ${s.earned} · 획득 명성 ${s.renown}</p>`,back+btn('careerPanel','직업 변경','grow'));
+   <p>칭호 · ${s.realm.titles.map(esc).join(" / ")||"아직 없음"}<br>전공 ${s.realm.glory} · 군령 완수 ${s.realm.ordersWon}건</p><p>누적 공적 ${s.earned} · 획득 명성 ${s.renown}</p></section></div>`,back+btn('careerPanel','직업 변경','grow'));
  }
  function goals(){
   const s=get();
@@ -14871,17 +15012,17 @@ SG.pages=({get,dialog,save,perform,select,pair,back})=>{
   const s=get(),p=G.person(s,n),isStaff=s.staff.includes(n),fav=s.favorites.includes(n);
   const buttons=keys=>keys.map(key=>command({name:n,key})).join('');
   const mentor=G.fields52(s,p),same=p.fid===s.fid;
-  dialog(n+' · '+p.relation,btn('k8:detail:'+n,'인연 맺기 · 가신 · 결의')+`<div class="identity">${portrait(n)}<div><b>${p.name}</b> ${p.courtesy==='-'?'':p.courtesy} · ${esc(p.post)}<small>${F[p.fid]?.name||'재야'} · ${p.place} · ${status(p)}${isStaff?' · 직속':''}${s.retainers.includes(n)?' · 가신':''}</small></div></div>
+  dialog(n+' · '+p.relation,'<div class="profile112"><section>'+btn('k8:detail:'+n,'인연 맺기 · 가신 · 결의')+`<div class="identity">${portrait(n)}<div><b>${p.name}</b> ${p.courtesy==='-'?'':p.courtesy} · ${esc(p.post)}<small>${F[p.fid]?.name||'재야'} · ${p.place} · ${status(p)}${isStaff?' · 직속':''}${s.retainers.includes(n)?' · 가신':''}</small></div></div>
    <div class="note">${G.alive(s,n)?G.npcAge(s,n)+"세 · ":""}현재 활동 · ${G.busy(s,n)||G.escape(s.realm.posts[n]?.job||'휴식')}<br>${p.personality} · ${p.trait} · ${p.signature||p.reason}<br>잠재력 · ${G.K.map(k=>G.labels[k]+' '+G.ceiling(n,k)).join(' · ')}${Object.keys(s.owners).filter(k=>s.owners[k]===n).map(k=>' · '+k).join('')}<br>${G.K.map(k=>G.labels[k]+' '+p[k]).join(' · ')}</div>
    <div class="grid2 pairs">${[['친밀도',p.bond],['신뢰',p.trust],['경쟁심',p.rival],['야심',p.ambition],['충성',p.loyalty],['만족',p.sat],['공적',p.merit],['문하 수련',(p.lessons||0)+'회']].map(([k,v])=>pair(k,v)).join('')}</div>
-   ${p.alive?btn('map:'+p.place,p.place===s.city?'현재 위치 · 지도':p.place+' 이동 경로 · '+(G.routes(s)[p.place]?.time||'–')+'순','dark'):''}
+   </section><section>${p.alive?btn('map:'+p.place,p.place===s.city?'현재 위치 · 지도':p.place+' 이동 경로 · '+(G.routes(s)[p.place]?.time||'–')+'순','dark'):''}
    ${p.alive&&p.place!==s.city?`<div class="grid2">${btn('run:letter:'+n,'편지 · 2냥 / 1순')+btn('run:envoy:'+n,'사신 · 8냥 / 2순')}</div><p>직접 방문, 사사, 회유와 대결은 같은 도시에서 가능합니다.</p>`:p.alive?`<div class="grid2">${buttons(p.prisoner?['visit']:['visit','gift'])}</div>
     ${n==='화타'&&!p.prisoner?`<h3>화타의 진료소</h3><div class="grid2">${buttons(['consult','heal','herbs','apprentice'])}</div>`:''}
     ${p.prisoner?`<h3>포로 처리</h3><div class="grid2">${[['hand','상관 인계'],...(s.rank>=3?[['report','처리 방안 보고']]:[]),...(s.rank>=5?[['free','석방 건의'],['swap','교환 건의']]:[])].map(([k,l])=>btn(('run:custody:'+k+'|')+n,l)).join('')}</div>`:''}
     ${(!p.prisoner||s.rank>=5)&&!same&&!p.lord&&!s.retainers.includes(n)?btn('hirePanel:'+n,G.authority(s)+' · 회유','primary'):''}
     <div class="grid2">${buttons(p.prisoner?[]:['duel','debate',...(!G.ally(s,p.fid)&&!F[s.fid].free?['battle']:[]),'oath','pupil'])}</div>
     ${!p.prisoner&&mentor.length?`<h3>스승에게 배우기</h3><div class="grid2">${mentor.map(field=>command({key:'mentor',field,name:n},field==='health'?'의술 배우기':G.labels[field]+' 수련','지도 ×'+G.lesson52(s,p,field).toFixed(2))).join('')}</div>`:''}
-    ${same&&!p.lord?`<h3>직속 부하</h3><div class="grid2">${buttons(isStaff?[...G.tasks,'retainer']:['assign'])}</div>`:''}`:''}`,btn(via?'backAtlas':'list',via?'지도':'목록')+btn((via?'fav53:':'fav:')+n,fav?'★ 관심 해제':'☆ 관심 등록','dark grow'),via?'backAtlas':'close');
+    ${same&&!p.lord?`<h3>직속 부하</h3><div class="grid2">${buttons(isStaff?[...G.tasks,'retainer']:['assign'])}</div>`:''}`:''}</section></div>`,btn(via?'backAtlas':'list',via?'지도':'목록')+btn((via?'fav53:':'fav:')+n,fav?'★ 관심 해제':'☆ 관심 등록','dark grow'),via?'backAtlas':'close');
  }
  function hiring(n){
   const s=get(),p=G.person(s,n);
@@ -15363,22 +15504,49 @@ G.cityUI=({get,dialog,back})=>raw=>{
  switch(raw){
  case 'hall':{
   const history=o?.story&&G.byId[o.story],col=q.columns.find(v=>v.uid===o?.column);
-  const page=o?`<div class="box" id="royal">${G.agenda53(s)}<h3>${esc(o.issuer)}의 군령 · ${G.orderName61(o)}</h3>
-  <p>${esc(o.city)} · ${esc(o.text)}<br>${o.stage?'완수까지 '+(o.due-t):'응답까지 '+(o.startDue-t)}순 · 공적 ${o.reward}${o.column?' 이상 가능 · 부상 위험':' · 실패 시 스트레스 +4'}</p>
-  ${col?'<p>'+F[col.fid].name+' '+esc(col.from)+' → '+esc(col.to)+' · '+col.size+'명 '+esc(col.mode)+' · '+Math.max(0,col.eta-t)+'순 뒤 '+(col.mode==='진군'?'도착':'결전')+'</p>':''}
-  ${history?'<b>'+history.tag+'</b>':''}
-  <div class="grid2">${o.stage?(o.column?card('work','병력 집결 · 1순','primary'):s.city!==o.city||s.trip?btn('map:'+o.city,s.trip?'이동 계속':'임무 지역으로 이동','primary'):card('work','임무 집행 · 1순','primary')):card('yes','명령 수락 · 즉시','primary')}
-  ${!o.supply&&s.grant51!==s.turn&&n?.cash>=12?card('aid','군비 지원 +12 · 즉시'):''}${!o.alt?card('alt','대안 건의 · 즉시'):''}
-  ${!o.delay?card('delay','기한 연장 요청 · 2순 연기'):''}${card('no','거부 · 신임 하락 / 1순')}</div><small>불이행 ${q.failures}/3 · 세 번 누적되면 강등 또는 파면</small></div>`:'<p>'+(s.war?'전역에 합류했습니다.':n?((q.rest53>t?'자유 활동 '+(q.rest53-t)*10+'일 남음 · 긴급 소집 제외':'새 군령 대기 중')+card('request','새 군령 자원 신청 · 즉시')):'세력에서 주군을 선택하면 군령을 받습니다.')+'</p>';
-  dialog(s.city+' 정청',b('x93:in','안건함 · 인생 기록')+b('n92:home',G.Crown.is(s)?'군주 정청':'독립 준비 · 건국')+b('p9:office','지방 관직 · 태수와 도독')+page+'<div class="grid2">'+b('quests','진행 임무 · 의뢰')+b('person','관직과 승진')+b('chron','천하 동향')+b('army','출정 보고')+'</div><p>공적 '+s.stats.merit+' · 주군 신임 '+s.favor+' · 명령 완수 '+q.ordersWon+'건</p>');break}
+  const plan=G.plan53(s);
+  const days=ticks=>Math.max(0,ticks)*10+'일';
+  const links=`<div class="hall-links">
+    ${b('quests','임무 · 의뢰')+b('person','관직과 승진')+b('chron','천하 동향')+b('army','출정 보고')}
+    ${b('x93:in','안건 · 기록')+b('n92:home',G.Crown.is(s)?'군주 정청':'독립 · 건국')+b('p9:office','지방 관직')}
+    <span>공적 ${s.stats.merit} · 신임 ${s.favor} · 완수 ${q.ordersWon}건</span>
+   </div>`;
+  const mainAction=()=>{
+   if(!o.stage)return card('yes','명령 수락 · 즉시','primary');
+   if(o.column)return card('work','병력 집결 · 10일','primary');
+   if(s.city!==o.city||s.trip)return btn('map:'+o.city,s.trip?'이동 계속':'임무 지역으로 이동','primary');
+   return card('work','명령 수행 · 10일','primary');
+  };
+  const page=o?`<section id="royal" aria-label="현재 군령">
+    <div class="mandate">
+     <div class="mandate-title"><span>${o.column?'긴급':o.delegate8?'위임 중':o.stage?'수행 중':'응답 대기'}</span>
+     <h3>${esc(o.city)} · ${G.orderName61(o)}</h3><strong>공적 +${o.reward}${o.column?' 이상':''}</strong></div>
+     <p><b>${esc(o.issuer)}</b>　${esc(o.text)}</p>
+     ${history?`<b>${esc(history.tag)}</b>`:''}
+     ${col?`<p>${F[col.fid].name}　${esc(col.from)} → ${esc(col.to)} · ${col.size}명 ${esc(col.mode)} · ${days(col.eta-t)} 뒤 ${col.mode==='진군'?'도착':'결전'}</p>`:''}
+     <div class="mandate-times">
+      <span>${!o.stage?`응답 <b>${days(o.startDue-t)} 이내</b> · `:''}완료 <b>${days(plan.left)} 남음</b> (${plan.end})</span>
+      <span>${Number.isFinite(plan.travel)?plan.travel?'이동 '+days(plan.travel):'현지':'이동 불가'} · ${o.column?'집결':'수행'} 10일 · <strong class="${plan.slack<0?'late':''}">${plan.slack<0?'연기 필요':'여유 '+plan.days+'일'}</strong></span>
+     </div>
+    </div>
+    ${o.delegate8?'<p>가신이 이 군령을 수행 중입니다.</p>':`<div class="mandate-actions">
+     ${mainAction()}
+     ${!o.alt?card('alt','대안 건의 · 즉시'):''}
+     ${!o.delay?card('delay','기한 연장 · 20일'):''}
+     ${!o.supply&&s.grant51!==s.turn&&n?.cash>=12?card('aid','군비 지원 +12 · 즉시'):''}
+     ${card('no','거부 · 신임 하락 / 10일','decline')}
+    </div>`}
+    <small>${o.column?'부상 위험':'실패 시 스트레스 +4'}　불이행 ${q.failures}/3 · 3회 시 강등 또는 파면</small>
+   </section>`:`<div class="waiting112"><p>${s.war?'전역에 합류했습니다.':n?(q.rest53>t?'자유 활동 '+days(q.rest53-t)+' 남음 · 긴급 소집 제외':'새 군령 대기 중'):'세력에서 주군을 선택하면 군령을 받습니다.'}</p>${!s.war&&n?card('request','새 군령 자원 신청 · 즉시'):''}</div>`;
+  dialog(s.city+' 정청',`<div class="hall112">${page}${links}</div>`);break}
  case 'chron':
   dialog('천하 소식',`<div class="grid2">${btn('map','천하 지도')+btn('bulletin','역사 소식')}</div><h3>이동과 전쟁</h3>${q.columns.map(c=>btn('map:'+c.to,F[c.fid].name+' · '+c.to+' '+esc(c.mode))).join('')||'주변 봉화가 잠잠하다.'}
   <h3>최근 전황</h3>${entries||'아직 전해진 소식이 없습니다.'}<h3>역사 기록</h3>${Object.entries(q.history).filter(([,h])=>h.status!=='시작 이전').map(([k,h])=>'<p>'+Math.floor((h.at-1)/12)+'년 · '+(G.byId[k]?.tag||G.battleNames54[k]||'여포 열전')+' · '+esc(h.status)+'</p>').join('')||'기록 없음'}
   <h3>연초 영토 순위</h3>${q.yearbook.map(j=>'<p>'+j.year+'년 · '+j.powers.slice(0,3).map(([id,x])=>F[id].name+' '+x+'성').join(' / ')+'</p>').join('')}`);break;
  case 'inn':
-  dialog(s.city+' 주막','<p>'+esc(q.feed[0]||'아직 새 소문이 없습니다.')+'</p>'+btn('search','인재 탐색 · 1순','primary')+btn('social','장수와 교류')+btn('chron','전란과 소식')+'<h3>재야의 손님</h3>'+G.names.filter(k=>G.alive(s,k)&&G.place(s,k)===s.city&&!G.house(s,k)&&!G.busy(s,k)).map(k=>btn('npc:'+k,k)).join(''));break;
+  dialog(s.city+' 주막','<div class="inn112"><p>'+esc(q.feed[0]||'아직 새 소문이 없습니다.')+'</p>'+btn('search','인재 탐색 · 1순','primary')+btn('social','장수와 교류')+btn('chron','전란과 소식')+'<h3>재야의 손님</h3>'+G.names.filter(k=>G.alive(s,k)&&G.place(s,k)===s.city&&!G.house(s,k)&&!G.busy(s,k)).map(k=>btn('npc:'+k,k)).join('')+'</div>');break;
  case 'tent5':
-  dialog(s.city+' 군영',`<p>${G.rankName(s)} · ${s.rank<2?'상관의 명령을 수행합니다':s.rank<5?'직속 부대 독립 지휘':'연합 부대 지휘'}<br>주둔 ${a.garrison}명 · 군량 ${a.rice}석 · 군비 ${s.budget}냥</p><div class="grid2">${btn('v7:camp','정예 군단','primary')+btn('v7:cup','천하 대회')+btn('army',s.war?'작전 계속':G.sortie61(s)?'자원 작전 · 참전':'전쟁 참전','primary')+btn('unit','부대 편성·훈련')+btn('hall','군주 명령')+btn('reports','전공 기록')}</div>`);break;
+  dialog(s.city+' 군영',`<p class="camp112">${G.rankName(s)} · ${s.rank<2?'상관의 명령을 수행합니다':s.rank<5?'직속 부대 독립 지휘':'연합 부대 지휘'}<br>주둔 ${a.garrison}명 · 군량 ${a.rice}석 · 군비 ${s.budget}냥</p><div class="grid2">${btn('v7:camp','정예 군단','primary')+btn('v7:cup','천하 대회')+btn('army',s.war?'작전 계속':G.sortie61(s)?'자원 작전 · 참전':'전쟁 참전','primary')+btn('unit','부대 편성·훈련')+btn('hall','군주 명령')+btn('reports','전공 기록')}</div>`);break;
  case 'home5':
   dialog(s.city+' 자택','<div class="grid2">'+btn('health','휴식·치료')+btn('gear','장비와 소지품')+btn('skills','기술 수첩')+btn('goals','인생 목표')+'</div><p>획득 칭호 · '+(q.titles.map(esc).join(' / ')||'아직 없음')+'</p>');break;
  case 'reports':dialog('전공 기록',q.reports.map(z=>G.reportBlock(z)).join('')||'참전 뒤 보고서가 남습니다.');break;
@@ -15693,7 +15861,7 @@ G.ranksPanel54=(s,dialog,key='str',gear=false,full=false)=>{
 };
 })();
 </script>
-<script>// Samgukji Survival Web V1.1.1 — Decoupled Pixel-Art Portrait & Living Space Canvas Layer
+<script>// Samgukji Survival Web V1.1.2 — Decoupled Pixel-Art Portrait & Living Space Canvas Layer
 // Strictly preserves ALL Web V1.0.1 game rules, growth math, UI structure, and save compatibility!
 // Graphics preferences are stored separately in localStorage['samgukji.v11.gfx'].
 (() => {
@@ -15964,7 +16132,7 @@ G.ranksPanel54=(s,dialog,key='str',gear=false,full=false)=>{
     window.addEventListener('resize',sync);
     sync();
   }
-  G.V11Graphics={version:'1.1.1',HERO_MAP,widget,controls,getPrefs:()=>({...prefs}),setPrefs,
+  G.V11Graphics={version:'1.1.2',HERO_MAP,widget,controls,getPrefs:()=>({...prefs}),setPrefs,
     resolvePixelPortraitKey,isNobleResidence,selectLivingActors,assetUrl,
     getActiveActors:()=>actors.map(pose),frames:()=>painted};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
@@ -16003,7 +16171,12 @@ function dialog(title,html,foot=back,action='close'){
  modal.classList.toggle('mapDialog',!!modal.querySelector('.atlas41'));
  modal.classList.toggle('fieldDialog',!!modal.querySelector('.warbuttons'));
  if(!modal.open)modal.showModal();
- modal.querySelector('.dialog-body').scrollTop=0;
+ // A reused native dialog can retain scroll on both the shell and the old focus target.
+ const body=modal.querySelector('.dialog-body');
+ modal.scrollTop=0;body.scrollTop=0;
+ if(!modal.contains(document.activeElement)||body.contains(document.activeElement)){
+  modal.querySelector('.dialog-head button')?.focus({preventScroll:true});
+ }
 }
 function circleClose(act){return act?`<button aria-label="닫기" data-act="${act}">${icon('close')}</button>`:''}
 function ask(title,msg,fn,cancel='close',yes='확인'){
@@ -16320,7 +16493,7 @@ function outcome(log,tag,round=false){
    const links=(treasure?btn('compare:'+treasure.split(' · ')[1],'장비 비교'): '')+(msg.includes('기술 습득')?btn('skills','기술 확인'):'');
    const contact=s.favorites.find(n=>G.alive(s,n))||G.ruler(s);
    const invite=log.result==='임무 완료'&&contact?btn('npc:'+contact,contact+' 만나기 · 대련과 설전','dark'):'';
-   dialog(log.result==='확정'?esc(log.title):esc(log.result),`<div class="prize">${log.rounds?`<div class="final51">${G.sd('검객','',s,/승리|대승/.test(log.result)?4:log.result==='패배'?2:0)}${G.sd(log.choice,'',s,/승리|대승/.test(log.result)?2:log.result==='패배'?4:0)}</div>`:''}${treasure?'<b class="trophy g'+grade+'">'+icon('check')+esc(treasure)+'</b>':icon('check')}${G.reward(s,treasure?{...log,notes:log.notes.filter(n=>n!==treasure)}:log)}</div>`+(log.rounds?.length?summary(log.rounds):'')+(links?'<div class="grid2">'+links+'</div>':'')+invite,btn('close','계속','primary'));
+   dialog(log.result==='확정'?esc(log.title):esc(log.result),`<div class="prize">${log.rounds?`<div class="final51">${G.sd('검객','',s,/승리|대승/.test(log.result)?4:log.result==='패배'?2:0)}${G.sd(log.choice,'',s,/승리|대승/.test(log.result)?2:log.result==='패배'?4:0)}</div>`:''}${treasure?'<b class="trophy g'+grade+'">'+icon('check')+esc(treasure)+'</b>':icon('check')}${G.reward(s,treasure?{...log,notes:log.notes.filter(n=>n!==treasure)}:log)}</div>`+(log.rounds?.length?`<details class="rounds112"><summary>대결 기록 · ${log.rounds.length}합</summary>${summary(log.rounds)}</details>`:'')+(links?'<div class="grid2">'+links+'</div>':'')+invite,btn('close','계속','primary'));
   }
  }
 }

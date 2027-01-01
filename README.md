@@ -1,6 +1,8 @@
-# 삼국지 생존기 · 난세의 인생 Web V1.1.1
+# 삼국지 생존기 · 난세의 인생 Web V1.1.2
 
-[바로 플레이](https://sillygold.github.io/3king/) · [V1.1.1 전용 주소](https://sillygold.github.io/3king/SamgukjiSurvival-v1.1.1.html)
+[바로 플레이](https://sillygold.github.io/3king/) · [V1.1.2 전용 주소](https://sillygold.github.io/3king/SamgukjiSurvival-v1.1.2.html)
+
+정청에서 명령과 기한을 한눈에 확인하고 바로 대응할 수 있습니다. 화면 폭에 맞춰 버튼을 배치하고 긴 목록에서는 제목과 하단 버튼을 고정했습니다. [V1.1.1 실행본](./SamgukjiSurvival-v1.1.1.html)도 보존했습니다.
 
 본진에서 생활 공간을 접거나 소형·일반·확대로 볼 수 있습니다. 진행 임무의 남은 기한과 기본 보상을 확인하고 **임무 계속 · 상세보기**를 눌러 진행하세요.
 
